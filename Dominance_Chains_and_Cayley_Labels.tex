@@ -1,0 +1,198 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.07in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Acc}{Acc}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Pc}{Pc}
+\DeclareMathOperator{\Inv}{Inv}
+\newcommand{\R}{\mathbb R}
+\newcommand{\wh}[1]{\widehat{#1}}
+\raggedbottom
+
+\title[Dominance chains and Cayley labels]{Convex hulls of dominance-chain limit roots and Cayley labels}
+\date{3 December 2026}
+
+\begin{document}
+\begin{abstract}
+We study the inclusion of the convex hull of the accumulation set of a dominance chain in the ambient limit-root set of a finite-rank Coxeter system. We show that the full set of wall-root accumulation points of a connected infinite reduced word is realized by a single dominance subchain. This gives a necessary and sufficient condition for the inclusion in terms of the original Cayley labels and rational linear separation. We also prove parabolic capture, describe the chain convex hull by reflection cuts, and establish the inclusion when the limit-root set is locally connected. These results impose no restriction on the Witt index.
+\end{abstract}
+\maketitle
+
+\section{Notation and basic constraints}
+
+Let $(W,S)$ be a finite-rank Coxeter system in its standard Tits representation on $V$, with simple-root basis $(\alpha_s)_{s\in S}$. The symmetric form $B$ has diagonal entries $1$, entries $-\cos(\pi/m_{st})$ for $s\ne t$ and $m_{st}<\infty$, and entries $-1$ for $m_{st}=\infty$. Let $V_+$ be the nonnegative simple-root cone, let $h$ be the sum of the simple-root coordinates, and put $H=\{v:h(v)=1\}$. For $v\in V_+\setminus\{0\}$ write $\wh v=v/h(v)$. Write $E=E(W)=\Acc\{\wh\alpha:\alpha\in\Phi^+\}$ and $Z=\conv(E)$. If $W$ is finite, the universal assertions about infinite chains below are vacuous.
+
+Our inversion convention is $\Inv(w)=\{\alpha\in\Phi^+:w^{-1}\alpha\in-\Phi^+\}$. Write $\alpha\preceq\beta$ if every chamber inverting $\beta$ inverts $\alpha$, and $\alpha\prec\beta$ for strict dominance. A chamber is in the far halfspace of the $\alpha$-wall when it inverts $\alpha$. Thus $\alpha\preceq\beta$ means the far halfspace of the $\beta$-wall is contained in that of the $\alpha$-wall. For an infinite strict chain $C=(\beta_n)$ in $\Phi^+$ put
+\[
+ A(C)=\Acc(\wh{\beta_n}),\qquad K(C)=\conv A(C).
+\]
+Membership in $E$ allows approximation by roots outside $C$.
+
+We use the following facts from \cite{HLR,DHR,FuReeves}: positive roots of bounded height form a finite set, $E$ consists of isotropic vectors, and the cone over $Z$ is $W$-stable and contained in $V_+$. The projective action $w\cdot x=wx/h(wx)$ is well defined on $E$. Also $B(Z,Z)\leq 0$, and comparable roots have pairing at least $1$. Given a fixed chain root $\beta_i$, pass to an accumulating subsequence of later roots in $B(\beta_i,\beta_n)\geq1$ after division by $h(\beta_n)$. This gives $B(\beta_i,x)\geq0$ for $x\in A(C)$, and hence also for $x\in K(C)$. Passing to a second subsequence gives $B(x,y)\geq0$ for $x,y\in A(C)$. Therefore
+\begin{equation}\label{eq:sign}
+ B(\beta_i,K(C))\geq0,\qquad B(x,y)=0\quad(x,y\in K(C)).
+\end{equation}
+
+\section{Parabolic capture and reflection cuts}
+
+For $I\subseteq S$ set $V_I=\operatorname{span}\{\alpha_s:s\in I\}$ and $\Phi_I=\Phi\cap V_I$. For a conjugate $P=wW_Iw^{-1}$ write $V_P=wV_I$.
+
+\begin{theorem}[Parabolic capture]\label{thm:capture}
+For any chain $C$ and parabolic subgroup $P$, the following are equivalent:
+\[
+ \begin{gathered}
+ A(C)\cap V_P\ne\varnothing,\qquad K(C)\cap V_P\ne\varnothing,\\
+ r_{\beta_n}\in P\text{ for every sufficiently large }n,\qquad
+ K(C)\subseteq V_P .
+ \end{gathered}
+\]
+For a standard parabolic $W_I$, these conditions imply $\beta_n\in\Phi_I$ for every $n$. In particular $\supp(x)=\bigcup_n\supp(\beta_n)$ for every $x\in A(C)$.
+\end{theorem}
+
+\begin{proof}
+First take $x\in A(C)\cap V_I$. Choose $\xi\in W_I\cdot x$ with minimum support size and put $J=\supp(\xi)\subseteq I$. Then $v\xi$ has strictly positive coordinates throughout $J$ for every $v\in W_J$. Indeed, $v\xi$ stays in $V_J\cap V_+$ and the support cannot shrink by the choice of $\xi$.
+
+If $\rho\in\Phi^+\setminus\Phi_J$, there is $v\in W_J$ with $B(v\rho,\alpha_j)\leq0$ for every $j\in J$. Reflect at a simple root with positive pairing for as long as such a pairing exists. The height strictly decreases at each step, and an outside positive coordinate is preserved, so the root stays positive. Finiteness of roots of bounded height terminates the process. Consequently
+\[
+ B(\xi,\rho)=B(v\xi,v\rho)\leq0,
+ \qquad B(\xi,\rho)=0\ \Longrightarrow\ \rho\perp V_J.
+\]
+Apply the same element of $W_I$ sending $x$ projectively to $\xi$ to the chain. It preserves dominance and leaves all but finitely many roots positive. By \eqref{eq:sign}, any root of this positive tail outside $\Phi_J$ is perpendicular to $V_J$. If $\xi\notin V_J^\perp$, a subsequence converging to $\xi$ is eventually in $\Phi_J$.
+
+If $\xi\in V_J^\perp$, then $B(\xi,\alpha_s)<0$ at each vertex outside $J$ adjacent to $J$. Pairings with all other simple roots are zero. By \eqref{eq:sign} the transformed tail is supported in $J\cup J^\perp_S$, where $J^\perp_S$ consists of outside vertices commuting with every vertex of $J$. Every such root is in one irreducible component of this standard subsystem. Two roots from different components are orthogonal and cannot be comparable. The whole tail therefore lies in one component, which is contained in $J$ since its limit set contains $\xi$. In both cases there are arbitrarily late original chain roots in $\Phi_I$. Standard parabolic positive roots are downward closed for dominance \cite[Proposition 5.18]{DHR}, so this holds for the whole original chain.
+
+For general $P$, apply the standard case to the positive tail of $w^{-1}C$. The equivalence between belonging to the parabolic root system and having reflection in the parabolic gives the claimed tail condition. Conversely that condition places all tail roots in $V_P$, hence all of $K(C)$ there. Finally, if a convex combination of points of $A(C)$ belongs to $V_P$, apply $w^{-1}$ before normalizing. The resulting vectors are nonnegative, so their coordinates outside $I$ cannot cancel. Thus a point of $A(C)$ belongs to $V_P$. The support identity follows by taking $I=\supp(x)$ and using the reverse support inclusion, which follows by taking limits.
+\end{proof}
+
+In particular two different factors of a fixed conjugate standard product cannot contain distinct accumulation points of one chain in their respective root spans. The tail would have to lie in their trivial intersection.
+
+\begin{proposition}[Four-wall criterion for moving parabolic factors]\label{prop:fourwalls}
+Let $x,y\in E$ be distinct. The following conditions are equivalent.
+\begin{enumerate}
+\item For every pair of neighborhoods of $x,y$, there are two different infinite irreducible factors of a single parabolic subgroup with intrinsic limit roots in the respective neighborhoods.
+\item For every pair of neighborhoods of $x,y$, there are two pairs of reflection walls such that each pair generates an infinite dihedral group with a limit root in the corresponding neighborhood, and each reflection in the first pair commutes with both reflections in the second pair.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1) implies (2), use density of dihedral limit roots inside each factor and commutation between the factors. Conversely, take disjoint smaller neighborhoods. For the two commuting dihedral groups, \cite[Lemma 3.15]{CCT} gives either a parabolic closure equal to the product of their individual parabolic closures or a common irreducible higher-rank affine closure. The latter has only one limit root in the standard representation, which cannot meet both disjoint neighborhoods. In the product case, each individual closure is infinite and irreducible. The two reflections in one pair cannot belong to different irreducible factors, since then they would commute. The parent closure is therefore a parabolic with the required two factors.
+\end{proof}
+
+The proposition characterizes the simultaneous approximation by moving factors. The label criterion in Section~\ref{sec:criterion} makes no assumption that a given pair can be approximated in this way.
+
+\begin{proposition}[Reflection cuts]\label{prop:cuts}
+Let $P_C=\overline{\conv}\{\wh{\beta_i}:i\geq1\}$ and set
+\[
+ Q_n=P_C\cap\{v:h(r_{\beta_n}v)\geq0\}.
+\]
+Then
+\[
+ K(C)=P_C\cap Z=\bigcap_n Q_n,\qquad
+ d_{\rm H}(Q_n,K(C))\longrightarrow0 .
+\]
+Moreover, $K(C)$ is a closed face of $P_C$.
+\end{proposition}
+
+\begin{proof}
+If $v\in K(C)$, then $v\in Z$ and $r_{\beta_n}v$ is nonnegative. Conversely, every $v\in P_C$ is a finite convex combination of elements of the compact set $\{\wh{\beta_j}:j\geq1\}\cup A(C)$. If at least one actual root $\wh{\beta_j}$ occurs with weight $c>0$, comparability and \eqref{eq:sign} give $B(v,\beta_n)\geq c/h(\beta_j)$ for $n>j$. Thus
+\[
+ h(r_{\beta_n}v)=1-2h(\beta_n)B(v,\beta_n)\longrightarrow-\infty.
+\]
+Such a point is excluded from $Z$ and eventually from $Q_n$. The same argument shows the face property, since any convex representation of a point of $K(C)$ assigns zero weight to actual roots.
+
+For Hausdorff convergence, fix $m$ and let $T_m$ be the closed convex hull of the normalized roots with index $>m$. For $n>m$, any convex representation of a point of $Q_n$ can assign total weight at most $\max_{j\leq m}h(\beta_j)/(2h(\beta_n))$ to the first $m$ roots. Its remaining vertices lie in $T_m$. The $T_m$ are nested compact sets with intersection $K(C)$, by compactness and Carath\'eodory's theorem. Hence their Hausdorff distance to $K(C)$ tends to zero. First choose $m$ and then let $n$ increase.
+\end{proof}
+
+\section{A local connectivity criterion}
+
+\begin{theorem}\label{thm:local}
+Suppose $W$ is irreducible and of indefinite type, with rank at least three. If $x\in A(C)$ and $y\in E\cap K(C)$, and $y$ has arbitrarily small connected subsets of $E$ containing $y$ and meeting $E\setminus x^\perp$, then $[x,y]\subseteq E$. In particular, local connectedness of $E$ at $y$ suffices. For an arbitrary finite-rank Coxeter system, local connectedness of $E$ implies $K(C)\subseteq E$ for every chain.
+\end{theorem}
+
+\begin{proof}
+Take normalized chain roots $\wh{\alpha_n}\to x$, write $h_n=h(\alpha_n)\to\infty$, and put $F_n(p)=-2h_nB(\alpha_n,p)$. Then $F_n(y)\leq0$ by \eqref{eq:sign}. On any of the given connected sets choose $q\notin x^\perp$. Since $B(E,E)\leq0$, $F_n(q)=-2h_n^2B(\wh{\alpha_n},q)\to+\infty$. For fixed $t>0$, the intermediate value theorem on successively smaller connected sets gives $p_j\to y$ and indices $n_j\to\infty$ with $F_{n_j}(p_j)=t$. Hence
+\[
+ r_{\alpha_{n_j}}p_j=p_j+t\wh{\alpha_{n_j}}\ \longrightarrow\ y+tx.
+\]
+The normalization of the left side belongs to $E$. Closedness gives $(y+tx)/(1+t)\in E$ for every $t>0$.
+
+Local connectedness provides the required connected sets: every nonempty relatively open subset of $E$ spans $\operatorname{aff}(E)$, and $x^\perp\cap Z$ is a proper face \cite[Proposition 3.9 and Theorem 6.12(a)]{DHR}. To obtain the whole convex hull, add one point of $A(C)$ at a time. At each step the preceding argument joins the new vertex to every point of the already filled simplex. This applies to every finite subset of $A(C)$.
+
+In a reducible system all chain roots lie in one component. The component limit sets are disjoint compact subsets in the standard representation, so local connectedness restricts to each of them. Irreducible affine components have singleton limit sets, and finite components have no infinite chains. This proves the assertion for arbitrary $W$.
+\end{proof}
+
+\section{Connected infinite reduced words}
+
+For $\mathbf s=s_1s_2\cdots$ an infinite reduced word, let $w_0=1$, $w_n=s_1\cdots s_n$, and $\rho_n=w_{n-1}\alpha_{s_n}$. Put $L(\mathbf s)=\Acc(\wh{\rho_n})$. Following \cite{HL}, call the word connected if the set $T$ of letters occurring infinitely often induces a connected subgraph of the Coxeter diagram, with adjacency $m_{st}\ne2$ for distinct vertices.
+
+\begin{theorem}\label{thm:word}
+If $\mathbf s$ is a connected infinite reduced word, every nonempty compact subset of $L(\mathbf s)$ is the accumulation set of a strict dominance subchain of its wall roots. Conversely, the tail of any strict dominance chain occurs among the wall roots of a connected infinite reduced word.
+\end{theorem}
+
+\begin{proof}
+Remove a finite prefix after which only letters from $T$ occur and work inside $W_T$. The original wall roots on this tail are obtained by applying the removed prefix, and normalization transports the corresponding accumulation sets homeomorphically. The root dominance order on the subsystem agrees with the ambient one \cite[Proposition 5.18]{DHR}.
+
+For the first assertion, two disjoint walls crossed by one reduced gallery have nested far halfspaces, in the order of crossing. Thus incomparable roots correspond to transverse walls. There is a uniform bound on the number of pairwise transverse walls \cite[Theorem 5.1]{MT}. Dilworth's theorem and compactness of finite colorings partition the walls of the gallery into finitely many chains. Discard finite chains for the analysis of the tail. Let $P_i$ be the stable parabolic closure of the reflections in successive tails of the $i$th infinite chain. Strict parabolic inclusion decreases rank when passing to subgroups, so these closures stabilize. They are infinite and irreducible, and each sufficiently late tail contains finitely many walls determining $P_i$ \cite[Section 2.1 and Lemma 2.11]{CCT}.
+
+If two rows are mutually cofinal for dominance, their stable closures agree. To see the inclusion in one direction, conjugate $P_j$ to a standard parabolic. After conjugation the roots are still positive sufficiently far out. Every sufficiently late root in the $i$th row is dominated by a positive root in $P_j$ and belongs to its root system by downward closure. Reverse the roles for equality.
+
+If cofinality fails in one direction, choose a wall $a$ in the $i$th row that no later root of the $j$th row dominates. Choose a finite chain $V$ sufficiently late after $a$, of the length required by the grid lemma and with $\Pc(V)=P_i$. Here $\Pc$ of a set of walls means the parabolic closure of their reflections. Every wall in the $j$th row crossed after $V$ is transverse to every wall of $V$: otherwise its root would dominate one of the roots in $V$ and hence also the root of $a$. In that row choose a finite chain $J$ such that both $J$ and its interior $\mathring J$ have parabolic closure $P_j$. For this choice, leave sufficiently many walls at the beginning, select finitely many walls in the subsequent tail determining $P_j$, and add sufficiently many walls at the end. By the grid lemma \cite[Proposition 3.14]{CCT}, either $P_i=P_j$ is higher-rank irreducible affine, or $P_j\leq P_i^\perp$, the parabolic factor commuting with $P_i$. Thus distinct $P_i$ commute elementwise.
+
+Every sufficiently late tail of the gallery has wall reflections generating $W_T$. Indeed, in coordinates based at the start of that tail, write $v_k=a_1\cdots a_k$ for local prefixes and $t_k=v_{k-1}a_kv_{k-1}^{-1}$ for the wall reflections. The identities $v_k=t_k v_{k-1}$ and $a_k=v_{k-1}^{-1}t_kv_{k-1}$ show that the two sets generate the same group. Every letter of $T$ occurs in the tail. Conjugating back inside $W_T$ preserves this conclusion.
+
+Hence the $P_i$ generate $W_T$, and each is normal in $W_T$, since distinct $P_i$ commute. A nontrivial normal parabolic in an irreducible Coxeter group must be the whole group. In fact a normal parabolic equals a standard parabolic $W_I$ in its conjugacy class. If $\varnothing\ne I\subsetneq T$, take adjacent $j\in I$ and $s\in T\setminus I$. The reflection $sjs$ has root $s\alpha_j$ with nonzero $\alpha_s$ coordinate and therefore does not belong to $W_I$. This contradicts normality. Thus all $P_i$ equal $W_T$.
+
+In the nonaffine case the grid alternatives now exclude failure of mutual cofinality. Each retained wall is therefore dominated by all sufficiently late wall roots of the gallery. For a prescribed nonempty compact subset $K$ of $L(\mathbf s)$, successively approximate finite $1/k$-nets of $K$ by wall roots, increasing the gallery index and the dominance order at every choice. These approximations have accumulation set exactly $K$. In the affine case $L(\mathbf s)$ is a singleton, so any infinite row suffices.
+
+For the converse, take a horofunction limit of the chambers $r_{\beta_n}$. The chambers escape every finite ball, since $r_{\beta_n}$ inverts all $\beta_i$ for $i\le n$. Klisse's theorem represents this limit by a geodesic ray from the identity \cite[Theorem 3.5]{Klisse}. More explicitly, on the adjacent chambers of an edge dual to a given wall the difference of distances to a chamber is $+1$ or $-1$ according to its side. This follows from the wall formula for word distance. For the wall of $\beta_i$ the differences for $r_{\beta_n}$ are eventually those of the far side. They therefore have the far-side sign along sufficiently late vertices of the representative ray. This ray crosses every specified wall.
+
+After a finite prefix, the recurrent letters of the representative word split into pairwise commuting components. In local coordinates all subsequent chain walls belong to one component, since roots in different components are orthogonal. Keep the original finite prefix and retain just the letters of that component in the remaining word. This gives a reduced word by commuting the omitted letters past the retained ones in every finite prefix. Omitted letters fix the root span of the retained component, so the selected walls retain their original labels. This produces the required connected word.
+\end{proof}
+
+\begin{corollary}\label{cor:word}
+The assertion $K(C)\subseteq E(W)$ for every strict dominance chain is equivalent to $\conv L(\mathbf s)\subseteq E(W)$ for every connected infinite reduced word.
+\end{corollary}
+
+For a general infinite reduced word, one can instead test its recurrent components separately. Delete a finite prefix, restrict its tail to the letters of each component of $T$, and transport the resulting direction sets by the deleted prefix. Every chain carried by the original word has its accumulation set in one of these sets, and Theorem~\ref{thm:word} realizes each set by a single carried chain. In the standard representation of $D_\infty\times D_\infty$, for example, each factor contributes one affine limit root, and the whole group has just these two limit roots. A gallery alternating between factors has both accumulation points, but any dominance chain stays in one factor.
+
+\section{A Cayley-label criterion}\label{sec:criterion}
+
+Use rational coordinates in the normalized hyperplane $H$. Call an open box $U\subset H$ dihedral-free if it contains no limit direction of any infinite dihedral reflection subgroup of $W$. The chamber edge from $w$ to $ws$ specifies the reflection $wsw^{-1}$ and its positive root. Thus this test uses pairs of wall labels and their isotropic directions in the root plane. By \cite[Theorem 4.2]{HLR}, an open $U$ is dihedral-free exactly when $U\cap E(W)=\varnothing$.
+
+\begin{theorem}\label{thm:criterion}
+The following conditions are equivalent.
+\begin{enumerate}
+\item Every strict dominance chain $C$ satisfies $K(C)\subseteq E(W)$.
+\item For every connected infinite reduced word $\mathbf s$ and every pair of bounded rational open boxes with $\overline D\subset U$ and $U$ dihedral-free, there exist a rational linear functional $\lambda$ on $V$, a real $\varepsilon>0$, and $N\ge1$ such that
+\[
+ \min_{z\in\overline D}\lambda(z)>0,\qquad
+ \lambda(w_{n-1}\alpha_{s_n})
+ \leq -\varepsilon h(w_{n-1}\alpha_{s_n})\quad(n\geq N).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Under (1), Corollary~\ref{cor:word} gives $\conv L(\mathbf s)\subseteq E(W)$. Strictly separate the two disjoint compact convex sets $\conv L(\mathbf s)$ and $\overline D$. The positive separation margin allows rational coefficients. An affine functional on $H$ extends linearly to $V$ by using $h$ for the constant term. All sufficiently late wall directions inherit a strictly negative margin, since otherwise a subsequence violating that margin would accumulate in $L(\mathbf s)$. Multiplying by root height gives (2). Conversely, if there is a missing point $z\in K(C)\setminus E$, put it in boxes $D\subseteq\overline D\subset U\subseteq H\setminus E$. The connected word given by Theorem~\ref{thm:word} has $A(C)\subseteq L(\mathbf s)$. Condition (2) forces $\lambda\leq-\varepsilon$ on $\conv L(\mathbf s)$, contradicting $\lambda(z)>0$.
+\end{proof}
+
+The criterion reads the full wall sequence of an ordinary reduced word, without choosing marked roots from the sequence. It still quantifies over infinite words and requires the dihedral-free condition on open boxes. A finite forbidden-diagram classification and a uniform terminating procedure are open in this treatment. The singleton assertion in Hohlweg--Labb\'e's Conjecture~3 \cite{HL} is separate from the convex-hull conclusion of Theorem~\ref{thm:criterion}.
+
+\begin{thebibliography}{99}
+\bibitem{CCT} C. H. Cashen, M. Chu, and J. Tao, \emph{Hyperbolic models and stability recognition for Coxeter groups}, \href{https://cashenchris.github.io/publications/Coxeter_hyperbolic.pdf}{preprint}.
+\bibitem{DHR} M. Dyer, C. Hohlweg, and V. Ripoll, \emph{Imaginary cones and limit roots of infinite Coxeter groups}, \href{https://arxiv.org/abs/1303.6710}{arXiv:1303.6710}.
+\bibitem{FuReeves} X. Fu, L. Reeves, and L. Xu, \emph{Affine reflection subgroups of Coxeter groups}, \href{https://arxiv.org/abs/1911.07237}{arXiv:1911.07237}.
+\bibitem{HL} C. Hohlweg and J.-P. Labb\'e, \emph{On inversion sets and the weak order in Coxeter groups}, \href{https://arxiv.org/abs/1502.06926}{arXiv:1502.06926}.
+\bibitem{HLR} C. Hohlweg, J.-P. Labb\'e, and V. Ripoll, \emph{Asymptotical behaviour of roots of infinite Coxeter groups}, \href{https://arxiv.org/abs/1112.5415}{arXiv:1112.5415}.
+\bibitem{Klisse} M. Klisse, \emph{Topological boundaries of connected graphs and Coxeter groups}, \href{https://arxiv.org/abs/2010.03414}{arXiv:2010.03414}.
+\bibitem{MT} M. Mihalik and S. Tschantz, \emph{Geodesically tracking quasi-geodesic paths for Coxeter groups}, \href{https://arxiv.org/abs/1112.3397}{arXiv:1112.3397}.
+\end{thebibliography}
+\end{document}
