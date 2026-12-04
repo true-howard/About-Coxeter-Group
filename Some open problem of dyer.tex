@@ -1612,11 +1612,15 @@ Every root comes from one irreducible factor. Thus $E$ is the finite union of th
 \end{proof}
 
 \subsection{Local connectedness}
-Which root systems have a locally connected limit-root set $E(\Phi)$?
-
+For a fixed based root system $\Phi$, when is its limit-root set
+$E(\Phi)$ locally connected?
 
 \par\medskip
-\noindent\textbf{Status.} Partially solved. Boundary local-connectedness results apply when the required identification with the limit-root set is established.
+\noindent\textbf{Status.} \(\checkmark\) Solved for a fixed based root system.
+Theorem~\ref{thm:lc-root-label-chain} characterizes local connectedness
+by a chain condition on the actual real-root labels of $\Phi$, tested at
+every scale. Proposition~\ref{prop:lc-affine-rank} gives a finite
+obstruction in the presence of suitable affine factors.
 
 \par\medskip
 \noindent\textbf{Previous work and verified progress.}
@@ -1624,10 +1628,253 @@ Dasgupta--Hruska prove local connectedness of the Bowditch boundary
 for relatively one-ended relatively hyperbolic pairs
 \cite{DH2024}, removing earlier restrictions on peripheral groups.
 This settles the corresponding case for $E$ whenever an equivariant
-homeomorphism from that boundary to $E$ is available. It is a conditional
-application, not a theorem that every limit-root set is locally connected;
-a continuous boundary surjection alone should not be described as a
-homeomorphism.
+homeomorphism from that boundary to $E$ is available.
+
+\medskip
+\noindent\textbf{A criterion in terms of real-root labels.}
+Fix a finite-rank based root system with $V=\operatorname{span}(\Pi)$,
+and write $\lambda(\alpha,\beta)=B(\alpha,\beta)$ for the numerical
+label of a pair of real roots. Fix a linear height $h$ that is strictly
+positive on the nonzero positive cone, and write $h_\alpha=h(\alpha)$.
+When $B$ is nondegenerate, use the distance on the section $h=1$
+given by
+\[
+ d_\lambda(x,y)=\max_{s\in S}|B(x,\alpha_s)-B(y,\alpha_s)|.
+\]
+The simple roots span $V$, so this distance induces the usual topology on
+the section. Also, $h$ is a fixed linear combination of the functionals
+$B(-,\alpha_s)$. In particular, the test $d_\lambda(\widehat\alpha,
+\widehat\beta)<u$ on positive real roots is exactly the family of inequalities
+\begin{equation}\label{eq:lc-label-comparisons}
+ \big|h_\beta\lambda(\alpha,\alpha_s)
+       -h_\alpha\lambda(\beta,\alpha_s)\big|
+ <u h_\alpha h_\beta\qquad(s\in S).
+\end{equation}
+
+When $B$ is degenerate, these pairings detect directions only modulo
+the radical. In the fixed realization the missing coordinates can be
+computed from labels along a reflection word. If
+$\beta_0=\alpha_t$, $\beta_j=s_j\beta_{j-1}$, and $\alpha=\beta_k$, then
+\[
+ \alpha=\alpha_t-2\sum_{j=1}^k
+          \lambda(\beta_{j-1},\alpha_{s_j})\alpha_{s_j}.
+\]
+Evaluate this sum in the given root space, using the prescribed linear
+relations among the simple roots, and divide by its height. In this case
+let $d_\lambda$ be the distance given by any fixed norm on $V$, evaluated on
+directions computed in this way. In both cases the comparison
+$d_\lambda(\widehat\alpha,\widehat\beta)<u$ is evaluated from the labels
+in the fixed root system, with its given simple-root relations when needed.
+
+\begin{theorem}[Real-root label criterion]\label{thm:lc-root-label-chain}
+The set $E$ is locally connected if and only if, for every $r>0$, there
+is a $\delta>0$ with the following property. For every $\varepsilon>0$,
+there is an $H\ge\varepsilon^{-1}$ such that any two positive roots
+$\alpha,\beta$ with heights at least $H$ and
+$d_\lambda(\widehat\alpha,\widehat\beta)<\delta$ can be joined by a finite
+chain of positive roots $\alpha=\gamma_0,\ldots,\gamma_\ell=\beta$ satisfying
+\[
+ h(\gamma_j)\ge H,\qquad
+ d_\lambda(\widehat\alpha,\widehat\gamma_j)<r,\qquad
+ d_\lambda(\widehat\gamma_j,\widehat\gamma_{j+1})<\varepsilon
+\]
+at all applicable indices.
+\end{theorem}
+\begin{proof}
+The normalized positive cone is compact, and the directions of roots of
+height at least $H$ approach $E$ uniformly as $H\to\infty$. Indeed, any
+sequence with heights tending to infinity has a convergent subsequence
+of distinct normalized root directions. Conversely, each point of $E$
+is approached by roots of arbitrarily large height, since
+$B(\widehat\alpha,\widehat\alpha)=h_\alpha^{-2}$ and every limit root is
+isotropic \cite[Theorem~2.7]{HLR}. In a dependent realization isotropy
+also follows by lifting a convergent sequence of distinct directions to
+the compact normalized positive section of the free simple-basis model,
+using the pulled-back height, and projecting a subsequential limit. If
+$E$ is empty, compactness makes the high-root sets eventually empty, and
+the assertion is immediate.
+
+Suppose $E$ is locally connected. Cover $E$ by finitely many connected
+relatively open sets of diameter less than $r/3$, and choose $\delta$
+less than a third of a Lebesgue number of this cover. For sufficiently
+large $H$, any two high roots with direction distance less than $\delta$
+can be approximated by points in the same member of the cover. The
+approximation can be made simultaneously less than $\delta/3$, $r/6$,
+and $\varepsilon/6$ by increasing $H$. In that connected set the two
+points are joined by a finite chain with steps less than $\varepsilon/3$,
+since the classes for this chain relation are relatively open.
+Approximate its intermediate vertices by directions of roots of height
+at least $H$, and use the original root directions at the endpoints.
+The resulting chain satisfies the required bounds.
+
+Conversely, fix $r$ and its associated $\delta$, and let $x,y\in E$ have
+distance less than $\delta$. Apply the condition with
+$\varepsilon\to0$ to high roots whose directions converge to $x$ and
+$y$. The finite sets of chain directions have a Hausdorff-convergent
+subsequence in the compact normalized positive cone. Its limit is
+contained in $E$ because $H\ge\varepsilon^{-1}$, contains $x,y$, and is
+contained in the closed ball of radius $r$ about $x$. It is connected.
+Otherwise the two sides of a separation of the compact limit set are at
+positive distance, and sufficiently fine approximating chains cannot
+meet both sides. Now let $O$ be relatively open in $E$ and $x\in O$.
+Choose $r$ so that the closed ball in $E$ lies in $O$. Every point of $E$
+within distance $\delta$ of $x$ belongs to the component of $x$ in
+$O$. Thus every component of every relatively open set is open, which
+is equivalent to local connectedness.
+\end{proof}
+
+\medskip
+\noindent\textbf{A finite obstruction from affine factors.}
+In the following setting a finite matrix of labels of the given root
+system detects failure of local connectedness.
+
+\begin{proposition}[An affine rank obstruction]\label{prop:lc-affine-rank}
+Assume that the simple roots form a basis, and let $S=J\sqcup K$ with
+$B|_{V_J}$ positive semidefinite. Let $J_i$ be the irreducible affine
+components of $J$, and let $\delta_i$ be their normalized positive null
+roots. Write $d_i(v)=-B(v,\delta_i)$ and assume
+\[
+ d_i(\alpha_a)>0
+          \qquad (a\in K,\ J_i\text{ an affine component of }J).
+\]
+For a set $A$ of at least two affine components form the matrix
+\[
+ D_A=\bigl(d_i(\alpha_a)\bigr)_{i\in A,\,a\in K}.
+\]
+If $K$ contains an irreducible affine standard subsystem and $D_A$ has
+full column rank, then $\operatorname{conv}\{\delta_i:i\in A\}\subseteq E$
+and $E$ fails to be locally connected at each point of its relative
+interior.
+\end{proposition}
+\begin{proof}
+For this proof take $h$ to be the sum of simple-root coefficients.
+Changing the positive height gives a projective homeomorphism of the
+sections and rescales the rows of $D_A$ by positive factors.
+Write $y=y_J+y_K$ in simple-root coordinates and let $h_K(y)=h(y_K)$.
+Put $F=E\cap V_J$ and
+\[
+ C_J=\{y\in E\setminus F:B(y,\alpha_s)\le0\text{ for every }s\in J\}.
+\]
+For $y\in C_J$, isotropy and the nonpositive pairings on $J$ imply
+\begin{equation}\label{eq:lc-affine-antidominant}
+ 0\le B(y_K,y_K)+B(y_K,y_J).
+\end{equation}
+If a sequence in $C_J$ approached $z\in F$, divide by $h_K(y)$ and take
+a subsequence on which $y_K/h_K(y)$ converges to $\theta$. The limit
+of \eqref{eq:lc-affine-antidominant} gives $B(\theta,z)\ge0$. Since
+$B|_{V_J}$ is positive semidefinite, every point of $F$ is a convex
+combination of the $\delta_i$. The strict pairings with the external
+simple roots give $B(\theta,z)<0$. Thus $C_J$ is compact and disjoint
+from $F$.
+
+For each affine block choose a positive-definite complement to its
+null line. In this complement write $v_i$ for a vector of its Euclidean
+translation lattice \cite{Davis2008}. The corresponding element $T_{v_i}$
+acts on the complement by $u\mapsto u-B(u,v_i)\delta_i$, with a choice
+of sign for the lattice parameters. Its ambient action is
+\[
+ T_{v_i}y=y+B(y,\delta_i)v_i
+ -\bigl(B(y,v_i)+\tfrac12 B(y,\delta_i)B(v_i,v_i)\bigr)\delta_i.
+\]
+Indeed, $T_{v_i}y-y\in V_{J_i}$, so preservation of the pairing with
+$T_{v_i}u$ determines the complement component of the difference.
+Preservation of the square determines the null component on
+$B(y,\delta_i)\ne0$, and the formula then extends by linearity.
+The lattice has finite index in its affine factor, and distinct factors
+are orthogonal. Hence the leading term of $h(wy)$ for $w\in W_J$ with
+translation vector $v=(v_i)$ is
+$\tfrac12\sum_i d_i(y)\|v_i\|^2$, with error $O(1+\|v\|)$ on compact
+sets. Here the norm in each translation lattice comes from $B$ on its
+positive-definite complement. The possible factors from the finite
+coset representatives give a uniform error bound.
+
+For $y\in E\setminus F$, all $d_i(y)$ are positive and are preserved by
+$W_J$. Every $wy$ lies in the nonnegative cone over $E$
+\cite[Theorems~2.2--2.3]{DHR}. The height therefore attains a minimum
+on the $W_J$-orbit, and at a minimum a simple reflection in $J$ cannot
+decrease the height. Thus $W_J\cdot C_J=E\setminus F$. These translates
+are locally finite in $E\setminus F$: the quadratic growth is uniform
+on $C_J$ because all $d_i$ are bounded below there, while the exterior
+coordinates are unchanged before normalization. Translates with
+unbounded translation vectors consequently have normalized exterior
+coordinates tending uniformly to zero.
+
+If $y\in C_J$ and $w\cdot y\in C_J$ for $w\in W_J$, then $wy=y$ before
+normalization. To see this, for a reduced word $w=s_1\cdots s_k$,
+expand $wy-y$ as
+\[
+ -2\sum_{j=1}^k B(y,\alpha_{s_j})
+                      s_1\cdots s_{j-1}\alpha_{s_j}.
+\]
+Every summand has nonnegative coefficients. Apply the corresponding
+expansion for $w^{-1}$ to $wy$ to get the reverse coordinate inequality.
+The equality also forces every letter of the displayed reduced word to
+belong to $\{s\in J:B(y,\alpha_s)=0\}$. Thus an overlap between chamber
+translates uses only the walls through the common chamber representative.
+
+Let $\theta_0$ be the normalized positive null root of an irreducible
+affine standard subsystem contained in $K$. This is a limit root
+\cite[\S2.3]{HLR}. For every $i\in A$ choose $s_i\in J_i$ with
+$B(\theta_0,\alpha_{s_i})<0$, which exists because $d_i(\theta_0)>0$.
+For $z\in C_J$ on the wall $B(z,\alpha_{s_i})=0$, the nonpositive
+off-diagonal entries give $z_{s_i}\ge -B(z_K,\alpha_{s_i})$. Using
+\eqref{eq:lc-affine-antidominant} gives
+\begin{equation}\label{eq:lc-affine-wall}
+ B(\theta,\theta)\ge B(\theta,\alpha_{s_i})^2,
+ \qquad \theta=z_K/h_K(z).
+\end{equation}
+In particular, $\theta$ cannot equal $\theta_0$.
+
+Set $T=J\setminus\{s_i:i\in A\}$ and $U=W_T\cdot C_J$. By local
+finiteness and the overlap property, the boundary of $U$ in $E\setminus F$
+lies in $W_T$-translates of the removed walls. In fact a boundary point
+off $F$ must belong to a translate indexed by $W_T$ and to one indexed
+outside $W_T$. The relative word fixes its chamber representative, so
+some removed wall contains that representative. For each $i\in A$,
+$W_T$ acts through a finite parabolic factor on the $J_i$ coordinates.
+Those coordinates are bounded on the raw set $W_T C_J$. Since the
+exterior height is preserved and is bounded below on $C_J$, any point
+of $\overline U\cap F$ has zero coordinates on every $J_i$ with $i\in A$.
+
+Fold $\theta_0$ into $C_J$ by $W_J$ to obtain $y$, so that
+$y_K/h_K(y)=\theta_0$. Fix $x=\sum_{i\in A}t_i\delta_i$ in the
+relative interior of the indicated face, with $t_i>0$ and
+$\sum_{i\in A}t_i=1$. Choose commuting lattice translations $w_n$ in
+the selected factors so that their parameters satisfy
+\[
+ \frac{\|v_{i,n}\|^2}{n^2}\longrightarrow\frac{t_i}{d_i(y)}
+                   \qquad(i\in A).
+\]
+Such sequences are obtained by approximating multiples of fixed lattice
+directions. The translation formula gives $w_n\cdot y\to x$. This also
+proves that the whole face lies in $E$ by closedness.
+
+The boundaries of $w_n\cdot U$ stay away from a fixed neighborhood of
+$x$ for all sufficiently large $n$. Their part on $F$ has zero selected
+coordinates, because $W_J$ fixes $F$ pointwise. Otherwise, after passage
+to a subsequence there would be boundary points $w_nu_n\cdot z_n\to x$
+with $u_n\in W_T$ and $z_n\in C_J$ on one fixed removed wall. Take
+$z_n\to z\in C_J$. For $i\in A$, the raw $J_i$-coordinate sum of
+$w_nu_n z_n$, divided by $n^2$, converges to
+$t_i d_i(z)/(2d_i(y))$. The error estimate is uniform in $u_n$ since
+its action in each selected block ranges over a finite parabolic group.
+Comparing the ratios of the selected coordinate sums with the ratios
+$t_i/t_j$ shows that $(d_i(z))_{i\in A}$ and $(d_i(y))_{i\in A}$ are
+proportional. These pairings depend only on the exterior coordinates,
+so $D_A(z_K/h_K(z))$ is proportional to $D_A\theta_0$. Full column rank
+and height-one normalization force $z_K/h_K(z)=\theta_0$, contradicting
+\eqref{eq:lc-affine-wall}.
+
+In a sufficiently small relative ball about $x$, the subset in
+$w_n\cdot U$ is therefore clopen for all large $n$. It contains
+$w_n\cdot y$ and excludes $x\in F$. As $w_n\cdot y\to x$, no connected
+neighborhood of $x$ can be contained in that ball.
+\end{proof}
+
+The entries of $D_A$ are linear combinations of the simple-root labels,
+with coefficients determined by the positive kernel vectors of the
+affine Gram blocks. In particular, if $K$ is an affine pair and $A$
+has two elements, the rank test is exactly $\det D_A\ne0$.
 
 \subsection{Total disconnectedness}
 Which root systems have a totally disconnected limit-root set $E(\Phi)$?
