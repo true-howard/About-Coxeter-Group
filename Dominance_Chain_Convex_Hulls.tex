@@ -1,0 +1,821 @@
+% Compile twice with pdfLaTeX to resolve the cross-references.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.07in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\co}{conv}
+\DeclareMathOperator{\Acc}{Acc}
+\DeclareMathOperator{\Inv}{Inv}
+\DeclareMathOperator{\Pc}{Pc}
+\DeclareMathOperator{\Pos}{Pos}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\raggedbottom
+
+\title[Convex hulls of dominance-chain accumulation sets]
+      {Convex hulls of accumulation sets of dominance chains}
+\keywords{Coxeter groups, dominance order, limit roots, imaginary cone}
+\date{December 5, 2026}
+\begin{document}
+
+\begin{abstract}
+Let $A(C)$ be the set of accumulation points of the normalized roots of an
+infinite dominance chain in a finite-rank Coxeter system. We prove that
+every point of the convex hull of $A(C)$ is a limit root of the ambient
+root system. The result holds for any fixed real symmetric based
+realization. The proof places the chain in a reduced gallery and identifies
+the face of the closed imaginary cone contracted by the inverse gallery
+prefixes. Near each extreme point of its normalized section we find a pair
+of comparable wall roots whose heights have bounded ratio. Products of the
+two reflections then give all points on the segments needed to fill the face.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $(W,S)$ be a Coxeter system with $S$ finite. Fix a real symmetric based
+root system $(V,\Delta,B)$ for $(W,S)$, where
+$\Delta=\{\alpha_s:s\in S\}$ and $B(\alpha_s,\alpha_s)=1$.
+We write $\Phi^+$ for the positive roots. Given a linear functional $h$
+strictly positive on $\Delta$, put $\wh x=x/h(x)$ whenever $h(x)>0$.
+The limit-root set $E$ is the set of accumulation points of the normalized
+positive roots in the affine hyperplane $h=1$.
+
+A chamber $w$ inverts a positive root $\gamma$ if $w^{-1}\gamma\in-\Phi^+$.
+We write $\alpha\prec\beta$ if $\alpha\ne\beta$ and every chamber inverting
+$\beta$ also inverts $\alpha$. For a chain
+$C_0=(\beta_i)_{i\ge1}$ with $\beta_i\prec\beta_{i+1}$, let
+$A(C_0)$ denote the accumulation set of $(\wh{\beta_i})_{i\ge1}$.
+Dyer, Hohlweg, and Ripoll proved that the points of $A(C_0)$ are
+pairwise orthogonal and isotropic \cite[Proposition~6.8]{DHR}.
+In particular, their convex hull lies in the isotropic cone of $B$.
+The following result places this convex hull in $E$.
+
+\begin{theorem}\label{thm:main}
+For every infinite strict dominance chain $C_0$ of positive roots,
+\[
+                        \co A(C_0)\subseteq E.
+\]
+\end{theorem}
+
+In particular, if $x,y\in A(C_0)$ and $0<t<1$, then $(1-t)x+ty$ is
+approximated by normalized real roots of the ambient system. The roots
+used for this approximation may lie outside $C_0$. Throughout the proof,
+the label of a pair of roots is its actual value under $B$, including all
+permitted simple-root pairings $B(\alpha_s,\alpha_t)\le-1$ when
+$m_{st}=\infty$. No hypothesis on the Witt index is required.
+
+\section{Carrying galleries}\label{sec:carrier}
+
+We first assume that the simple roots $\Delta=\{\alpha_s:s\in S\}$
+are linearly independent. Set $V_+=\sum_{s\in S}\R_{\geq 0}\alpha_s$
+and choose the height function $h(\sum_s x_s\alpha_s)=\sum_s x_s$.
+We return to the choice of normalization at the end of the proof. Write
+\[
+  K=\{x\in V_+:B(x,\alpha_s)\leq 0\text{ for all }s\in S\},
+  \qquad \mathcal C=\R_{\geq 0}\co E.
+\]
+The closed imaginary cone $\mathcal C=\overline{WK}$ is a
+$W$-invariant convex cone contained in $V_+$, and
+$B(x,y)\leq 0$ for $x,y\in\mathcal C$. Only finitely many positive roots
+have height below any given bound. If $\alpha\prec\beta$, then
+\[
+ B(\alpha,\beta)\geq 1,\qquad
+ \beta-\alpha\in\mathcal C,\qquad h(\alpha)<h(\beta).
+\]
+The reflection in a root $\alpha$ is given by
+$r_\alpha x=x-2B(x,\alpha)\alpha$. We use the root-system facts above
+in the form given in \cite{HLR}, \cite[Theorems~2.2 and~5.11]{DHR}
+and \cite[Corollary~4.15]{Fu}.
+
+Let $s_1s_2\cdots$ be an infinite reduced word. Put $w_0=1$,
+$w_j=s_1\cdots s_j$ and $\rho_j=w_{j-1}\alpha_{s_j}$. The $\rho_j$
+are the positive roots of the walls crossed by the corresponding
+gallery. Set
+\[
+ I=\{\rho_j:j\geq 1\},\qquad
+ L=\Acc\{\wh{\rho_j}:j\geq 1\}.
+\]
+
+\begin{lemma}\label{lem:carrier}
+Every infinite strictly increasing dominance chain is carried by an
+infinite reduced gallery. After discarding a finite prefix, taking its
+last chamber as base chamber, and restricting to an irreducible
+standard parabolic subgroup, one can arrange that the gallery carries
+a tail of the chain and that every simple generator occurs infinitely
+often. If this irreducible Coxeter system is not of affine type, then,
+with finitely many exceptions, each wall root of the gallery is
+strictly dominated by every sufficiently late wall root.
+\end{lemma}
+
+\begin{proof}
+Let $o$ be the identity chamber and let $d$ be the word metric on
+chambers. For $z_n=r_{\beta_n}o$, consider the normalized distance
+function $f_n(v)=d(v,z_n)-d(o,z_n)$. If $n\geq i$, then $z_n$ inverts
+$\beta_n$, so it inverts $\beta_i$. At least $n$ walls therefore
+separate $z_n$ from $o$. Passing to a subsequence, the functions
+$f_n$ converge pointwise. For an oriented edge $(u,v)$ the difference
+$d(v,z)-d(u,z)$ takes the value $1$ or $-1$ according to the side of
+its wall containing $z$. Thus the limiting function selects the side
+opposite $o$ at each of the chain walls. No chamber lies on the far
+side of infinitely many walls from $o$, so this limit belongs to the
+horofunction boundary. By \cite[Corollary~2.12 and Theorem~3.5]{Klisse},
+it is represented by a geodesic ray starting at $o$. Applying the
+same edge-difference formula to the chambers on the ray shows that
+the ray crosses every chain wall.
+
+Delete a finite prefix after which only recurrent letters occur.
+The connected components of the diagram on these letters commute
+pairwise. In coordinates based at the beginning of the suffix, roots from
+distinct components are orthogonal. The remaining chain roots are
+positive in these coordinates and retain their pairings. Since the
+pairing of two comparable roots is at least $1$, they all belong to
+one component $J$. Retain only the letters in $J$. In each finite
+prefix, the deleted letters can be commuted past the retained ones,
+so the resulting gallery is reduced. Those letters fix the span of
+the simple roots in $J$, hence the retained walls have the same root
+labels. We now work inside $W_J$.
+
+Disjoint walls crossed by a reduced gallery have nested far
+half-spaces, in the order of crossing. Its incomparable wall roots
+therefore correspond to transverse walls. There is a uniform bound
+$D$ on the number of pairwise transverse walls
+\cite[Theorem~5.1]{MT}. By Dilworth's theorem the roots in every
+finite prefix split into at most $D$ increasing chains. A diagonal
+choice of the resulting $D$-colorings gives such a partition of the
+whole gallery.
+
+Discard the finite chains in this partition. For each remaining chain,
+the parabolic closures of its successive tails form a descending
+sequence. A strict inclusion of parabolic subgroups lowers rank, so
+the closures stabilize at a subgroup $P_i$. Here the parabolic closure
+of a set of walls is that of their reflections. The subgroup $P_i$ is
+infinite and irreducible, and some finite subchain of any sufficiently
+late tail already has closure $P_i$ \cite[Section~2.1 and Lemma~2.11]{CCT}.
+
+Suppose two of the chains are mutually cofinal for dominance. Then
+$P_i=P_j$. Indeed, conjugate $P_j$ to a standard parabolic $W_H$.
+The conjugating element changes the sign of only finitely many
+positive roots. In the new coordinates, if $\eta\prec\gamma$ are
+positive and $\gamma\in\Phi_H^+$, then
+$\gamma-\eta\in\mathcal C\subseteq V_+$ implies that $\eta$ is
+supported in $H$, so $\eta\in\Phi_H^+$
+\cite[Proposition~5.18]{DHR}. Cofinality gives $P_i\leq P_j$.
+Interchanging the two chains gives the reverse inclusion.
+
+If cofinality fails in one direction, take a wall $M$ of the first
+chain which no later wall of the second chain dominates. Beyond $M$,
+choose a finite subchain $V$ of the first chain with parabolic closure
+$P_i$ and of the length required by the grid lemma. Every sufficiently
+late wall of the second chain is transverse to every wall of $V$.
+Indeed, a disjoint wall crossed after $V$ would dominate a wall of
+$V$, and hence $M$. In that tail of the second chain choose a finite
+subchain $H'$ of the required length whose interior subchain
+$\mathring H'$ still has parabolic closure $P_j$. This is possible
+by choosing a finite subchain that determines $P_j$ after leaving
+enough walls at its beginning, and then appending enough walls at its
+end. The grid lemma \cite[Proposition~3.14]{CCT} implies that
+$P_i=P_j$ is irreducible affine of higher rank, or that
+$P_j\leq P_i^\perp$, where $P_i^\perp$ is the parabolic factor
+commuting with $P_i$.
+
+In particular, distinct subgroups among the $P_i$ commute elementwise.
+Together they generate $W_J$. To see this, take any sufficiently late
+tail, and write $v_k=t_1\cdots t_k$ for its local prefixes. Its wall
+reflections $b_k=v_{k-1}t_kv_{k-1}^{-1}$ satisfy $v_k=b_kv_{k-1}$.
+Thus the $b_k$ generate all the $t_k$, and every generator of $W_J$
+occurs in the tail. Changing back to the earlier coordinates conjugates
+this group by an element of $W_J$. Each $P_i$ is consequently normal
+in $W_J$. A normal parabolic subgroup equals each of its conjugates, including
+a standard conjugate $W_H$. For $\varnothing\ne H\subsetneq J$ there are noncommuting
+$j\in H$ and $t\in J\setminus H$. The root $t\alpha_j$ has nonzero
+$t$-coordinate, so $tjt\notin W_H$, contradicting normality.
+Thus every nontrivial normal parabolic subgroup is $W_J$, and every $P_i=W_J$. If $W_J$ is not of affine type,
+both alternatives for failure of cofinality are now excluded. Since
+there are only finitely many chains, each wall in the retained chains
+is dominated by every sufficiently late wall of the gallery.
+\end{proof}
+
+Restoring a deleted prefix $w$ acts on normalized limit roots by
+$x\mapsto\wh{wx}$. For $x,y\in\mathcal C$ of height one and
+$0\leq t\leq1$,
+\[
+ \wh{w((1-t)x+ty)}
+ =\frac{(1-t)h(wx)\wh{wx}+t h(wy)\wh{wy}}
+        {(1-t)h(wx)+t h(wy)}.
+\]
+Both heights in the denominator are positive. Hence the projective
+action maps each segment onto the segment joining the images of its
+endpoints, and takes convex hulls to convex hulls. The limit roots of
+a standard parabolic subsystem are also limit roots of the ambient
+system. It therefore suffices to prove $\co L\subseteq E$ in the
+irreducible system furnished by Lemma~\ref{lem:carrier}.
+
+An irreducible affine system of rank at least three has a single
+limit root \cite[Corollary~2.15]{HLR}. In infinite dihedral type,
+the letters alternate. With $s$ the first letter, set $g=st$ and
+$c=-B(\alpha_s,\alpha_t)\geq1$. The odd and even wall roots are
+$g^k\alpha_s$ and $g^ks\alpha_t$, respectively, for $k\geq0$.
+If $c=1$ and $\delta=\alpha_s+\alpha_t$, they are
+$\alpha_s+2k\delta$ and $\alpha_s+(2k+1)\delta$.
+If $c>1$, put $R=c+\sqrt{c^2-1}$. The eigenvectors
+$R\alpha_s+\alpha_t$ and $R^{-1}\alpha_s+\alpha_t$ of $g$ have
+eigenvalues $R^2$ and $R^{-2}$, respectively. Both $\alpha_s$ and
+$s\alpha_t=2c\alpha_s+\alpha_t$ have positive coefficient on the
+first of these eigenvectors. In either case the normalized odd and
+even subsequences have the same limit. We may henceforth assume that
+the irreducible carrying system is of nonaffine type.
+
+\section{The face determined by a gallery}\label{sec:face}
+
+\begin{proposition}\label{prop:face}
+In the irreducible nonaffine carrying system of
+Lemma~\ref{lem:carrier}, put
+\begin{equation}\label{eq:face}
+ F=\{p\in\mathcal C:w_n^{-1}p\longrightarrow0\},\qquad P=\co L .
+\end{equation}
+Then $F$ is a closed face of $\mathcal C$, and $P=F\cap\{h=1\}$.
+For every $p\in P$ and $\rho\in I$, one has $B(p,\rho)\geq0$.
+The inequality is strict for every wall root outside the finite
+exceptional set of Lemma~\ref{lem:carrier}.
+\end{proposition}
+
+\begin{proof}
+The set of vectors $v$ for which $w_n^{-1}v\to0$ is a linear subspace
+of the finite-dimensional space $V$. Its intersection $F$ with
+$\mathcal C$ is a closed convex cone. If $u,v\in\mathcal C$ and
+$u+v\in F$, the nonnegative coordinates of $w_n^{-1}u$ and
+$w_n^{-1}v$ are bounded above by the corresponding coordinates of
+$w_n^{-1}(u+v)$. Thus $u,v\in F$, proving that $F$ is a face.
+
+Fix $\ell\in L$ and a wall root $\rho_j$. The pairing of $\rho_j$
+with any later wall root is greater than $-1$ if the walls are
+transverse, and at least $1$ if they are disjoint. On a subsequence
+whose normalized wall roots converge to $\ell$, their heights tend
+to infinity. Dividing by those heights gives $B(\ell,\rho_j)\geq0$.
+As $\ell\in E\subseteq\mathcal C$, the vectors
+\[
+ w_j^{-1}\ell=w_{j-1}^{-1}\ell-2B(\ell,\rho_j)\alpha_{s_j}
+\]
+belong to $V_+$ and decrease coordinatewise to some $v\in V_+$.
+The decrements tend to zero. Each generator occurs infinitely often,
+so $B(v,\alpha_s)=0$ for every $s$. The Gram matrix is irreducible
+of indefinite type. By Perron--Frobenius, its least eigenvalue is
+negative and has a strictly positive eigenvector. The kernel is
+orthogonal to this vector in the ordinary coordinate inner product,
+so it contains no nonzero vector of $V_+$. Hence $v=0$ and
+$\R_{\geq0}P\subseteq F$.
+
+Conversely, take $p\in F$ with $h(p)=1$ and write
+$\Pos(p)=\{\gamma\in\Phi^+:B(p,\gamma)>0\}$. If
+$\gamma\in\Phi^+\setminus I$, then $w_n^{-1}\gamma$ is positive
+for every $n$. If $B(p,\gamma)>0$, the inclusion
+$w_n^{-1}r_\gamma p\in V_+$ implies
+\[
+ h(w_n^{-1}p)\geq 2B(p,\gamma)h(w_n^{-1}\gamma).
+\]
+Positive roots have a uniform positive lower bound on height, while
+the left-hand side tends to zero. Thus $\Pos(p)\subseteq I$.
+
+Choose a strictly positive eigenvector $k$ for the least Gram
+eigenvalue. Then $k\in K$ and there is $c>0$ such that
+$B(k,\gamma)\leq-c h(\gamma)$ for all positive roots.
+For $\epsilon>0$ put $q_\epsilon=p+\epsilon k\in\mathcal C$.
+Since $r_\gamma p\in V_+$, we have
+$2h(\gamma) B(p,\gamma)\leq1$. Consequently
+\[
+ B(q_\epsilon,\gamma)>0
+ \quad\Longrightarrow\quad 2\epsilon c\,h(\gamma)^2<1 .
+\]
+In particular, $\Pos(q_\epsilon)$ is finite.
+
+Starting with $q_\epsilon$, reflect the current vector $z$ in a simple
+root $\alpha_s$ whenever $B(z,\alpha_s)>0$. At each step,
+\[
+ \Pos(sz)=s\bigl(\Pos(z)\setminus\{\alpha_s\}\bigr),
+\]
+since $s$ permutes the positive roots other than $\alpha_s$. In the
+original coordinates each step therefore removes a different positive
+root from $\Pos(q_\epsilon)$. All the corresponding walls have
+positive roots in those coordinates, so the resulting word is reduced.
+The process terminates at a vector $k_\epsilon\in\mathcal C\subseteq V_+$
+with nonpositive simple pairings. It gives
+\[
+ q_\epsilon=v_\epsilon k_\epsilon,\qquad k_\epsilon\in K,\qquad
+ \Inv(v_\epsilon)\subseteq\Pos(q_\epsilon)\subseteq\Pos(p)\subseteq I,
+\]
+where $\Inv(v)=\{\gamma\in\Phi^+:v^{-1}\gamma\in-\Phi^+\}$.
+
+For a reduced expression $u=t_1\cdots t_m$, put
+$\eta_i=t_1\cdots t_{i-1}\alpha_{t_i}$. Telescoping yields
+\[
+ ux-x=\sum_{i=1}^m[-2B(x,\alpha_{t_i})]\eta_i\in V_+
+ \qquad (x\in K).
+\]
+In particular, $h(k_\epsilon)\leq h(w_n^{-1}q_\epsilon)$ for every $n$,
+by taking $u=w_n^{-1}v_\epsilon$. First letting $\epsilon\downarrow0$
+and then $n\to\infty$ gives $h(k_\epsilon)\to0$. Taking
+$u=v_\epsilon$ in the same expansion expresses $q_\epsilon-k_\epsilon$
+as a nonnegative linear combination of wall roots in $I$. Each root
+occurs at most once and each coefficient is $O(h(k_\epsilon))$,
+uniformly because $S$ is finite. When the combination is written
+in terms of normalized roots, its total weight tends to $h(p)=1$.
+For each fixed height bound there are only finitely many roots below
+it, and their combined weight tends to zero. It follows that $p$
+belongs to the closed convex hull of every tail of the normalized
+wall sequence. By compactness of the height-one simplex and
+Carath\'eodory's theorem, the intersection of these closed convex
+hulls is $\co L$. Thus $p\in P$.
+
+We have proved that $P$ is a face of $\co E$. In particular, each
+extreme point of $P=\co L$ belongs to the compact set $L$ and is
+extreme in $\co E$. The inequality $B(p,\rho)\geq0$ follows by
+linearity from the inequality already proved for $\ell\in L$.
+Suppose $\rho$ is one of the walls retained in
+Lemma~\ref{lem:carrier} and $B(p,\rho)=0$. Every sufficiently late
+wall root $\gamma$ dominates $\rho$, so that $\gamma-\rho\in\mathcal C$
+and
+\[
+ 0\leq B(p,\gamma)\leq B(p,\rho)=0 .
+\]
+The reflections in those late walls fix $p$. As they generate the
+whole carrying group, $p$ is in the kernel of the Gram matrix. This
+contradicts $p\in V_+$ and $h(p)=1$.
+\end{proof}
+\section{Comparable roots near an extreme point}\label{sec:height}
+
+\begin{lemma}\label{lem:height}
+Let $a$ be an extreme point of $\co E$. Suppose that $a$ is an
+accumulation point of the normalized wall roots of a reduced gallery.
+The gallery contains pairs of positive roots satisfying
+\begin{equation}\label{eq:balance}
+  \alpha_n\prec\beta_n,\qquad \wh{\beta_n}\longrightarrow a,
+  \qquad \liminf_{n\to\infty}\frac{h(\alpha_n)}{h(\beta_n)}>0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose that no such pairs exist. Partition the wall roots of the given
+gallery into $D$ dominance chains, using the finite width bound
+from Lemma~\ref{lem:carrier}. There is an open neighborhood $U$ of $a$
+and a number $H_0$ such that, whenever $\wh\gamma\in U$ and
+$h(\gamma)\ge H_0$, every earlier wall root $\eta\prec\gamma$ of the
+gallery satisfies $h(\eta)<h(\gamma)/2$. Otherwise, shrinking $U$ to
+$a$ and letting $H_0$ tend to infinity gives \eqref{eq:balance}.
+We shall also use the following consequence. Fix $0<c<C$ and let
+$H_n\to\infty$. Suppose that $\mathcal B_n$ consists of wall roots
+of the gallery of heights in $[cH_n,CH_n]$ and that every neighborhood
+of $a$ contains all their directions for sufficiently large $n$. Then
+$|\mathcal B_n|\le D$ eventually. Indeed, if this fails, two distinct
+members of $\mathcal B_n$ belong to the same chain for infinitely many
+$n$. Their heights have ratio at least $c/C$ in increasing order.
+
+Choose distinct wall roots $\beta$ of the gallery with
+$\wh\beta\to a$, and put $H=h(\beta)$. We suppress the sequence index.
+Write $wsw^{-1}$ for a reduced palindrome representing $r_\beta$
+\cite[Remark~2.8]{Fu}. Its central wall root is $\beta=w\alpha_s$.
+Reversing the palindrome and translating by $r_\beta$ pairs its
+first-half wall roots $\rho$ with distinct second-half wall roots
+\begin{equation}\label{eq:wall-partner}
+  \rho^*=-r_\beta\rho=2d\beta-\rho\in\Phi^+,
+  \qquad d=B(\rho,\beta)>0.
+\end{equation}
+The sign of $d$ follows from $2d\beta=\rho+\rho^*$. Let $v$ be the
+chamber of the original gallery immediately before it crosses the wall
+of $\beta$, so that $v^{-1}\beta=\alpha_t$ for some $t\in S$. Since
+$v^{-1}\rho\ne\pm\alpha_t$, the roots $v^{-1}\rho$ and
+$v^{-1}\rho^*=-t(v^{-1}\rho)$ have opposite signs. Thus the original
+gallery has crossed exactly one of these two walls by the time it
+reaches $v$.
+
+If the walls of $\rho$ and $\beta$ are disjoint, the order in which
+the palindrome crosses them gives $\rho\prec\beta$. Consequently
+$\rho$ has already been crossed by the original gallery. Moreover,
+$r_\rho(\beta-\rho)=\beta-(2d-1)\rho\in\mathcal C$, whence
+\begin{equation}\label{eq:partner-bound}
+  d\le \tfrac12\bigl(1+H/h(\rho)\bigr).
+\end{equation}
+If the walls meet, their reflections generate a finite dihedral group.
+Every finite subgroup is conjugate into a spherical standard parabolic
+subgroup. There are only finitely many such standard subgroups, so the
+possible positive pairings of intersecting walls form a finite subset
+of $(0,1)$. Let $b$ be its minimum, and set $b=1$ if this set is empty.
+
+Consider a first-half root $\rho$ with $h(\rho)\le bH$ whose wall has
+not been crossed by the original gallery before $\beta$. Its wall
+meets that of $\beta$. The original gallery has crossed the wall of
+$\rho^*$, and \eqref{eq:wall-partner} gives
+\[
+  bH\le h(\rho^*)\le 2H,\qquad
+  \wh\beta=\frac{h(\rho)}{2dH}\wh\rho
+       +\frac{h(\rho^*)}{2dH}\wh{\rho^*}.
+\]
+The coefficient of $\wh{\rho^*}$ is at least $b/2$. Every summand
+whose coefficient stays bounded away from zero has height tending to infinity
+and has all its accumulation points in $E$. Hence extremality of $a$
+forces all the directions $\wh{\rho^*}$ under consideration to approach
+$a$ uniformly. More explicitly, a sequence of exceptions would give,
+after taking a subsequence in the compact height-one simplex, a convex
+decomposition of $a$ in $\co E$ with positive weight on a point other
+than $a$. The counting bound for $[bH,2H]$ now shows that there are at
+most $D$ such first-half roots missing from the original prefix.
+
+Fix $0<\varepsilon<b$. All first-half roots with height in
+$[\varepsilon H,bH]$ also approach $a$ in direction, uniformly. In
+fact, \eqref{eq:partner-bound} or the bound $d<1$ gives a uniform
+upper bound on $d$ in this range, so the coefficient of $\wh\rho$ in
+\eqref{eq:wall-partner} after normalization is bounded below. Of these
+roots at most $D$ occur in the original prefix, by the counting bound,
+and at most $D$ are missing. Thus the entire first half contains at
+most $2D$ roots in $[\varepsilon H,bH]$ for all sufficiently large $H$.
+
+Take the first wall root of the palindrome whose height is at least
+$bH$, allowing the central wall. Its height is $O(H)$ and its direction
+tends to $a$. This is immediate for the central wall. For a transverse
+wall it follows from \eqref{eq:wall-partner}, and for a disjoint wall
+it follows from $\rho\prec\beta$ and $\beta-\rho\in\mathcal C$.
+If the largest height strictly before the selected root is not $o(H)$,
+pass to a subsequence on which an earlier root has height at least a
+fixed positive multiple of $H$, and select that root. Each replacement
+lies strictly before the first wall of height at least $bH$. There can
+be at most $2D$ replacements. Indeed, after $2D+1$ replacements the
+finitely many retained positive lower bounds on the height ratios have
+a positive minimum. This contradicts the bound for
+$[\varepsilon H,bH]$ on the final subsequence. We have thus found,
+after passing to a subsequence, a wall root $\theta$ such that
+\begin{equation}\label{eq:first-large-wall}
+ h(\theta)\asymp H,\qquad \wh\theta\longrightarrow a,
+ \qquad \max_{i<j}h(\rho_i)=o(H),
+\end{equation}
+where $j$ is the position of $\theta$ and $\rho_i$ denotes the $i$th
+wall root of the palindrome. An empty maximum is taken to be zero.
+
+Write $t$ for the letter at position $j$. If $p<j$ is its previous
+occurrence, telescoping the images of $\alpha_t$ along the intervening
+prefixes gives
+\[
+  \theta+\rho_p=\sum_{p<i<j}-2B(\alpha_t,\alpha_{s_i})\rho_i,
+\]
+where $s_i$ denotes the letter at position $i$. If $t$ occurs for the
+first time at $j$, the formula reads
+$\theta=\alpha_t+\sum_{i<j}-2B(\alpha_t,\alpha_{s_i})\rho_i$.
+The coefficients on the right are nonnegative and uniformly bounded.
+The total height is comparable to $H$ and the normalized sum tends
+to $a$ by \eqref{eq:first-large-wall}. Assign to the direction of each
+summand its contribution to the total height, divided by that total.
+Every weak limit of these probability measures is supported on $E$.
+Indeed, each palindrome crosses each wall at most once and only
+finitely many positive roots have bounded height. Hence every compact
+set of directions disjoint from $E$ carries mass tending to zero.
+The limiting barycenter is $a$. A probability measure on $E$ with
+this barycenter must be the point mass at $a$. Otherwise a linear
+functional which is not almost surely constant separates the measure
+into two positive-mass parts with distinct conditional barycenters,
+contradicting extremality. The height contribution from directions
+outside $U$ is therefore $o(H)$.
+
+Inside $U$, at most $D$ of the preceding walls are missing from the
+original prefix. By \eqref{eq:first-large-wall} their combined
+contribution is $o(H)$. The remaining walls belong to the original
+$D$ chains. In each chain, retain the members of height at least $H_0$
+whose directions lie in $U$. Each successive height is at least twice
+the previous one. Their sum is at most twice the largest height preceding
+$\theta$, hence is $o(H)$. The roots of height below $H_0$ contribute
+$O(1)$. These estimates bound the total height by $o(H)$, in
+contradiction to \eqref{eq:first-large-wall}.
+\end{proof}
+
+\begin{corollary}\label{cor:cover}
+The pairs in Lemma~\ref{lem:height} may be chosen so that
+$\alpha_n\prec\beta_n$ is a cover in the dominance order on $\Phi^+$,
+$\wh{\alpha_n}\to a$, and $B(\alpha_n,\beta_n)=d$ is independent of $n$.
+\end{corollary}
+
+\begin{proof}
+Choose a maximal proper predecessor of $\beta_n$ above or equal to the
+original $\alpha_n$. The interval is finite since every intermediate
+wall has been crossed before $\beta_n$. This replacement can only
+increase the predecessor height, so \eqref{eq:balance} still holds.
+No wall separates the two walls of a cover. The strong parallel wall
+theorem thus bounds their distance, and bounded-distance pairs of walls
+have finitely many $W$-orbits \cite[Theorem~C and Lemma~15]{Caprace}.
+Equivalently, one may use the description of covers in terms of signed
+elementary roots \cite[Corollary~4.17]{Fu}. Passing to a subsequence,
+we may take $B(\alpha_n,\beta_n)=d\ge1$ constant in the fixed root
+system. Finally, decompose $\beta_n=\alpha_n+(\beta_n-\alpha_n)$,
+where $\beta_n-\alpha_n\in\mathcal C$. The normalized first summand
+has weight bounded away from zero and all its accumulation points
+belong to $E$. The normalized second summand belongs to $\co E$.
+Extremality of $a$ gives $\wh{\alpha_n}\to a$.
+\end{proof}
+\section{Dihedral reflection subgroups and line segments}\label{sec:dihedral}
+
+\begin{proposition}\label{prop:join}
+Let $a$ be an extreme point of $P$. Suppose that $y\in E$ is a finite
+convex combination of extreme points of $P$ distinct from $a$. Then
+$[a,y]\subseteq E$.
+\end{proposition}
+
+\begin{proof}
+Choose pairs $\alpha_n\prec\beta_n$ as in Corollary~\ref{cor:cover}.
+Both normalized roots tend to $a$, their heights are comparable, and
+$d=B(\alpha_n,\beta_n)\ge1$ is independent of $n$. Write
+\[
+  \mathcal E=\{t x:t\ge0,\ x\in E\},\qquad
+  A_n(z)=B(z,\alpha_n),\qquad Q_n(z)=B(z,\beta_n).
+\]
+The set $\mathcal E$ is closed and $W$-invariant. The heights of both
+roots tend to infinity, so both roots eventually avoid the finite
+exceptional set in Lemma~\ref{lem:carrier}. By
+Proposition~\ref{prop:face}, $A_n(z)$ and $Q_n(z)$ are then positive
+for every $z\in P$.
+
+For $\rho_n=\alpha_n$ or $\beta_n$, the inclusion
+\[
+ r_{\rho_n}z=z-2h(\rho_n)B(z,\rho_n)\wh{\rho_n}\in\mathcal C
+\]
+gives $0\le 2h(\rho_n)B(z,\rho_n)\le h(z)$ for $z\in P$.
+Suppose that $z$ is an extreme point of $P$ distinct from $a$. If
+these numbers have a positive subsequential limit $b$, then
+$z-ba\in\mathcal C$. This contradicts extremality of the ray of
+$z$ in $\mathcal C$, since $a$ and $z$ have distinct rays. Applying
+this observation to the extreme points in a convex expression for $y$
+gives
+\begin{equation}\label{eq:small-pairings}
+ h(\alpha_n)A_n(y)\longrightarrow0,\qquad
+ h(\beta_n)Q_n(y)\longrightarrow0 .
+\end{equation}
+We shall prove $y+ta\in\mathcal E$ for each $t\ge0$.
+
+\medskip\noindent\textit{Case 1. $d=1$.}
+Suppress the index $n$ and put $\delta=\beta-\alpha$,
+$\Delta=h(\delta)>0$, $H=h(\beta)$, and $g=r_\beta r_\alpha$.
+We have $\delta\in\mathcal C$ and
+$B(\alpha,\delta)=B(\delta,\delta)=0$. We first show that
+$\wh{\delta}\to a$. On any subsequence on which $\Delta/H$ is bounded
+away from zero, this follows from
+\[
+   \wh{\beta}=\frac{h(\alpha)}{H}\wh{\alpha}
+                 +\frac{\Delta}{H}\wh{\delta}
+\]
+and the convergence of both $\wh{\alpha}$ and $\wh{\beta}$ to $a$.
+On a subsequence with $\Delta/H\to0$, use the fact that
+$\alpha+j\delta$ is a real root for every $j\in\Z$. Indeed, $g$ fixes
+$\delta$ and takes $\alpha$ to $\alpha+2\delta$ and $\beta$ to
+$\beta+2\delta$. With $m=\lfloor h(\alpha)/\Delta\rfloor$,
+the real root $\eta=\alpha-m\delta$ has height in $[0,\Delta)$.
+A real root has nonzero height, so $\eta$ is positive. In the simple-root
+basis,
+\[
+  \bigl\|\wh{\alpha}-\wh{\delta}\bigr\|_1
+  =\frac{\|\eta-h(\eta)\wh{\delta}\|_1}{h(\alpha)}
+  \le\frac{2\Delta}{h(\alpha)}\longrightarrow0.
+\]
+This proves the claimed convergence by passage to subsequences.
+
+Put $D_n(z)=A_n(z)-Q_n(z)=-B(z,\delta)$. For $z\in P$ we have
+$0\le D_n(z)\le A_n(z)$. The reflection formula and $g\delta=\delta$
+give, for every integer $m\ge0$,
+\[
+ g^m z=z+2mD_n(z)\alpha+
+            \bigl(2mA_n(z)+2m^2D_n(z)\bigr)\delta .
+\]
+For $z=y$, the increase in height is $p_n(m)=l_nm+q_nm^2$, where
+\[
+ l_n=2D_n(y)h(\alpha)+2A_n(y)\Delta>0,\qquad
+ q_n=2D_n(y)\Delta\ge0.
+\]
+Both coefficients tend to zero by \eqref{eq:small-pairings} and height
+comparability. Fix $t>0$ and take the least integer $m_n$ with
+$p_n(m_n)\ge t$. Since $p_n(m_n-1)<t$,
+\[
+ 0\le p_n(m_n)-t
+ \le p_n(m_n)-p_n(m_n-1)
+ \le l_n+q_n+2\sqrt{tq_n}\longrightarrow0 .
+\]
+The two summands in $g^{m_n}y-y$ have nonnegative coefficients, their
+normalized directions tend to $a$, and their total height tends to $t$.
+Consequently $g^{m_n}y\to y+ta$. Closedness and $W$-invariance of
+$\mathcal E$ give $y+ta\in\mathcal E$.
+
+\medskip\noindent\textit{Case 2. $d>1$.}
+Put $r=d-\sqrt{d^2-1}\in(0,1)$, $\lambda=r^{-2}>1$, and set
+\[
+  e_n=\beta_n-r\alpha_n,\qquad f_n=\beta_n-r^{-1}\alpha_n,\qquad
+  g_n=r_{\beta_n}r_{\alpha_n}.
+\]
+The vectors $e_n,f_n$ are isotropic, with
+$B(e_n,f_n)=2-2d^2<0$, and
+\[
+ g_ne_n=\lambda e_n,\qquad g_nf_n=\lambda^{-1}f_n .
+\]
+To determine their signs, observe that
+\[
+ \beta_n-\alpha_n=
+ \frac{r^{-1}-1}{r^{-1}-r}e_n+
+ \frac{1-r}{r^{-1}-r}f_n\in\mathcal C .
+\]
+Both coefficients are positive. Applying $\lambda^{-k}g_n^{k}$ and
+$\lambda^{-k}g_n^{-k}$ to this vector and letting $k\to\infty$ gives
+$e_n,f_n\in\mathcal C\setminus\{0\}$. Also
+$h(e_n)\ge(1-r)h(\beta_n)$. Thus $\wh{e_n}\to a$ by the formula for
+$e_n$ and the convergence of $\wh{\alpha_n},\wh{\beta_n}$.
+
+Define two linear forms by
+\[
+  u_n(z)=\frac{h(e_n)B(z,f_n)}{B(e_n,f_n)},\qquad
+  v_n(z)=\frac{h(f_n)B(z,e_n)}{B(e_n,f_n)} .
+\]
+Both are nonnegative on $\mathcal C$. The plane spanned by $e_n,f_n$
+is nondegenerate, and $g_n$ fixes its orthogonal complement pointwise.
+Decomposition along these subspaces gives, for all $m\in\Z$,
+\begin{equation}\label{eq:dihedral-powers}
+ g_n^mz=z+(\lambda^m-1)u_n(z)\wh{e_n}
+          +(\lambda^{-m}-1)v_n(z)\wh{f_n}.
+\end{equation}
+For $z\in P$ we have $0\le Q_n(z)\le rA_n(z)$ since
+$B(z,e_n)\le0$. In particular,
+\[
+ (r^{-1}-r)A_n(z)\le -B(z,f_n)\le r^{-1}A_n(z),
+ \qquad 0\le -B(z,e_n)\le rA_n(z).
+\]
+Using $h(e_n)\asymp h(\alpha_n)$ and
+$0<h(f_n)\le h(\beta_n)$, we obtain
+\[
+  u_n(z)\asymp h(\alpha_n)A_n(z),\qquad
+  0\le v_n(z)\le M u_n(z)
+\]
+with constants independent of $n$ and $z$. In particular, $u_n(y)>0$,
+$u_n(y),v_n(y)\to0$, and $u_n(a),v_n(a)$ are bounded.
+Pass to a subsequence so that $u_n(a)\to U\ge0$. Choose $m_n$ to be
+the least nonnegative integer with $\lambda^{m_n}u_n(y)\ge1$.
+After passing to a further subsequence,
+\[
+ m_n\longrightarrow\infty,\qquad \lambda^{m_n}u_n(y)\longrightarrow c
+ \quad\text{for some }c\in[1,\lambda].
+\]
+
+Let $S_y=\{s\ge0:y+sa\in\mathcal E\}$. This set is closed and contains
+$0$. For each fixed $j\in\Z$, equation~\eqref{eq:dihedral-powers}
+gives
+\[
+    g_n^{m_n+j}y\longrightarrow y+\lambda^jc a .
+\]
+Indeed, $\wh{f_n}$ stays in the compact positive height-one section and
+$v_n(y)\to0$. It follows that $c\lambda^j\in S_y$ for every $j\in\Z$.
+
+If $U=0$, fix $s\in S_y$. Then $u_n(y+sa)>0$ and both $u_n(y+sa)$
+and $v_n(y+sa)$ tend to zero. Applying the same choice of powers to
+$y+sa\in\mathcal E$ gives some $c_s>0$ such that
+$s+c_s\lambda^j\in S_y$ for every integer $j$. Thus every point of
+$S_y$ is approached from the right by other points of $S_y$. Any
+component of $[0,\infty)\setminus S_y$ would have a left endpoint in
+$S_y$ with no such points immediately to its right. Hence
+$S_y=[0,\infty)$.
+
+Suppose next that $U>0$. Define
+\[
+ T=\{s\ge0:\lambda^j s\in S_y\text{ for every }j\in\Z\}.
+\]
+Then $T$ is closed, $0,c\in T$, and $\lambda T=T$. For $s\in T$,
+each $y+s\lambda^{-m_n}a$ belongs to $\mathcal E$. Apply
+\eqref{eq:dihedral-powers} with this varying initial vector. For each
+$j\in\Z$ we obtain
+\[
+ g_n^{m_n+j}(y+s\lambda^{-m_n}a)
+     \longrightarrow y+\lambda^j(c+Us)a .
+\]
+In fact $\lambda^{m_n}u_n(y+s\lambda^{-m_n}a)\to c+sU$,
+while $u_n(y+s\lambda^{-m_n}a)$ and $v_n(y+s\lambda^{-m_n}a)$
+tend to zero. Thus $c+UT\subseteq T$. The identity $\lambda T=T$
+then gives $c\lambda^j+UT\subseteq T$ for every $j$. Letting
+$j\to-\infty$ gives $UT\subseteq T$.
+
+We claim that $UT=T$. The image of $T\cap(0,\infty)$ under
+$s\mapsto\log s\pmod{\log\lambda}$ is closed, since every point in
+that image has a representative in $T\cap[1,\lambda]$. Multiplication
+by $U$ induces a rotation of this circle carrying the image into
+itself. The inverse rotation is a limit of nonnegative powers of the
+same rotation. Hence the image is invariant under the inverse as well.
+Lifting to $(0,\infty)$ using $\lambda T=T$, and observing that $0$
+is fixed, proves the claim. It follows that
+$T+c\lambda^j\subseteq T$ for all $j\in\Z$. Since $0\in T$,
+all nonnegative integer multiples of $c\lambda^j$ belong to $T$.
+These step sizes tend to zero as $j\to-\infty$, so closedness gives
+$T=[0,\infty)$ and therefore $S_y=[0,\infty)$.
+
+In both cases, normalization of $y+ta$ gives $(y+ta)/(1+t)\in E$
+for every $t\ge0$. These points and the endpoint $a\in E$ comprise
+the segment $[a,y]$.
+\end{proof}
+\section{The convex hull}\label{sec:conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First suppose that the simple roots form a basis of $V$ and that $h$ is
+the sum of the simple-root coordinates. Work in the irreducible system
+provided by Lemma~\ref{lem:carrier}. The affine and infinite dihedral
+cases were dealt with after that lemma. In the remaining case, let
+$P=\co L$ be the normalized face of Proposition~\ref{prop:face}.
+
+Take distinct extreme points $a_1,\dots,a_m$ of $P$, and put
+$Q_j=\co\{a_1,\ldots,a_j\}$. Each $a_j$ lies in $L\subseteq E$.
+Suppose $Q_{j-1}\subseteq E$. For each $y\in Q_{j-1}$,
+Proposition~\ref{prop:join} gives $[a_j,y]\subseteq E$. The union of
+these segments is $Q_j$, so induction gives $Q_m\subseteq E$. Every
+point of the compact convex set $P$ is a finite convex combination of
+extreme points. Hence $P\subseteq E$. The tail of $C_0$ has its
+accumulation points in $L$ in the carrying coordinates. Restoring
+the deleted prefix preserves convex hulls on the normalized imaginary
+cone, which proves the desired inclusion.
+
+We give the changes needed for a general realization and normalization.
+Let $\widetilde V$ have a basis indexed by $S$ and the same Gram matrix
+as $\Delta$. The map $\pi:\widetilde V\to V$ sending each basis vector
+to its simple root intertwines the reflections. It identifies the two
+sets of real roots, preserving signs and dominance
+\cite[Section~5]{HLR}. Indeed, a unit root determines its reflection,
+and each reflection determines one positive root in either
+realization. Positive independence of $\Delta$ means that $\pi$ has no
+zero on the unit-height section of the positive cone of $\widetilde V$.
+
+For any two positive height functionals $h_1,h_2$ on the same positive
+cone, central projection $x\mapsto x/h_2(x)$ is a homeomorphism from
+the $h_1=1$ section to the $h_2=1$ section. It takes a segment onto
+the segment joining the images of its endpoints, since the new
+weights are the original weights multiplied by the positive
+$h_2$-heights and then normalized. Thus we may use $h\circ\pi$ in
+$\widetilde V$. In these sections $\pi$ is affine. Compactness shows that
+the accumulation set of the given chain is the image of the accumulation
+set of its lift. The image of each limit root of the lift is a limit
+root downstairs: a sequence of distinct normalized real roots projects
+to distinct normalized real roots. Applying $\pi$ to the inclusion
+upstairs finishes the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:location}
+In the carrying coordinates of Proposition~\ref{prop:face}, the face
+spanned by the wall-root accumulation points is given by
+\[
+ P=\left\{x\in\mathcal C:h(x)=1,\quad
+           x=2\lim_{n\to\infty}\sum_{j=1}^n
+                        B(x,\rho_j)\alpha_{s_j}\right\}\subseteq E.
+\]
+If $E$ contains no nondegenerate line segment, the normalized roots of
+every infinite strict dominance chain converge to a single limit root.
+\end{corollary}
+
+\begin{proof}
+The sum up to $n$ equals $(x-w_n^{-1}x)/2$ by telescoping the simple
+reflections. Proposition~\ref{prop:face} and the proof of
+Theorem~\ref{thm:main} give the formula. For the last assertion, two
+distinct accumulation points would give a nondegenerate segment in $E$
+by the theorem. The normalized positive cone is compact, and a sequence
+in a compact metric space with just one accumulation point converges to it.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{Caprace}
+P.-E. Caprace, \emph{Conjugacy of 2-spherical subgroups of Coxeter groups
+and parallel walls}, Algebr. Geom. Topol. \textbf{6} (2006), 1987--2029.
+\href{https://arxiv.org/abs/math/0508057}{arXiv:math/0508057}.
+
+\bibitem{CCT}
+C. H. Cashen, M. Chu, and J. Tao, \emph{Hyperbolic models and stability
+recognition for Coxeter groups},
+\href{https://cashenchris.github.io/publications/Coxeter_hyperbolic.pdf}{preprint}.
+
+\bibitem{DHR}
+M. Dyer, C. Hohlweg, and V. Ripoll, \emph{Imaginary cones and limit roots
+of infinite Coxeter groups}, Math. Z. \textbf{284} (2016), 715--780.
+\href{https://arxiv.org/abs/1303.6710}{arXiv:1303.6710}.
+
+\bibitem{Fu}
+X. Fu, \emph{Coxeter groups, imaginary cones and dominance}, Pacific
+J. Math. \textbf{262} (2013), 339--363.
+\href{https://doi.org/10.2140/pjm.2013.262.339}{doi:10.2140/pjm.2013.262.339}.
+
+\bibitem{HLR}
+C. Hohlweg, J.-P. Labb\'e, and V. Ripoll, \emph{Asymptotical behaviour
+of roots of infinite Coxeter groups}, Canad. J. Math. \textbf{66} (2014),
+323--353. \href{https://arxiv.org/abs/1112.5415}{arXiv:1112.5415}.
+
+\bibitem{Klisse}
+M. Klisse, \emph{Topological boundaries of connected graphs and Coxeter
+groups}, J. Operator Theory \textbf{89} (2023), 429--476.
+\href{https://arxiv.org/abs/2010.03414}{arXiv:2010.03414}.
+
+\bibitem{MT}
+M. L. Mihalik and S. Tschantz, \emph{Geodesically tracking quasi-geodesic
+paths for Coxeter groups}.
+\href{https://arxiv.org/abs/1112.3397}{arXiv:1112.3397}.
+
+\end{thebibliography}
+\end{document}
