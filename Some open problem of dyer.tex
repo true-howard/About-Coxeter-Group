@@ -1884,6 +1884,12 @@ Which root systems have a totally disconnected limit-root set $E(\Phi)$?
 based root system, Theorem~\ref{td:mesh} gives a necessary and sufficient
 condition on its real-root labels. In the word-hyperbolic case
 Theorem~\ref{td:chordal} gives a finite test on the simple-root diagram.
+Theorem~\ref{td:lorentz} removes the group hypothesis when the root
+space is Lorentzian and gives a finite criterion with the realized
+affine rays when the Gram matrix has one negative eigenvalue.
+For general based realizations, Theorem~\ref{td:same-gram} shows that
+the numerical simple-root labels alone cannot characterize total
+disconnectedness.
 
 \par\medskip
 \noindent\textbf{Previous work.}
@@ -2144,6 +2150,272 @@ $a=2$ or $3$, and all other off-diagonal pairings are zero. The
 Gram matrix on every clique of $\Gamma_B$ is the identity. Yet a
 single chain has two distinct accumulation points and the segment
 between them lies in $E$.
+
+\medskip
+\noindent\emph{A finite reduction for a fixed root space.}
+Suppose that the fixed based root system is irreducible and indefinite
+and that its simple roots span $V$. Write $R=\operatorname{rad}(B|_V)$,
+and let $\overline\Phi$ be the image root system in $V/R$.
+For each irreducible affine standard subset $I$ let $\delta_I$ be a
+positive null vector of its Gram block, evaluated as a linear
+combination of the given simple roots. Let $\mathcal A_\perp$ consist of
+the pairs of mutually orthogonal irreducible affine standard subsets.
+Consider the following finite condition on the fixed root system.
+\begin{equation}\label{td:ray-condition}
+   \mathbb R_{>0}\delta_I=\mathbb R_{>0}\delta_J
+   \qquad ((I,J)\in\mathcal A_\perp).
+\end{equation}
+
+\begin{proposition}\label{td:radical-reduction}
+The set $E(\Phi)$ is totally disconnected if and only if
+\eqref{td:ray-condition} holds and $E(\overline\Phi)$ is totally
+disconnected. Under \eqref{td:ray-condition}, projective projection
+induces a homeomorphism $E(\Phi)\to E(\overline\Phi)$.
+\end{proposition}
+\begin{proof}
+If two of the indicated rays differ, their normalized joining segment
+lies in $E(\Phi)$ by Theorem~\ref{thm:orthogonal-parabolic-join}
+(or \cite[Proposition~5.30]{FRX2026} in the free realization,
+followed by projection). This proves the necessity of
+\eqref{td:ray-condition}.
+
+For the homeomorphism, let $\widetilde V$ be the free simple-basis
+realization and $f:\widetilde V\to V$ the realization map. Its kernel
+lies in the radical of the free form. The Perron height in the proof
+of Lemma~\ref{p14:lem:radical} annihilates that full radical and is
+strictly positive on the positive cone. It defines compatible compact
+normalizing sections in all three spaces. The natural maps on limit
+sets are continuous surjections by the positive-root correspondence and
+compactness, as in that lemma.
+
+Lift two points with equal image in the full radical quotient to
+height-one points $x,y$ of the free limit set. Their difference $r=y-x$
+is radical. Apply the simultaneous descent in the proof of
+Lemma~\ref{p14:lem:radical} up to the point where the support is
+decomposed into its affine components. This part uses no restriction
+on orthogonal affine subsets. Explicitly, reflecting both vectors in
+a simple root maximizing a positive pairing decreases the same
+coordinate in both vectors and preserves their difference. Their
+coordinates stay nonnegative and converge to $u,v=u+r$ with all
+simple pairings nonpositive. If one limit is zero, the other lies in
+the intersection of the positive cone with the radical, hence is zero
+as well. Otherwise $u+v$ is isotropic. At every simple root in its
+support its pairing vanishes, so the pairings of $u$ and $v$ there
+also vanish. On each irreducible support component the positive
+coefficient vector of $u+v$ is a kernel vector. Perron--Frobenius
+gives an affine Gram block, and $u,v$ are nonnegative sums of the
+positive kernel vectors of these mutually orthogonal blocks.
+
+By \eqref{td:ray-condition}, $f(u)$ and $f(v)$ therefore lie on the
+same ray. They have equal height since $v-u=r$ is radical. Thus
+$f(v)-f(u)=0$, and $f(y)-f(x)=f(r)=0$. This proves injectivity for
+the map from the given limit set to the nondegenerate quotient.
+Compactness proves it is a homeomorphism and gives the equivalence.
+\end{proof}
+
+\begin{theorem}\label{td:lorentz}
+Suppose that $\Phi$ is irreducible and that its Gram matrix has exactly
+one negative eigenvalue, counted with multiplicity. In any finite rank,
+$E(\Phi)$ is totally disconnected if and only if
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $\Gamma_B$ is chordal,
+\item $G_K$ is positive semidefinite for each maximal clique $K$, and
+\item the realized affine null rays satisfy \eqref{td:ray-condition}.
+\end{enumerate}
+In a nondegenerate Lorentzian root space condition \textup{(iii)} is
+automatic. When the simple roots form a basis, \textup{(iii)} says
+that there are no two mutually orthogonal irreducible affine standard
+subsets. Equivalently, in the simple-basis case one checks that
+$\Gamma_B$ is chordal and every maximal clique Gram matrix is positive
+semidefinite of corank at most one. These tests use the simple-root
+labels in arbitrary finite rank and do not require word-hyperbolicity.
+\end{theorem}
+\begin{proof}
+By Proposition~\ref{td:radical-reduction} it suffices to prove the
+assertion in $V/R$, with its nondegenerate Lorentzian form. Numerical
+labels and the graph are unchanged by projection. Two orthogonal
+nonzero null vectors in this space are proportional, and the common
+positive height selects the same ray. In the free simple-basis model
+the null vectors of disjoint affine blocks have disjoint supports.
+For a positive semidefinite clique Gram matrix the corank is the
+number of its irreducible affine blocks. Conversely, two orthogonal
+affine subsets form a clique, and their independent kernel vectors
+remain in the kernel of any larger positive semidefinite clique
+matrix. This proves the stated specializations. The elementary
+infinite dihedral case is immediate. We now consider
+the non-elementary case.
+
+Proposition~\ref{td:gram} proves necessity of \textup{(ii)}. An
+induced cycle of length at least four has no spherical separator, since a spherical subset is a clique and hence consists of at most two
+consecutive vertices. For a cycle of length at least five its
+nonconsecutive pairs already form a connected graph of noncommuting
+generators. For a four-cycle the same irreducibility holds unless
+all four consecutive pairs commute. That exception would give two
+orthogonal indefinite dihedral planes, which is impossible with one
+negative direction. Theorem~\ref{p14:main} applied to the cycle
+subsystem therefore gives a connected subset of $E$. It contains the
+two distinct limit rays of any nonconsecutive dihedral pair. This
+proves necessity of \textup{(i)}.
+
+Assume \textup{(i)} and \textup{(ii)}. Use the tree of maximal cliques
+described in the proof of Theorem~\ref{td:chordal}, with vertex groups
+$W_K$ and edge groups given by clique intersections.
+For a null ray $\xi$ put
+$J(\xi)=\{s:B(\xi,\alpha_s)=0\}$, where a representative of the ray
+is used in the pairing. Since $\xi^\perp$ is positive semidefinite,
+Cauchy--Schwarz shows that $J(\xi)$ is a clique.
+An infinite clique group contains an affine component by \textup{(ii)}.
+Its positive null ray $\xi$ is perpendicular to every root of the
+clique. For an infinite maximal clique this implies $K=J(\xi)$.
+If two maximal cliques had an infinite intersection, its affine
+component would give a null vector orthogonal to both cliques by
+positive semidefiniteness of their two Gram matrices. This would force
+both to equal $J(\xi)$. The edge groups are therefore finite.
+
+We identify the infinite vertex groups with the maximal cusp groups
+of the action on real hyperbolic space. The simple mirrors bound
+a finite-sided fundamental chamber and the hyperbolic limit set
+equals $E$ by \cite[Theorem~1.1 and Proposition~3.11]{HPR2020}.
+Its locally finite chamber tessellation has finitely many face
+orbits and finite stabilizers of faces in hyperbolic space. Hence
+the action is geometrically finite by the tessellation criterion
+\cite[Sections~3.5 and~4]{Bowditch1993}.
+
+Let $P$ be the stabilizer of a parabolic fixed point $\xi$ and choose
+a precisely invariant open horoball $U$ at $\xi$. Thus $P$ preserves
+$U$ and all other translates are disjoint from $U$. Every mirror
+meeting $U$ fixes $\xi$, since its reflection fixes a point of $U$.
+Choose $o\in U$ off the mirrors and conjugate so that its chamber is
+the fundamental one. Each generator in $J(\xi)$ fixes $\xi$. For
+$p\in P$, join $o$ to $po$ by a generic path in $U$ crossing the
+locally finite mirrors one at a time. Inductively suppose the current
+chamber is $w$ times the fundamental chamber, with $w\in W_{J(\xi)}$.
+Its next crossed mirror is $w$ times a simple mirror and its
+reflection fixes $\xi$. Since $w$ fixes $\xi$, the corresponding
+simple root is indexed by $J(\xi)$. At the end $p$ and an element of $W_{J(\xi)}$
+take the fundamental chamber to the same chamber and hence are equal.
+Thus $P=W_{J(\xi)}$. This is an infinite clique group. If a maximal
+clique contains $J(\xi)$, the affine null vector of $J(\xi)$ is
+proportional to $\xi$, since it lies in $\xi^\perp$. It is orthogonal
+to the entire larger clique by \textup{(ii)}. Maximality then gives
+the very same clique $J(\xi)$.
+
+Conversely, for each infinite vertex group $W_K$ the affine component
+contains an infinite-order element fixing its null vector.
+This element is parabolic. An infinite-order elliptic element cannot
+belong to a discrete hyperbolic isometry group, and a hyperbolic
+element scales each of its two fixed null rays by an eigenvalue
+different from one. Thus $W_K$ is contained in a maximal cusp
+stabilizer. By the previous paragraph the latter is conjugate to a
+vertex group. An infinite group fixes at most one vertex in this
+Bass--Serre tree, since the edges have finite stabilizers. The two
+groups therefore stabilize the same vertex and coincide.
+
+The tree is a fine hyperbolic graph with finite quotient and finite
+edge stabilizers. Its infinite vertex stabilizers now give exactly
+the peripheral structure of the geometrically finite hyperbolic
+action. By \cite[Theorem~9.4]{Bowditch} the two actions have
+homeomorphic boundaries. The boundary of the tree consists of its
+ends and infinite-valence vertices. The two sides of a tree edge
+give a clopen partition, and such partitions separate any two
+different boundary points. This proves total disconnectedness.
+\end{proof}
+
+\medskip
+\noindent\emph{What the simple-root labels determine in arbitrary rank.}
+The dependence on the realized root space in Theorem~\ref{td:mesh} is
+essential. Here rank means the number of simple roots and, as in
+\cite[Section~2.1]{DHR}, simple roots are positively independent.
+
+\begin{theorem}\label{td:same-gram}
+For each $d\geq2$ there is an irreducible Coxeter system of rank $2d+1$
+with two symmetric based realizations having the same numerical Gram
+matrix. In the free simple-basis realization its limit set contains
+a $(d-1)$-simplex. In the quotient by the radical its limit set is a
+Cantor space. Thus total disconnectedness in the full class of
+finite-rank based realizations is not determined by the simple-root
+labels.
+\end{theorem}
+\begin{proof}
+Use simple roots $a_i,b_i$ for $1\leq i\leq d$ and one further root
+$u$. All have norm one. Set
+\[
+ B(a_i,b_i)=-1,\qquad B(u,a_i)=B(u,b_i)=-2.
+\]
+Distinct pairs $\{a_i,b_i\}$ are mutually orthogonal. The diagram is
+irreducible. The Coxeter presentation gives
+$W=H*\langle s_u\rangle$, where
+$H=\prod_i\langle s_{a_i},s_{b_i}\rangle\cong (D_\infty)^d$.
+In particular $W$ contains $\mathbb Z^2$.
+
+First take the simple roots as a basis and put
+$\delta_i=a_i+b_i$, $v_i=a_i-b_i$ and $T_i=s_{a_i}s_{b_i}$.
+The reflection formula gives
+\[
+ T_i\delta_i=\delta_i,\qquad T_i v_i=v_i+4\delta_i,\qquad
+ T_i u=u+8\delta_i+4v_i .
+\]
+The different factors commute and fix one another's simple roots.
+Consequently, for nonnegative integers $n_i$,
+\[
+  \left(\prod_i T_i^{n_i}\right)u
+     =u+8\sum_i n_i^2\delta_i+4\sum_i n_i v_i .
+\]
+Give each simple root height one. Given $t_i\geq0$ with
+$\sum_i t_i=1$, take $n_i=\lfloor m\sqrt{t_i}\rfloor$ and let
+$m\to\infty$. The roots on the left are positive and their heights
+tend to infinity. Their normalized directions converge to
+$\sum_i t_i\widehat\delta_i$. The $\delta_i$ have disjoint supports,
+so their normalized convex hull is a $(d-1)$-simplex.
+
+For the second realization let $e_1,\ldots,e_d$ be orthonormal and
+orthogonal to a null pair $p,q$ with $B(p,q)=-1$. Take
+\[
+    a_i=e_i+2p,\qquad b_i=-e_i+2p,\qquad u=q-\tfrac12p .
+\]
+These vectors span the Lorentzian space and have exactly the stated
+Gram entries. The linear functional taking value one on $p,q$ and
+zero on every $e_i$ is positive on every simple root. The realization
+map sends all $\delta_i$ to $4p$. Its kernel is the span of
+$\delta_i-\delta_1$ for $2\leq i\leq d$, by dimension, and is exactly
+the radical since the target form is nondegenerate.
+
+In this Lorentzian realization $\Gamma_B$ is the disjoint union of
+the clique on all $a_i,b_i$ and the isolated vertex $u$. Both maximal
+cliques have positive semidefinite Gram matrix and the graph is
+chordal. Theorem~\ref{td:lorentz} proves total disconnectedness.
+The limit set is nonempty, compact, and perfect by
+\cite[Remark~6.13]{DHR}, so it is a Cantor space.
+\end{proof}
+
+In this family there is an exact finite test once the linear relations
+of the given simple roots are available. Its limit set is totally
+disconnected if and only if all $\delta_i$ coincide in the root space.
+Indeed $B(u,\delta_i)=-4$ for all $i$, so two proportional $\delta_i$
+must be equal. If two are distinct, the preceding sequence with all
+other parameters zero gives a nondegenerate segment in their realized
+span. If all coincide, the realization map kills the full radical and
+can have no larger kernel. This is exactly the Lorentzian model above.
+The quotient map intertwines reflections and preserves the form, so
+even the numerical pairings between corresponding real roots agree.
+Theorem~\ref{td:mesh} uses distances evaluated in the given vector
+space. When the simple roots are required to be linearly independent,
+their Gram matrix determines the realization up to isomorphism, and
+the existence of a terminating simple-label test in that subclass
+remains a separate question.
+
+Even ambient dimension and inertia can be kept fixed if reducible systems
+are allowed. Start with the five-root free model ($d=2$) and adjoin one
+orthogonal affine dihedral pair of simple roots, with sum $\delta_3$.
+In the resulting seven-dimensional free space put $r=\delta_1-\delta_2$.
+Quotient by $\mathbb Rr$ in one realization and by
+$\mathbb R(r+\delta_3)$ in the other. Both lines belong to the radical
+and have mixed-sign simple-root coordinates, so both quotients have
+positively independent simple roots. Their dimensions are six and both
+have inertia $(4,1,1)$ in positive, negative and zero order. In the
+first quotient the limit set is the disjoint union of the preceding
+Cantor space and the extra affine point. In the second quotient the
+five-root free summand embeds, so its segment survives.
 
 \subsection{Exposed points and extreme points}
 
