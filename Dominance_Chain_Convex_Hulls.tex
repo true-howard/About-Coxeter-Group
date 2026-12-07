@@ -8,6 +8,8 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{dilworth}{Dilworth's Theorem}
+\newtheorem*{gridlemma}{Grid Lemma}
 \numberwithin{equation}{section}
 \DeclareMathOperator{\co}{conv}
 \DeclareMathOperator{\Acc}{Acc}
@@ -117,6 +119,47 @@ $\beta_i=\rho_{j_i}$ for indices $j_1<j_2<\cdots$. We set
  L=\Acc\{\wh{\rho_j}:j\geq 1\}.
 \]
 
+\subsection*{Auxiliary results on chains}
+
+The width of a finite partially ordered set is the largest cardinality
+of an antichain, a set of pairwise incomparable elements.
+
+\begin{dilworth}[{\cite[Theorem~5.2]{MT}}]
+A finite partially ordered set of width $d$ can be partitioned into
+$d$ chains. Equivalently, its width is the minimum number of chains
+in such a partition.
+\end{dilworth}
+
+A wall chain admits an ordering in which the half-spaces on one
+side are nested. A \emph{grid} is a pair $(\mathcal V,\mathcal H)$
+of wall chains in the Davis complex, each containing at least two
+walls, such that every $V\in\mathcal V$ is transverse to every
+$H\in\mathcal H$ \cite[Definition~3.12]{CCT}. For $A\subseteq W$,
+write $\Pc(A)$ for the smallest parabolic subgroup containing $A$,
+and for a set of walls take the parabolic closure of their
+reflections \cite[Section~2.1]{CCT}. The parabolic closure of a
+wall chain of at least two walls is irreducible and nonspherical
+\cite[Lemma~2.11]{CCT}. For such a parabolic subgroup $P$, write
+$P^\perp$ for its centralizer in the ambient Coxeter group, the
+orthogonal parabolic factor of $P$ \cite[Corollary~2.16]{CCT}.
+
+\begin{gridlemma}[{\cite[Proposition~3.14]{CCT}}]
+There exists an integer $\ell_0$ depending on the finite-rank
+Coxeter system such that for every grid $(\mathcal V,\mathcal H)$
+with $|\mathcal V|\ge 2\ell_0-1$ and $|\mathcal H|\ge 2\ell_0$,
+the subgroups $P=\Pc(\mathcal V)$ and $Q=\Pc(\mathcal H)$
+satisfy one of the following alternatives.
+\begin{enumerate}
+\item $P=Q$ is an irreducible affine parabolic subgroup of rank at
+least $3$, or
+\item $Q\le P^\perp$.
+\end{enumerate}
+Moreover, $P\times P^\perp$ is a wide parabolic subgroup in the
+sense of \cite[Definition~2.40]{CCT}.
+\end{gridlemma}
+
+\subsection*{The carrying lemma}
+
 \begin{lemma}\label{lem:carrier}
 Every infinite strictly increasing dominance chain is carried by an
 infinite reduced gallery. After discarding a finite prefix, taking its
@@ -210,9 +253,9 @@ $H_\beta^-\subsetneq H_\alpha^-$ and $\alpha\prec\beta$.
 
 Brink and Howlett's bound on pairwise crossing walls, stated in
 \cite[Theorem~5.1]{MT}, gives a uniform bound $D$ on the size of an
-antichain among gallery roots. Dilworth's theorem then partitions
-each finite prefix into at most $D$ dominance chains
-\cite[Theorem~5.2 and Proposition~5.3]{MT}. Label the chains in each
+antichain among gallery roots. Applying Dilworth's Theorem to the
+dominance order on each finite prefix gives a partition into at most
+$D$ chains, as in \cite[Proposition~5.3]{MT}. Label the chains in each
 finite partition by colors from $\{1,\ldots,D\}$. Pass successively
 to infinite subsequences of prefix lengths on which the colors of
 the first, second, and subsequent roots are fixed. The diagonal
@@ -228,10 +271,8 @@ chain as $C_i=(M_{i,1},M_{i,2},\ldots)$ in crossing order and set
 \[
  Q_{i,n}=\Pc\bigl(\{r_{M_{i,k}}:k\ge n\}\bigr).
 \]
-Here $\Pc(A)$ is the smallest parabolic subgroup containing the
-elements of $A$ \cite[Section~2.1]{CCT}. Each $Q_{i,n}$ contains all
-the reflections from the next tail, so $Q_{i,n+1}\le Q_{i,n}$. A
-strict inclusion of parabolics lowers rank: after conjugating the
+Each $Q_{i,n}$ contains all the reflections from the next tail,
+so $Q_{i,n+1}\le Q_{i,n}$. A strict inclusion of parabolics lowers rank: after conjugating the
 larger to a standard parabolic $W_U$, the smaller is parabolic in
 $W_U$ and is conjugate there to $W_{U'}$ with $U'\subsetneq U$
 \cite[Section~2.1]{CCT}. Hence $Q_{i,n}$ eventually equals a fixed
@@ -267,27 +308,21 @@ In particular, mutual cofinality implies $P_i=P_j$.
 If the direction from $C_i$ to $C_j$ fails, choose a wall $M$ of
 $C_i$ whose root is dominated by no root of $C_j$. Choose a finite
 subchain $\mathcal V$ beyond $M$ in a stable tail of $C_i$ with
-$\Pc(\mathcal V)=P_i$. It can be made at least $2\ell-1$ walls
-long by adding walls in the same tail, where $\ell$ is the grid
-constant in \cite[Proposition~3.14]{CCT}. Every wall of $C_j$
-crossed after all of $\mathcal V$ is transverse to every
-$V\in\mathcal V$. Indeed, if it were disjoint from $V$, its root
-would dominate that of $V$ and hence that of $M$. Choose a finite
-subchain $\mathcal H$ of at least $2\ell$ such walls in a stable
-tail of $C_j$, containing a finite subchain with closure $P_j$.
-Then $\Pc(\mathcal H)=P_j$, and $(\mathcal V,\mathcal H)$ is a grid
-in the sense of \cite[Definition~3.12]{CCT}. The Grid Lemma
-\cite[Proposition~3.14]{CCT} gives either
-\[
- P_i=P_j\text{ is irreducible affine of rank at least }3,
- \qquad\text{or}\qquad
- P_j\le P_i^\perp,
-\]
-where $P_i^\perp$ is the parabolic factor commuting elementwise
-with $P_i$. The roles of $i,j$ can be exchanged if the other
-direction fails. In particular, when $P_i\ne P_j$, mutual cofinality
-fails and the Grid Lemma forces $P_i$ and $P_j$ to commute
-elementwise.
+$\Pc(\mathcal V)=P_i$. Enlarge it within that tail to at least
+$2\ell_0-1$ walls, where $\ell_0$ is the constant for $W_J$ in the
+Grid Lemma. Every wall of $C_j$ crossed after all of $\mathcal V$
+is transverse to every $V\in\mathcal V$. Indeed, if it were
+disjoint from $V$, its root would dominate that of $V$ and hence
+that of $M$. Choose a finite subchain $\mathcal H$ of at least
+$2\ell_0$ such walls in a stable tail of $C_j$, containing a finite
+subchain with closure $P_j$. Then $\Pc(\mathcal H)=P_j$, and
+$(\mathcal V,\mathcal H)$ is a grid to which the Grid Lemma applies
+with $P=P_i$ and $Q=P_j$.
+
+In particular, if $P_i\ne P_j$, cofinality fails in at least one
+direction. After exchanging $i,j$ if necessary, the affine
+alternative of the Grid Lemma is excluded by $P_i\ne P_j$, so
+$P_j\le P_i^\perp$ and $P_i,P_j$ commute elementwise.
 
 \smallskip
 \noindent\emph{Generation and eventual dominance.}
