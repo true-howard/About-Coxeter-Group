@@ -8,8 +8,6 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem*{dilworth}{Dilworth's Theorem}
-\newtheorem*{gridlemma}{Grid Lemma}
 \numberwithin{equation}{section}
 \DeclareMathOperator{\co}{conv}
 \DeclareMathOperator{\Acc}{Acc}
@@ -119,56 +117,28 @@ $\beta_i=\rho_{j_i}$ for indices $j_1<j_2<\cdots$. We set
  L=\Acc\{\wh{\rho_j}:j\geq 1\}.
 \]
 
-\subsection*{Auxiliary results on chains}
-
-The width of a finite partially ordered set is the largest cardinality
-of an antichain, a set of pairwise incomparable elements.
-
-\begin{dilworth}[{\cite[Theorem~5.2]{MT}}]
-A finite partially ordered set of width $d$ can be partitioned into
-$d$ chains. Equivalently, its width is the minimum number of chains
-in such a partition.
-\end{dilworth}
-
-A wall chain admits an ordering in which the half-spaces on one
-side are nested. A \emph{grid} is a pair $(\mathcal V,\mathcal H)$
-of wall chains in the Davis complex, each containing at least two
-walls, such that every $V\in\mathcal V$ is transverse to every
-$H\in\mathcal H$ \cite[Definition~3.12]{CCT}. For $A\subseteq W$,
-write $\Pc(A)$ for the smallest parabolic subgroup containing $A$,
-and for a set of walls take the parabolic closure of their
-reflections \cite[Section~2.1]{CCT}. The parabolic closure of a
-wall chain of at least two walls is irreducible and nonspherical
-\cite[Lemma~2.11]{CCT}. For such a parabolic subgroup $P$, write
-$P^\perp$ for its centralizer in the ambient Coxeter group, the
-orthogonal parabolic factor of $P$ \cite[Corollary~2.16]{CCT}.
-
-\begin{gridlemma}[{\cite[Proposition~3.14]{CCT}}]
-There exists an integer $\ell_0$ depending on the finite-rank
-Coxeter system such that for every grid $(\mathcal V,\mathcal H)$
-with $|\mathcal V|\ge 2\ell_0-1$ and $|\mathcal H|\ge 2\ell_0$,
-the subgroups $P=\Pc(\mathcal V)$ and $Q=\Pc(\mathcal H)$
-satisfy one of the following alternatives.
-\begin{enumerate}
-\item $P=Q$ is an irreducible affine parabolic subgroup of rank at
-least $3$, or
-\item $Q\le P^\perp$.
-\end{enumerate}
-Moreover, $P\times P^\perp$ is a wide parabolic subgroup in the
-sense of \cite[Definition~2.40]{CCT}.
-\end{gridlemma}
-
-\subsection*{The carrying lemma}
-
-\begin{lemma}\label{lem:carrier}
+\begin{theorem}[Carrying galleries and eventual dominance]\label{thm:carrier}
 Every infinite strictly increasing dominance chain is carried by an
 infinite reduced gallery. After discarding a finite prefix, taking its
 last chamber as base chamber, and restricting to an irreducible
-standard parabolic subgroup, one can arrange that the gallery carries
+standard parabolic subgroup $W_J$, one can arrange that the gallery carries
 a tail of the chain and that every simple generator occurs infinitely
 often. If this irreducible Coxeter system is not of affine type, then,
 with finitely many exceptions, each wall root of the gallery is
 strictly dominated by every sufficiently late wall root.
+For the resulting gallery, let $L$ be its wall-root accumulation
+set and let $E_J$ be the limit-root set of $W_J$. The inclusion
+$\co L\subseteq E_J$ implies $\co A(C_0)\subseteq E$ in the original
+system. If $W_J$ is irreducible affine of rank at least three or
+infinite dihedral, then $L$ is a singleton and $\co L\subseteq E_J$.
+\end{theorem}
+
+\begin{lemma}[Existence and irreducible reduction]\label{lem:gallery-construction}
+Every infinite strict dominance chain is carried by an infinite reduced
+gallery. After deleting a finite prefix, rebasing at its last chamber,
+and retaining the letters of one irreducible component $J$, the gallery
+in $W_J$ carries the rebased tail of the chain. Every generator in $J$
+occurs infinitely often in the resulting gallery.
 \end{lemma}
 
 \begin{proof}
@@ -235,11 +205,31 @@ reduced gallery in $W_J$. The deleted letters fix the simple-root
 span of $J$, so the root label of each retained wall is unchanged
 in the rebased coordinates. This gallery therefore carries the
 tail of the original chain, and every letter of $J$ still occurs
-infinitely often. In the rest of the proof parabolic closures are
-taken in $W_J$.
+infinitely often.
+\end{proof}
 
-\smallskip
-\noindent\emph{A finite partition into dominance chains.}
+The \emph{parabolic closure} $\Pc(A)$ is the smallest parabolic
+subgroup containing a set $A$. For a set of walls we take the
+parabolic closure of their reflections, all in the ambient group
+of the gallery. For an infinite irreducible parabolic subgroup $P$,
+write $P^\perp$ for the parabolic factor centralizing $P$
+\cite[Section~2.1 and Corollary~2.16]{CCT}.
+
+\begin{lemma}[Stable parabolic closures]\label{lem:parabolic-tails}
+The wall roots of any infinite reduced gallery in a finite-rank
+Coxeter system split into at most $D$ dominance chains, where $D$
+depends only on the system. For each
+infinite chain $C_i$ in such a partition, the parabolic closures of
+its tails stabilize at an infinite irreducible parabolic subgroup
+$P_i$. A finite subchain of any stable tail already determines $P_i$.
+If $C_i$ and $C_j$ are mutually cofinal for dominance, then $P_i=P_j$.
+If cofinality fails from $C_i$ to $C_j$, then either $P_i=P_j$ is
+irreducible affine of rank at least three or $P_j\le P_i^\perp$.
+In particular, distinct $P_i$ and $P_j$ commute elementwise.
+\end{lemma}
+
+\begin{proof}
+\emph{Partition into dominance chains.}
 Suppose a reduced gallery crosses the wall of $\alpha$ before the
 wall of $\beta$. Chambers on the gallery lie in the near side of
 both walls, then in the far side of the first and the near side of
@@ -305,6 +295,19 @@ late tail of $C_i$, so minimality of its parabolic closure gives
 $P_i\le P_j$. The reverse direction gives the reverse inclusion.
 In particular, mutual cofinality implies $P_i=P_j$.
 
+We use the Grid Lemma of Cashen, Chu, and Tao
+\cite[Definitions~3.12--3.13 and Proposition~3.14]{CCT}. A grid is
+a pair of wall chains $(\mathcal V,\mathcal H)$, each with at least
+two walls, such that every wall of $\mathcal V$ is transverse to
+every wall of $\mathcal H$. Fix the constant $\ell_0$ of that lemma.
+The interior $\mathring{\mathcal H}$ consists of the walls with at
+least $\ell_0-1$ walls of $\mathcal H$ on each side in the chain
+order. If $|\mathcal V|\ge 2\ell_0-1$ and
+$|\mathcal H|\ge 2\ell_0$, the lemma gives one of two alternatives.
+The closures $\Pc(\mathcal V)$ and $\Pc(\mathcal H)$ coincide and are
+irreducible affine of rank at least three, or
+$\Pc(\mathring{\mathcal H})\le \Pc(\mathcal V)^\perp$.
+
 If the direction from $C_i$ to $C_j$ fails, choose a wall $M$ of
 $C_i$ whose root is dominated by no root of $C_j$. Choose a finite
 subchain $\mathcal V$ beyond $M$ in a stable tail of $C_i$ with
@@ -313,19 +316,36 @@ $2\ell_0-1$ walls, where $\ell_0$ is the constant for $W_J$ in the
 Grid Lemma. Every wall of $C_j$ crossed after all of $\mathcal V$
 is transverse to every $V\in\mathcal V$. Indeed, if it were
 disjoint from $V$, its root would dominate that of $V$ and hence
-that of $M$. Choose a finite subchain $\mathcal H$ of at least
-$2\ell_0$ such walls in a stable tail of $C_j$, containing a finite
-subchain with closure $P_j$. Then $\Pc(\mathcal H)=P_j$, and
-$(\mathcal V,\mathcal H)$ is a grid to which the Grid Lemma applies
-with $P=P_i$ and $Q=P_j$.
+that of $M$.
+Inside this stable tail of $C_j$, choose a finite subchain that
+determines $P_j$. Choose it sufficiently late to leave
+$\ell_0-1$ eligible walls before it, and extend it at both ends to
+obtain a chain $\mathcal H$ of at least $2\ell_0$ walls, with at
+least $\ell_0-1$ walls on each side of the determining subchain.
+Then
+\[
+ \Pc(\mathcal H)=\Pc(\mathring{\mathcal H})=P_j.
+\]
+All the walls added lie in the same stable tail and are transverse
+to every wall in $\mathcal V$. Applying the Grid Lemma gives the
+claimed alternatives for $P_i$ and $P_j$.
 
 In particular, if $P_i\ne P_j$, cofinality fails in at least one
 direction. After exchanging $i,j$ if necessary, the affine
 alternative of the Grid Lemma is excluded by $P_i\ne P_j$, so
 $P_j\le P_i^\perp$ and $P_i,P_j$ commute elementwise.
+\end{proof}
 
-\smallskip
-\noindent\emph{Generation and eventual dominance.}
+\begin{lemma}[Generation and eventual dominance]\label{lem:eventual-dominance}
+Suppose the gallery lies in an irreducible $W_J$ and every generator
+in $J$ occurs infinitely often. The reflections in every gallery
+tail generate $W_J$, and each stable closure $P_i$ of
+Lemma~\ref{lem:parabolic-tails} equals $W_J$. If $W_J$ is nonaffine,
+every wall root outside a finite exceptional set is strictly
+dominated by all sufficiently late wall roots.
+\end{lemma}
+
+\begin{proof}
 Cut the whole gallery in $W_J$ beyond all walls on finite chains
 and beyond all walls preceding stabilization in any infinite
 chain. There are finitely many such walls. Each wall of the
@@ -338,11 +358,14 @@ $v_k=b_kv_{k-1}$, and hence each $t_k=v_{k-1}^{-1}v_k$.
 They generate $W_J$ in local coordinates. If the chamber at the
 cut is $u\in W_J$ in the earlier coordinates, the original wall
 reflections are $u b_k u^{-1}$. They generate
-$uW_Ju^{-1}=W_J$. As each belongs to some $P_i$, it follows that
+$uW_Ju^{-1}=W_J$. Every earlier tail contains one of these tails,
+so its wall reflections also generate $W_J$. Since each reflection
+in the chosen tail belongs to some $P_i$, it follows that
 $\langle P_i:\, C_i\text{ infinite}\rangle=W_J$.
 
 Every $P_i$ is normalized by itself and by all the other $P_j$,
-because the distinct subgroups commute elementwise. Hence it is
+because Lemma~\ref{lem:parabolic-tails} shows that distinct
+subgroups commute elementwise. Hence it is
 normal in $W_J$. An irreducible Coxeter group has no proper nontrivial
 normal parabolic: such a subgroup would equal its standard conjugate
 $W_U$ for $\varnothing\ne U\subsetneq J$. By connectedness, some
@@ -364,6 +387,13 @@ sufficiently late walls of the gallery belong to the retained
 chains. This proves eventual dominance for every wall outside
 the finite discarded set.
 \end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:carrier}]
+Lemma~\ref{lem:gallery-construction} constructs the initial gallery and
+its irreducible reduction. Apply Lemma~\ref{lem:parabolic-tails} to this
+reduced gallery and then Lemma~\ref{lem:eventual-dominance}. These
+give the finite exceptional set and eventual dominance when $W_J$ is
+nonaffine.
 
 \smallskip
 \noindent\emph{Returning to the original root system.}
@@ -415,30 +445,41 @@ expanding eigenvector, so both normalized subsequences converge
 to its normalization. In each of these cases $\co L=L\subseteq E_J$.
 We may henceforth assume that the carrying system is irreducible
 of nonaffine type.
+\end{proof}
 
 \section{The face determined by a gallery}\label{sec:face}
 
-\noindent\textbf{Carath\'eodory's theorem.}
-Let $A$ be a subset of a real affine space of dimension $d$. Every
-$x\in\co A$ is a convex combination of at most $d+1$ points of $A$.
-
-\medskip
 We use the notation of Section~\ref{sec:carrier}. Write
 $w_0=1$, $w_j=s_1\cdots s_j$, and $\rho_j=w_{j-1}\alpha_{s_j}$ for the
 positive root of the $j$th wall. Thus $I=\{\rho_j:j\geq1\}$ and $L$ is
 the set of subsequential limits of $(\wh{\rho_j})_{j\geq1}$.
 
-\begin{proposition}\label{prop:face}
+\begin{theorem}[The face determined by a gallery]\label{thm:face}
 In the irreducible nonaffine carrying system of
-Lemma~\ref{lem:carrier}, put
+Theorem~\ref{thm:carrier}, put
 \begin{equation}\label{eq:face}
  F=\{p\in\mathcal C:w_n^{-1}p\longrightarrow0\},\qquad P=\co L .
 \end{equation}
 Then $F$ is a closed face of $\mathcal C$, and $P=F\cap\{h=1\}$.
 For every $p\in P$ and every $j\geq1$, one has $B(p,\rho_j)\geq0$.
 For each $j$ outside the finite exceptional set of
-Lemma~\ref{lem:carrier}, one has $B(p,\rho_j)>0$ for every $p\in P$.
-\end{proposition}
+Theorem~\ref{thm:carrier}, one has $B(p,\rho_j)>0$ for every $p\in P$.
+Consequently, $P$ is a face of $\co E$, and every extreme point
+of $P$ lies in $L$ and is extreme in $\co E$.
+\end{theorem}
+
+Let $G$ be the Gram matrix of the simple roots in the carrying system.
+It is irreducible and indefinite. For $b>1$, the matrix
+$b\,\mathrm{Id}-G$ is nonnegative and irreducible. Perron--Frobenius
+therefore gives a strictly positive eigenvector
+$k=\sum_s k_s\alpha_s$ for the least eigenvalue $\lambda<0$ of $G$.
+Fix this vector throughout the proof.
+
+\begin{lemma}[The face and the first inclusion]\label{lem:face-forward}
+The set $F$ is a closed face of $\mathcal C$. Moreover,
+$\R_{\ge0}P\subseteq F$, and $B(p,\rho_j)\ge0$ for every
+$p\in P$ and $j\ge1$.
+\end{lemma}
 
 \begin{proof}
 \emph{The face property.}
@@ -474,22 +515,28 @@ Since $\ell\in E\subseteq\mathcal C$ and $\mathcal C$ is
 $W$-invariant, the $x_j$ all lie in $V_+$. They decrease
 coordinatewise to a vector $v\in V_+$. For any $s\in S$, choose
 $j_m\to\infty$ with $s_{j_m}=s$, using the infinite recurrence of
-each generator in Lemma~\ref{lem:carrier}. Both $x_{j_m-1}$ and
+each generator in Theorem~\ref{thm:carrier}. Both $x_{j_m-1}$ and
 $x_{j_m}$ tend to $v$. Taking their difference in the displayed
 formula gives $2B(v,\alpha_s)\alpha_s=0$. Thus $B(v,\alpha_s)=0$ for
 every $s$, so the coordinate vector of $v$ belongs to the kernel of
 the Gram matrix $G$.
 
-The Gram matrix is irreducible and indefinite. By Perron--Frobenius,
-its least eigenvalue $\lambda$ is negative and has a strictly positive
-eigenvector $k=\sum_s k_s\alpha_s$. Symmetry of $G$ gives
-$0=B(v,k)=\lambda\sum_s v_sk_s$. Since $v_s\geq0$ and $k_s>0$ for
+Symmetry of $G$ gives $0=B(v,k)=\lambda\sum_s v_sk_s$. Since $v_s\geq0$ and $k_s>0$ for
 every $s$, all $v_s$ vanish. Hence $w_j^{-1}\ell\to0$, and
 $\ell\in F$. As $\ell$ was arbitrary and $F$ is a convex cone, we
 obtain $\R_{\geq0}P\subseteq F$.
 
-\smallskip
-\noindent\emph{Positive pairings and descent.}
+For fixed $j$, the inequality $B(p,\rho_j)\ge0$ on $P=\co L$
+now follows by linearity from $B(\ell,\rho_j)\ge0$ for $\ell\in L$.
+\end{proof}
+
+\begin{lemma}[Approximation by tail wall roots]\label{lem:face-reverse}
+Every $p\in F\cap\{h=1\}$ belongs to the closed convex hull of each
+tail of $(\wh{\rho_j})_{j\ge1}$. The intersection of these closed
+convex hulls is $P$. In particular, $F\cap\{h=1\}\subseteq P$.
+\end{lemma}
+
+\begin{proof}
 For $u\in W$ write
 $\Inv(u)=\{\gamma\in\Phi^+:u^{-1}\gamma\in-\Phi^+\}$.
 Take $p\in F$ with $h(p)=1$ and let
@@ -625,7 +672,9 @@ height-one affine section. For each $N$, the definition of closure
 allows us to choose a convex combination $y_N$ of normalized roots of the
 $N$th tail with $\|y_N-x\|<1/N$. This choice makes $y_N\to x$ while
 the starting index of the tail tends to infinity.
-By Carath\'eodory's theorem we may write
+By Carath\'eodory's theorem, a point in the convex hull of a set
+in an affine space of dimension $d$ is a convex combination of at
+most $d+1$ of its points. Thus we may write
 \[
  y_N=\sum_{i=1}^{d+1}\lambda_{N,i}\wh{\rho_{j_{N,i}}},
  \qquad j_{N,i}\geq N,\quad
@@ -642,20 +691,18 @@ limit $\ell_i$ belongs to $L$. Taking limits in the finite sum
 gives $x=\sum_i\lambda_i\ell_i$, with $\lambda_i\geq0$ and
 $\sum_i\lambda_i=1$. Thus $x\in\co L$, proving
 $\bigcap_N H_N=\co L$. In particular, $p\in P$.
+\end{proof}
 
-\smallskip
-\noindent\emph{Pairings and extreme points.}
-Since $\mathcal C\cap\{h=1\}=\co E$, the face property of $F$
-shows that $P=F\cap\{h=1\}$ is a face of $\co E$. Each extreme
-point of $P=\co L$ belongs to $L$, since a convex combination of
-points of $L$ representing an extreme point can only use that
-point with positive weight. Each such point is also extreme in
-$\co E$ by the face property. For every fixed index $j$, the
-inequality $B(p,\rho_j)\geq0$ for $p\in P$ follows by linearity
-from $B(\ell,\rho_j)\geq0$ for $\ell\in L$.
+\begin{lemma}[Strict positivity of late wall pairings]\label{lem:strict-pairings}
+For every wall index $j$ outside the finite exceptional set of
+Theorem~\ref{thm:carrier}, one has $B(p,\rho_j)>0$ for every $p\in P$.
+\end{lemma}
 
+\begin{proof}
+By Lemma~\ref{lem:face-forward}, all pairings $B(p,\rho_m)$ on
+$P$ are nonnegative.
 Fix an index $j$ outside the finite exceptional set of
-Lemma~\ref{lem:carrier}, and suppose $B(p,\rho_j)=0$ for some
+Theorem~\ref{thm:carrier}, and suppose $B(p,\rho_j)=0$ for some
 $p\in P$. For every sufficiently large $m$, $\rho_j\prec\rho_m$,
 so $\rho_m-\rho_j\in\mathcal C$. As $p\in\mathcal C$ and
 $B(\mathcal C,\mathcal C)\leq0$, this gives
@@ -666,7 +713,7 @@ $B(\mathcal C,\mathcal C)\leq0$, this gives
 \]
 It follows that all sufficiently late reflections $r_{\rho_m}$
 fix $p$. These reflections generate the carrying group by the
-tail-generation argument of Lemma~\ref{lem:carrier}. Thus every
+generation assertion of Lemma~\ref{lem:eventual-dominance}. Thus every
 simple reflection fixes $p$, and $B(p,\alpha_s)=0$ for every $s$.
 In particular $B(p,k)=0$. But $p=\sum_s p_s\alpha_s$ has
 $p_s\geq0$ and $\sum_s p_s=1$, and each $B(\alpha_s,k)=\lambda k_s$
@@ -674,22 +721,41 @@ is strictly negative. Hence $B(p,k)=\lambda\sum_s p_sk_s<0$,
 a contradiction.
 \end{proof}
 
+\begin{proof}[Proof of Theorem~\ref{thm:face}]
+Lemma~\ref{lem:face-forward} proves the closed face property and gives
+$P\subseteq F\cap\{h=1\}$. Lemma~\ref{lem:face-reverse} gives the
+reverse inclusion. The nonnegative and strict pairings follow from
+Lemmas~\ref{lem:face-forward} and~\ref{lem:strict-pairings},
+respectively.
+
+Since $\mathcal C\cap\{h=1\}=\co E$, the face property of $F$
+shows that $P=F\cap\{h=1\}$ is a face of $\co E$. Each extreme
+point of $P=\co L$ belongs to $L$, since a convex combination of
+points of $L$ representing an extreme point can only use that
+point with positive weight. Each such point is also extreme in
+$\co E$ by the face property.
+\end{proof}
+
 \section{Comparable roots near an extreme point}\label{sec:height}
 
-\begin{lemma}\label{lem:height}
+\begin{theorem}[Comparable covers with constant pairing]\label{thm:cover}
 Let $a$ be an extreme point of $\co E$. Suppose that $a$ is an
 accumulation point of the normalized wall roots of a reduced gallery.
-The gallery contains pairs of positive roots satisfying
+Then the gallery contains pairs of positive roots satisfying
 \begin{equation}\label{eq:balance}
   \alpha_n\prec\beta_n,\qquad \wh{\beta_n}\longrightarrow a,
   \qquad \liminf_{n\to\infty}\frac{h(\alpha_n)}{h(\beta_n)}>0.
 \end{equation}
-\end{lemma}
+The pairs can be chosen so that $\alpha_n\prec\beta_n$ is a cover in
+the dominance order on $\Phi^+$, $\wh{\alpha_n}\to a$, and
+$B(\alpha_n,\beta_n)=d\ge1$ is independent of $n$.
+\end{theorem}
 
 \begin{proof}
+\emph{Comparable heights.} First we establish \eqref{eq:balance}.
 Suppose that no such pairs exist. Partition the wall roots of the given
 gallery into $D$ dominance chains, using the finite width bound
-from Lemma~\ref{lem:carrier}. There is an open neighborhood $U$ of $a$
+from Lemma~\ref{lem:parabolic-tails}. There is an open neighborhood $U$ of $a$
 and a number $H_0$ such that, whenever $\wh\gamma\in U$ and
 $h(\gamma)\ge H_0$, every earlier wall root $\eta\prec\gamma$ of the
 gallery satisfies $h(\eta)<h(\gamma)/2$. Otherwise, shrinking $U$ to
@@ -815,15 +881,8 @@ the previous one. Their sum is at most twice the largest height preceding
 $\theta$, hence is $o(H)$. The roots of height below $H_0$ contribute
 $O(1)$. These estimates bound the total height by $o(H)$, in
 contradiction to \eqref{eq:first-large-wall}.
-\end{proof}
 
-\begin{corollary}\label{cor:cover}
-The pairs in Lemma~\ref{lem:height} may be chosen so that
-$\alpha_n\prec\beta_n$ is a cover in the dominance order on $\Phi^+$,
-$\wh{\alpha_n}\to a$, and $B(\alpha_n,\beta_n)=d$ is independent of $n$.
-\end{corollary}
-
-\begin{proof}
+\emph{Passing to covers.}
 Choose a maximal proper predecessor of $\beta_n$ above or equal to the
 original $\alpha_n$. The interval is finite since every intermediate
 wall has been crossed before $\beta_n$. This replacement can only
@@ -840,16 +899,17 @@ has weight bounded away from zero and all its accumulation points
 belong to $E$. The normalized second summand belongs to $\co E$.
 Extremality of $a$ gives $\wh{\alpha_n}\to a$.
 \end{proof}
+
 \section{Dihedral reflection subgroups and line segments}\label{sec:dihedral}
 
-\begin{proposition}\label{prop:join}
+\begin{theorem}[Segments between an extreme point and a convex combination]\label{thm:join}
 Let $a$ be an extreme point of $P$. Suppose that $y\in E$ is a finite
 convex combination of extreme points of $P$ distinct from $a$. Then
 $[a,y]\subseteq E$.
-\end{proposition}
+\end{theorem}
 
 \begin{proof}
-Choose pairs $\alpha_n\prec\beta_n$ as in Corollary~\ref{cor:cover}.
+Choose pairs $\alpha_n\prec\beta_n$ as in Theorem~\ref{thm:cover}.
 Both normalized roots tend to $a$, their heights are comparable, and
 $d=B(\alpha_n,\beta_n)\ge1$ is independent of $n$. Write
 \[
@@ -858,8 +918,8 @@ $d=B(\alpha_n,\beta_n)\ge1$ is independent of $n$. Write
 \]
 The set $\mathcal E$ is closed and $W$-invariant. The heights of both
 roots tend to infinity, so both roots eventually avoid the finite
-exceptional set in Lemma~\ref{lem:carrier}. By
-Proposition~\ref{prop:face}, $A_n(z)$ and $Q_n(z)$ are then positive
+exceptional set in Theorem~\ref{thm:carrier}. By
+Theorem~\ref{thm:face}, $A_n(z)$ and $Q_n(z)$ are then positive
 for every $z\in P$.
 
 For $\rho_n=\alpha_n$ or $\beta_n$, the inclusion
@@ -1040,25 +1100,32 @@ In both cases, normalization of $y+ta$ gives $(y+ta)/(1+t)\in E$
 for every $t\ge0$. These points and the endpoint $a\in E$ comprise
 the segment $[a,y]$.
 \end{proof}
+
 \section{The convex hull}\label{sec:conclusion}
+
+\noindent\textbf{Theorem~\ref{thm:main} (restated).}\enspace
+\emph{For every infinite strict dominance chain $C_0$ of positive roots,}
+\[
+                        \co A(C_0)\subseteq E.
+\]
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 First suppose that the simple roots form a basis of $V$ and that $h$ is
 the sum of the simple-root coordinates. Work in the irreducible system
-provided by Lemma~\ref{lem:carrier}. The affine and infinite dihedral
-cases were dealt with after that lemma. In the remaining case, let
-$P=\co L$ be the normalized face of Proposition~\ref{prop:face}.
+provided by Theorem~\ref{thm:carrier}, which also handles the affine
+and infinite dihedral cases. In the remaining case, let
+$P=\co L$ be the normalized face of Theorem~\ref{thm:face}, and
+let $E_J$ be the limit-root set of the carrying system.
 
 Take distinct extreme points $a_1,\dots,a_m$ of $P$, and put
-$Q_j=\co\{a_1,\ldots,a_j\}$. Each $a_j$ lies in $L\subseteq E$.
-Suppose $Q_{j-1}\subseteq E$. For each $y\in Q_{j-1}$,
-Proposition~\ref{prop:join} gives $[a_j,y]\subseteq E$. The union of
-these segments is $Q_j$, so induction gives $Q_m\subseteq E$. Every
+$Q_j=\co\{a_1,\ldots,a_j\}$. Each $a_j$ lies in $L\subseteq E_J$.
+Suppose $Q_{j-1}\subseteq E_J$. For each $y\in Q_{j-1}$,
+Theorem~\ref{thm:join} in the carrying system gives
+$[a_j,y]\subseteq E_J$. The union of these segments is $Q_j$, so
+induction gives $Q_m\subseteq E_J$. Every
 point of the compact convex set $P$ is a finite convex combination of
-extreme points. Hence $P\subseteq E$. The tail of $C_0$ has its
-accumulation points in $L$ in the carrying coordinates. Restoring
-the deleted prefix preserves convex hulls on the normalized imaginary
-cone, which proves the desired inclusion.
+extreme points. Hence $P\subseteq E_J$. The projective transport in
+Theorem~\ref{thm:carrier} now gives $\co A(C_0)\subseteq E$.
 
 We give the changes needed for a general realization and normalization.
 Let $\widetilde V$ have a basis indexed by $S$ and the same Gram matrix
@@ -1085,7 +1152,7 @@ upstairs finishes the proof.
 \end{proof}
 
 \begin{corollary}\label{cor:location}
-In the carrying coordinates of Proposition~\ref{prop:face}, the face
+In the carrying coordinates of Theorem~\ref{thm:face}, the face
 spanned by the wall-root accumulation points is given by
 \[
  P=\left\{x\in\mathcal C:h(x)=1,\quad
@@ -1098,7 +1165,7 @@ every infinite strict dominance chain converge to a single limit root.
 
 \begin{proof}
 The sum up to $n$ equals $(x-w_n^{-1}x)/2$ by telescoping the simple
-reflections. Proposition~\ref{prop:face} and the proof of
+reflections. Theorem~\ref{thm:face} and the proof of
 Theorem~\ref{thm:main} give the formula. For the last assertion, two
 distinct accumulation points would give a nondegenerate segment in $E$
 by the theorem. The normalized positive cone is compact, and a sequence
