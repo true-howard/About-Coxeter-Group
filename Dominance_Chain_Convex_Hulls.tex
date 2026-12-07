@@ -418,6 +418,16 @@ of nonaffine type.
 
 \section{The face determined by a gallery}\label{sec:face}
 
+\noindent\textbf{Carath\'eodory's theorem.}
+Let $A$ be a subset of a real affine space of dimension $d$. Every
+$x\in\co A$ is a convex combination of at most $d+1$ points of $A$.
+
+\medskip
+We use the notation of Section~\ref{sec:carrier}. Write
+$w_0=1$, $w_j=s_1\cdots s_j$, and $\rho_j=w_{j-1}\alpha_{s_j}$ for the
+positive root of the $j$th wall. Thus $I=\{\rho_j:j\geq1\}$ and $L$ is
+the set of subsequential limits of $(\wh{\rho_j})_{j\geq1}$.
+
 \begin{proposition}\label{prop:face}
 In the irreducible nonaffine carrying system of
 Lemma~\ref{lem:carrier}, put
@@ -425,113 +435,245 @@ Lemma~\ref{lem:carrier}, put
  F=\{p\in\mathcal C:w_n^{-1}p\longrightarrow0\},\qquad P=\co L .
 \end{equation}
 Then $F$ is a closed face of $\mathcal C$, and $P=F\cap\{h=1\}$.
-For every $p\in P$ and $\rho\in I$, one has $B(p,\rho)\geq0$.
-The inequality is strict for every wall root outside the finite
-exceptional set of Lemma~\ref{lem:carrier}.
+For every $p\in P$ and every $j\geq1$, one has $B(p,\rho_j)\geq0$.
+For each $j$ outside the finite exceptional set of
+Lemma~\ref{lem:carrier}, one has $B(p,\rho_j)>0$ for every $p\in P$.
 \end{proposition}
 
 \begin{proof}
-The set of vectors $v$ for which $w_n^{-1}v\to0$ is a linear subspace
-of the finite-dimensional space $V$. Its intersection $F$ with
+\emph{The face property.}
+The vectors $v$ for which $w_n^{-1}v\to0$ form a linear subspace of
+the finite-dimensional space $V$. Its intersection $F$ with
 $\mathcal C$ is a closed convex cone. If $u,v\in\mathcal C$ and
-$u+v\in F$, the nonnegative coordinates of $w_n^{-1}u$ and
-$w_n^{-1}v$ are bounded above by the corresponding coordinates of
-$w_n^{-1}(u+v)$. Thus $u,v\in F$, proving that $F$ is a face.
+$u+v\in F$, then $w_n^{-1}u,w_n^{-1}v\in V_+$ by $W$-invariance
+of $\mathcal C$. Each coordinate of either vector is bounded above
+by the corresponding coordinate of $w_n^{-1}(u+v)$, which tends to zero.
+Thus $u,v\in F$, proving that $F$ is a face.
 
-Fix $\ell\in L$ and a wall root $\rho_j$. The pairing of $\rho_j$
-with any later wall root is greater than $-1$ if the walls are
-transverse, and at least $1$ if they are disjoint. On a subsequence
-whose normalized wall roots converge to $\ell$, their heights tend
-to infinity. Dividing by those heights gives $B(\ell,\rho_j)\geq0$.
-As $\ell\in E\subseteq\mathcal C$, the vectors
+\smallskip
+\noindent\emph{The inclusion $\R_{\geq0}P\subseteq F$.}
+Fix $\ell\in L$ and a wall index $j$. Choose strictly increasing
+indices $i_m$ with $\wh{\rho_{i_m}}\to\ell$. For $i_m>j$, the pairing
+$B(\rho_{i_m},\rho_j)$ is greater than $-1$ if the walls are
+transverse. If the walls are disjoint, the order of crossing gives
+$\rho_j\prec\rho_{i_m}$, so the pairing is at least $1$.
+In either case,
 \[
- w_j^{-1}\ell=w_{j-1}^{-1}\ell-2B(\ell,\rho_j)\alpha_{s_j}
+ B(\wh{\rho_{i_m}},\rho_j)\geq-\frac{1}{h(\rho_{i_m})}.
 \]
-belong to $V_+$ and decrease coordinatewise to some $v\in V_+$.
-The decrements tend to zero. Each generator occurs infinitely often,
-so $B(v,\alpha_s)=0$ for every $s$. The Gram matrix is irreducible
-of indefinite type. By Perron--Frobenius, its least eigenvalue is
-negative and has a strictly positive eigenvector. The kernel is
-orthogonal to this vector in the ordinary coordinate inner product,
-so it contains no nonzero vector of $V_+$. Hence $v=0$ and
-$\R_{\geq0}P\subseteq F$.
+The roots $\rho_{i_m}$ are distinct, so their heights tend to infinity. Taking
+the limit gives $B(\ell,\rho_j)\geq0$ for every $\ell\in L$ and $j\geq1$.
 
-Conversely, take $p\in F$ with $h(p)=1$ and write
-$\Pos(p)=\{\gamma\in\Phi^+:B(p,\gamma)>0\}$. If
-$\gamma\in\Phi^+\setminus I$, then $w_n^{-1}\gamma$ is positive
-for every $n$. If $B(p,\gamma)>0$, the inclusion
-$w_n^{-1}r_\gamma p\in V_+$ implies
+Set $x_j=w_j^{-1}\ell$. The reflection formula and invariance of $B$ give
 \[
- h(w_n^{-1}p)\geq 2B(p,\gamma)h(w_n^{-1}\gamma).
+ x_j=s_jx_{j-1}
+     =x_{j-1}-2B(x_{j-1},\alpha_{s_j})\alpha_{s_j}
+     =x_{j-1}-2B(\ell,\rho_j)\alpha_{s_j}.
 \]
-Positive roots have a uniform positive lower bound on height, while
-the left-hand side tends to zero. Thus $\Pos(p)\subseteq I$.
+Since $\ell\in E\subseteq\mathcal C$ and $\mathcal C$ is
+$W$-invariant, the $x_j$ all lie in $V_+$. They decrease
+coordinatewise to a vector $v\in V_+$. For any $s\in S$, choose
+$j_m\to\infty$ with $s_{j_m}=s$, using the infinite recurrence of
+each generator in Lemma~\ref{lem:carrier}. Both $x_{j_m-1}$ and
+$x_{j_m}$ tend to $v$. Taking their difference in the displayed
+formula gives $2B(v,\alpha_s)\alpha_s=0$. Thus $B(v,\alpha_s)=0$ for
+every $s$, so the coordinate vector of $v$ belongs to the kernel of
+the Gram matrix $G$.
 
-Choose a strictly positive eigenvector $k$ for the least Gram
-eigenvalue. Then $k\in K$ and there is $c>0$ such that
-$B(k,\gamma)\leq-c h(\gamma)$ for all positive roots.
-For $\epsilon>0$ put $q_\epsilon=p+\epsilon k\in\mathcal C$.
-Since $r_\gamma p\in V_+$, we have
-$2h(\gamma) B(p,\gamma)\leq1$. Consequently
+The Gram matrix is irreducible and indefinite. By Perron--Frobenius,
+its least eigenvalue $\lambda$ is negative and has a strictly positive
+eigenvector $k=\sum_s k_s\alpha_s$. Symmetry of $G$ gives
+$0=B(v,k)=\lambda\sum_s v_sk_s$. Since $v_s\geq0$ and $k_s>0$ for
+every $s$, all $v_s$ vanish. Hence $w_j^{-1}\ell\to0$, and
+$\ell\in F$. As $\ell$ was arbitrary and $F$ is a convex cone, we
+obtain $\R_{\geq0}P\subseteq F$.
+
+\smallskip
+\noindent\emph{Positive pairings and descent.}
+For $u\in W$ write
+$\Inv(u)=\{\gamma\in\Phi^+:u^{-1}\gamma\in-\Phi^+\}$.
+Take $p\in F$ with $h(p)=1$ and let
+$\Pos(p)=\{\gamma\in\Phi^+:B(p,\gamma)>0\}$. If a positive root
+$\gamma$ first became negative at step $j$, then
+$w_{j-1}^{-1}\gamma$ would be positive and
+$s_jw_{j-1}^{-1}\gamma$ negative. The only positive root sent to
+a negative root by $s_j$ is $\alpha_{s_j}$, so this would give
+$\gamma=w_{j-1}\alpha_{s_j}=\rho_j\in I$. Thus for
+$\gamma\in\Phi^+\setminus I$ the root $w_n^{-1}\gamma$ is positive
+for every $n$.
+
+For every real root $\gamma$, the reflection $r_\gamma$ lies in $W$.
+Consequently $r_\gamma p,w_n^{-1}r_\gamma p\in\mathcal C\subseteq V_+$.
+Applying $h$ to $w_n^{-1}r_\gamma p$ and using the reflection formula gives
 \[
- B(q_\epsilon,\gamma)>0
- \quad\Longrightarrow\quad 2\epsilon c\,h(\gamma)^2<1 .
+ 0\leq h(w_n^{-1}r_\gamma p)
+      =h(w_n^{-1}p)-2B(p,\gamma)h(w_n^{-1}\gamma).
 \]
-In particular, $\Pos(q_\epsilon)$ is finite.
+If $\gamma\in\Phi^+\setminus I$ and $B(p,\gamma)>0$, it follows
+that $h(w_n^{-1}p)$ is bounded below by
+$2B(p,\gamma)h(w_n^{-1}\gamma)$. This lower bound stays uniformly
+positive because positive roots have a uniform positive lower
+bound on height. But $w_n^{-1}p\to0$. Therefore $\Pos(p)\subseteq I$.
+
+For the eigenvector $k$ above, $k\in V_+$ and
+$B(k,\alpha_s)=\lambda k_s<0$ for every $s$. Thus $k\in K$.
+Taking $c=\min_{s\in S}(-\lambda k_s)>0$ and expanding a positive
+root in simple roots gives $B(k,\gamma)\leq-c h(\gamma)$.
+For $\epsilon>0$, put $q_\epsilon=p+\epsilon k\in\mathcal C$.
+Since $r_\gamma p\in V_+$ and $h(p)=1$, the reflection formula
+also gives
+\[
+ 0\leq h(r_\gamma p)=1-2B(p,\gamma)h(\gamma).
+\]
+If $\gamma$ is positive and $B(q_\epsilon,\gamma)>0$, then
+$0<B(q_\epsilon,\gamma)\leq B(p,\gamma)-\epsilon c h(\gamma)$.
+Multiplying $B(p,\gamma)>\epsilon c h(\gamma)$ by $2h(\gamma)>0$
+now gives
+\[
+ 2\epsilon c\,h(\gamma)^2<2B(p,\gamma)h(\gamma)\leq1.
+\]
+Hence every root of $\Pos(q_\epsilon)$ has height smaller than
+$(2\epsilon c)^{-1/2}$, and $\Pos(q_\epsilon)$ is finite.
 
 Starting with $q_\epsilon$, reflect the current vector $z$ in a simple
-root $\alpha_s$ whenever $B(z,\alpha_s)>0$. At each step,
+root $\alpha_t$ whenever $B(z,\alpha_t)>0$. Since $t$ permutes the
+positive roots other than $\alpha_t$, one has
 \[
- \Pos(sz)=s\bigl(\Pos(z)\setminus\{\alpha_s\}\bigr),
+ \Pos(tz)=t\bigl(\Pos(z)\setminus\{\alpha_t\}\bigr).
 \]
-since $s$ permutes the positive roots other than $\alpha_s$. In the
-original coordinates each step therefore removes a different positive
-root from $\Pos(q_\epsilon)$. All the corresponding walls have
-positive roots in those coordinates, so the resulting word is reduced.
-The process terminates at a vector $k_\epsilon\in\mathcal C\subseteq V_+$
-with nonpositive simple pairings. It gives
+If the successive reflections are $t_1,\ldots,t_m$, set
+$u_i=t_1\cdots t_i$ with $u_0=1$. After step $i$, the current vector
+is $u_i^{-1}q_\epsilon$. At step $i$, transporting the removed root
+back to the original coordinates gives $u_{i-1}\alpha_{t_i}$.
+Indeed, the displayed identity shows inductively that
+$u_i\Pos(u_i^{-1}q_\epsilon)$ is the preceding transported set
+with this one root removed. The removed roots are therefore distinct
+positive roots of $\Pos(q_\epsilon)$. Positivity of these wall roots
+makes the word $t_1\cdots t_m$ reduced. At termination set
+$v_\epsilon=t_1\cdots t_m\in W$ and
+$k_\epsilon=v_\epsilon^{-1}q_\epsilon\in\mathcal C$.
+All simple pairings of $k_\epsilon$ are nonpositive, so
 \[
  q_\epsilon=v_\epsilon k_\epsilon,\qquad k_\epsilon\in K,\qquad
- \Inv(v_\epsilon)\subseteq\Pos(q_\epsilon)\subseteq\Pos(p)\subseteq I,
+ \Inv(v_\epsilon)\subseteq\Pos(q_\epsilon)\subseteq\Pos(p)\subseteq I .
 \]
-where $\Inv(v)=\{\gamma\in\Phi^+:v^{-1}\gamma\in-\Phi^+\}$.
+The middle inclusion uses $B(k,\gamma)<0$ for every positive root.
 
-For a reduced expression $u=t_1\cdots t_m$, put
-$\eta_i=t_1\cdots t_{i-1}\alpha_{t_i}$. Telescoping yields
+\smallskip
+\noindent\emph{The inclusion $F\cap\{h=1\}\subseteq P$.}
+For any $u\in W$, choose a reduced expression $u=t_1\cdots t_m$
+and put $\eta_i=t_1\cdots t_{i-1}\alpha_{t_i}$. Telescoping
+the differences $t_1\cdots t_i x-t_1\cdots t_{i-1}x$ gives
 \[
  ux-x=\sum_{i=1}^m[-2B(x,\alpha_{t_i})]\eta_i\in V_+
  \qquad (x\in K).
 \]
-In particular, $h(k_\epsilon)\leq h(w_n^{-1}q_\epsilon)$ for every $n$,
-by taking $u=w_n^{-1}v_\epsilon$. First letting $\epsilon\downarrow0$
-and then $n\to\infty$ gives $h(k_\epsilon)\to0$. Taking
-$u=v_\epsilon$ in the same expansion expresses $q_\epsilon-k_\epsilon$
-as a nonnegative linear combination of wall roots in $I$. Each root
-occurs at most once and each coefficient is $O(h(k_\epsilon))$,
-uniformly because $S$ is finite. When the combination is written
-in terms of normalized roots, its total weight tends to $h(p)=1$.
-For each fixed height bound there are only finitely many roots below
-it, and their combined weight tends to zero. It follows that $p$
-belongs to the closed convex hull of every tail of the normalized
-wall sequence. By compactness of the height-one simplex and
-Carath\'eodory's theorem, the intersection of these closed convex
-hulls is $\co L$. Thus $p\in P$.
-
-We have proved that $P$ is a face of $\co E$. In particular, each
-extreme point of $P=\co L$ belongs to the compact set $L$ and is
-extreme in $\co E$. The inequality $B(p,\rho)\geq0$ follows by
-linearity from the inequality already proved for $\ell\in L$.
-Suppose $\rho$ is one of the walls retained in
-Lemma~\ref{lem:carrier} and $B(p,\rho)=0$. Every sufficiently late
-wall root $\gamma$ dominates $\rho$, so that $\gamma-\rho\in\mathcal C$
-and
+Each coefficient is nonnegative by the definition of $K$, and
+each $\eta_i$ is positive because the expression is reduced.
+In particular, $u=w_n^{-1}v_\epsilon$ is an element of $W$ and
+$uk_\epsilon=w_n^{-1}q_\epsilon$. Substituting $x=k_\epsilon$ in
+the expansion gives $w_n^{-1}q_\epsilon-k_\epsilon\in V_+$.
+Since $h$ is nonnegative on $V_+$, this yields
 \[
- 0\leq B(p,\gamma)\leq B(p,\rho)=0 .
+ 0\leq h(k_\epsilon)\leq h(w_n^{-1}q_\epsilon)\qquad(n\geq 1).
 \]
-The reflections in those late walls fix $p$. As they generate the
-whole carrying group, $p$ is in the kernel of the Gram matrix. This
-contradicts $p\in V_+$ and $h(p)=1$.
+For fixed $n$, the right-hand side tends to $h(w_n^{-1}p)$ as
+$\epsilon\downarrow0$. Thus
+$\limsup_{\epsilon\downarrow0}h(k_\epsilon)\leq h(w_n^{-1}p)$ for
+every $n$. Sending $n$ to infinity gives $h(k_\epsilon)\to0$.
+Since $k_\epsilon\in V_+$, each of its coordinates tends to zero.
+
+Use the same expansion with $u=v_\epsilon$. Its wall roots form
+$\Inv(v_\epsilon)\subseteq I$, with each root occurring once.
+The expansion therefore gives
+\[
+ q_\epsilon-k_\epsilon=\sum_{j\geq1}a_{\epsilon,j}\rho_j,
+ \qquad 0\leq a_{\epsilon,j}\leq 2M h(k_\epsilon),\qquad
+ M=\max_{s,t\in S}|B(\alpha_s,\alpha_t)|.
+\]
+Here coefficients outside $\Inv(v_\epsilon)$ are zero. The bound
+follows by expanding $k_\epsilon$ in simple roots with nonnegative
+coordinates and bounding each simple pairing by $M h(k_\epsilon)$.
+The constant $M$ is finite since $S$ is finite.
+
+Writing $b_{\epsilon,j}=a_{\epsilon,j}h(\rho_j)$ gives the
+corresponding weights on the normalized roots:
+\[
+ q_\epsilon-k_\epsilon=\sum_{j\geq1}b_{\epsilon,j}\wh{\rho_j},
+ \qquad \sum_{j\geq1}b_{\epsilon,j}=h(q_\epsilon-k_\epsilon)\to1.
+\]
+Fix a tail starting at $N$. Its omitted weights satisfy
+\[
+ 0\leq\sum_{j<N}b_{\epsilon,j}
+ \leq 2M h(k_\epsilon)\sum_{j<N}h(\rho_j)\longrightarrow0.
+\]
+All normalized roots lie in the compact simplex
+$V_+\cap\{h=1\}$, so the omitted vector sum tends to zero as well.
+The remaining vector sum tends to $p$, and the remaining total
+weight tends to $1$. For sufficiently small $\epsilon$, dividing
+the remaining sum by its total weight gives a convex combination
+of normalized roots from the $N$th tail that tends to $p$. This proves that
+$p\in H_N$, where
+\[
+ H_N=\overline{\co}\{\wh{\rho_j}:j\geq N\}.
+\]
+
+Every $\ell\in L$ belongs to every $H_N$, so
+$\co L\subseteq\bigcap_N H_N$. Conversely, take
+$x\in\bigcap_N H_N$ and set $d=\dim V-1$, the dimension of the
+height-one affine section. For each $N$, the definition of closure
+allows us to choose a convex combination $y_N$ of normalized roots of the
+$N$th tail with $\|y_N-x\|<1/N$. This choice makes $y_N\to x$ while
+the starting index of the tail tends to infinity.
+By Carath\'eodory's theorem we may write
+\[
+ y_N=\sum_{i=1}^{d+1}\lambda_{N,i}\wh{\rho_{j_{N,i}}},
+ \qquad j_{N,i}\geq N,\quad
+ \lambda_{N,i}\geq0,\quad \sum_{i=1}^{d+1}\lambda_{N,i}=1,
+\]
+padding with zero weights if fewer terms are needed. The normalized
+roots lie in the compact height-one simplex, and the weights lie
+in the compact simplex of nonnegative tuples with sum $1$. Since
+there are only $d+1$ positions, successively extracting a
+subsequence at each position gives one subsequence $N_m$ along
+which all roots and weights converge, say to $\ell_i$ and
+$\lambda_i$. For each $i$, $j_{N_m,i}\geq N_m\to\infty$, so the
+limit $\ell_i$ belongs to $L$. Taking limits in the finite sum
+gives $x=\sum_i\lambda_i\ell_i$, with $\lambda_i\geq0$ and
+$\sum_i\lambda_i=1$. Thus $x\in\co L$, proving
+$\bigcap_N H_N=\co L$. In particular, $p\in P$.
+
+\smallskip
+\noindent\emph{Pairings and extreme points.}
+Since $\mathcal C\cap\{h=1\}=\co E$, the face property of $F$
+shows that $P=F\cap\{h=1\}$ is a face of $\co E$. Each extreme
+point of $P=\co L$ belongs to $L$, since a convex combination of
+points of $L$ representing an extreme point can only use that
+point with positive weight. Each such point is also extreme in
+$\co E$ by the face property. For every fixed index $j$, the
+inequality $B(p,\rho_j)\geq0$ for $p\in P$ follows by linearity
+from $B(\ell,\rho_j)\geq0$ for $\ell\in L$.
+
+Fix an index $j$ outside the finite exceptional set of
+Lemma~\ref{lem:carrier}, and suppose $B(p,\rho_j)=0$ for some
+$p\in P$. For every sufficiently large $m$, $\rho_j\prec\rho_m$,
+so $\rho_m-\rho_j\in\mathcal C$. As $p\in\mathcal C$ and
+$B(\mathcal C,\mathcal C)\leq0$, this gives
+\[
+ 0\leq B(p,\rho_m)
+      =B(p,\rho_j)+B(p,\rho_m-\rho_j)
+      \leq B(p,\rho_j)=0.
+\]
+It follows that all sufficiently late reflections $r_{\rho_m}$
+fix $p$. These reflections generate the carrying group by the
+tail-generation argument of Lemma~\ref{lem:carrier}. Thus every
+simple reflection fixes $p$, and $B(p,\alpha_s)=0$ for every $s$.
+In particular $B(p,k)=0$. But $p=\sum_s p_s\alpha_s$ has
+$p_s\geq0$ and $\sum_s p_s=1$, and each $B(\alpha_s,k)=\lambda k_s$
+is strictly negative. Hence $B(p,k)=\lambda\sum_s p_sk_s<0$,
+a contradiction.
 \end{proof}
+
 \section{Comparable roots near an extreme point}\label{sec:height}
 
 \begin{lemma}\label{lem:height}
