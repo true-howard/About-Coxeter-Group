@@ -777,22 +777,48 @@ $\wh{\gamma_n}\to a$ along those indices, giving \eqref{eq:balance}.
 
 Choose distinct wall roots $\beta_n$ of the gallery with
 $\wh{\beta_n}\to a$, and put $H_n=h(\beta_n)$. Then $H_n\to\infty$.
-For each $n$, write $x_n\sigma_n x_n^{-1}$ for a reduced palindrome
+For each $n$, choose a reduced palindrome $x_n\sigma_n x_n^{-1}$
 representing $r_{\beta_n}$, where $\sigma_n\in S$
-\cite[Remark~2.8]{Fu}. Write $\ell_n=\ell(x_n)$, and let $s_{n,i}$
-and $\rho_{n,i}$ be the letter and the wall root at position $i$
-of the palindrome, for $1\le i\le 2\ell_n+1$. Its central wall root
-is $\rho_{n,\ell_n+1}=\beta_n=x_n\alpha_{\sigma_n}$.
-Reversing the palindrome and translating by $r_{\beta_n}$ pairs each
-first-half wall root $\rho_{n,i}$, with $1\le i\le\ell_n$, with a
-distinct second-half wall root
+\cite[Remark~2.8]{Fu}. We use this word as an auxiliary gallery.
+Put $\ell_n=\ell(x_n)$ and $N_n=2\ell_n+1$, and write
+$s_{n,1},\ldots,s_{n,N_n}$ for the letters of the auxiliary word.
+For $0\le j\le N_n$, let $u_{n,j}=s_{n,1}\cdots s_{n,j}$ be its
+length-$j$ prefix, with $u_{n,0}=1$.
+Since the auxiliary word is reduced,
+$\ell(u_{n,i-1}s_{n,i})=\ell(u_{n,i-1})+1$, so its wall roots satisfy
+\[
+  \rho_{n,i}=u_{n,i-1}\alpha_{s_{n,i}}\in\Phi^+
+  \qquad (1\le i\le N_n).
+\]
+The central position has wall reflection $r_{\beta_n}$, so its
+positive wall root is
+$\rho_{n,\ell_n+1}=x_n\alpha_{\sigma_n}=\beta_n$.
+
+For $1\le i\le\ell_n$, the last $i$ letters of the auxiliary
+palindrome are the first $i$ letters in reverse order, so their
+product is $u_{n,i}^{-1}$. Therefore
+$r_{\beta_n}=u_{n,N_n-i}u_{n,i}^{-1}$ and
+$r_{\beta_n}u_{n,i}=u_{n,N_n-i}$. Since
+$u_{n,i}\alpha_{s_{n,i}}=-\rho_{n,i}$ and
+$s_{n,i}=s_{n,N_n+1-i}$, we obtain
+\[
+  -r_{\beta_n}\rho_{n,i}
+   =r_{\beta_n}u_{n,i}\alpha_{s_{n,i}}
+   =u_{n,N_n-i}\alpha_{s_{n,N_n+1-i}}
+   =\rho_{n,N_n+1-i}.
+\]
+The mirror index $N_n+1-i$ lies in the second half. Thus
+$\rho^*_{n,i}:=\rho_{n,N_n+1-i}$ is a positive wall root,
+and distinct first-half positions give distinct partners.
+The reflection formula now gives
 \begin{equation}\label{eq:wall-partner}
   \rho^*_{n,i}=-r_{\beta_n}\rho_{n,i}
      =2d_{n,i}\beta_n-\rho_{n,i}\in\Phi^+,
   \qquad d_{n,i}=B(\rho_{n,i},\beta_n)>0.
 \end{equation}
-The sign of $d_{n,i}$ follows from
-$2d_{n,i}\beta_n=\rho_{n,i}+\rho^*_{n,i}$.
+Indeed, $2d_{n,i}H_n=h(\rho_{n,i})+h(\rho^*_{n,i})>0$,
+which gives $d_{n,i}>0$.
+
 Let $v_n$ be the chamber of the original gallery immediately before
 it crosses the wall of $\beta_n$, so that
 $v_n^{-1}\beta_n=\alpha_{t_n}$ for some $t_n\in S$.
