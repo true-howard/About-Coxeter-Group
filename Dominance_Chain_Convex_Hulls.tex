@@ -858,19 +858,44 @@ where $s_i$ denotes the letter at position $i$. If $t$ occurs for the
 first time at $j$, the formula reads
 $\theta=\alpha_t+\sum_{i<j}-2B(\alpha_t,\alpha_{s_i})\rho_i$.
 The coefficients on the right are nonnegative and uniformly bounded.
-The total height is comparable to $H$ and the normalized sum tends
-to $a$ by \eqref{eq:first-large-wall}. Assign to the direction of each
-summand its contribution to the total height, divided by that total.
-Every weak limit of these probability measures is supported on $E$.
-Indeed, each palindrome crosses each wall at most once and only
-finitely many positive roots have bounded height. Hence every compact
-set of directions disjoint from $E$ carries mass tending to zero.
-The limiting barycenter is $a$. A probability measure on $E$ with
-this barycenter must be the point mass at $a$. Otherwise a linear
-functional which is not almost surely constant separates the measure
-into two positive-mass parts with distinct conditional barycenters,
-contradicting extremality. The height contribution from directions
-outside $U$ is therefore $o(H)$.
+Restore the sequence index $n$, and write the sum as
+$\sum_i c_{n,i}\rho_{n,i}$. Its total height
+$T_n=\sum_i c_{n,i}h(\rho_{n,i})$ is comparable to $H_n$, and its
+normalized direction tends to $a$ by \eqref{eq:first-large-wall}.
+Suppose that, along a subsequence, terms with directions outside $U$
+account for at least a fixed fraction $\varepsilon>0$ of $T_n$.
+For each fixed $k$, the terms of height at most $k$ contribute
+$O_k(1)$ to $T_n$, since there are only finitely many positive roots of
+bounded height and each wall occurs at most once in a reduced palindrome.
+The possible initial simple root also has bounded contribution.
+For each sufficiently large integer $k$, choose a successively later
+index $n_k$ in this subsequence for which the terms of height at most $k$
+contribute at most $T_{n_k}/k$.
+Delete those terms and normalize the remaining sum. Its direction still
+tends to $a$, since the normalized roots lie in a compact simplex and the
+deleted fraction tends to zero.
+
+Let $\lambda_k$ be the fraction of the remaining height contributed by
+directions outside $U$. The normalized sum is
+$\lambda_k y_k+(1-\lambda_k)z_k$, where $y_k$ and $z_k$ are the weighted
+averages of the directions outside and inside $U$, respectively.
+If the inside group is empty, take $z_k=a$. By Carath\'eodory's theorem,
+each nonempty group's average is a convex combination of at most
+$\dim V$ directions from that group. Pass to a subsequence on which $\lambda_k$ and all these
+directions and coefficients converge, padding the combinations with
+zero coefficients as needed. Every selected root has height greater
+than $k$, so its limit direction belongs to $E$. The exterior
+directions also have limits outside $U$, since its complement is
+closed. Taking limits gives
+\[
+ a=\lambda y+(1-\lambda)z,\qquad
+ \lambda>0,\quad y\in\co(E\setminus U),\quad z\in\co E.
+\]
+The extremality of $a$ implies $y=a$ when $0<\lambda<1$, and the same
+equality follows directly when $\lambda=1$. Yet every finite convex
+combination of points of $E$ representing $a$ has all its positive
+coefficients on $a$. This contradicts $y\in\co(E\setminus U)$.
+Thus the height contribution from directions outside $U$ is $o(H)$.
 
 Inside $U$, at most $D$ of the preceding walls are missing from the
 original prefix. By \eqref{eq:first-large-wall} their combined
