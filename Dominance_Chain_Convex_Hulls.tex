@@ -588,16 +588,20 @@ positive roots other than $\alpha_t$, one has
 \[
  \Pos(tz)=t\bigl(\Pos(z)\setminus\{\alpha_t\}\bigr).
 \]
-If the successive reflections are $t_1,\ldots,t_m$, set
-$u_i=t_1\cdots t_i$ with $u_0=1$. After step $i$, the current vector
-is $u_i^{-1}q_\epsilon$. At step $i$, transporting the removed root
-back to the original coordinates gives $u_{i-1}\alpha_{t_i}$.
-Indeed, the displayed identity shows inductively that
-$u_i\Pos(u_i^{-1}q_\epsilon)$ is the preceding transported set
-with this one root removed. The removed roots are therefore distinct
-positive roots of $\Pos(q_\epsilon)$. Positivity of these wall roots
-makes the word $t_1\cdots t_m$ reduced. At termination set
-$v_\epsilon=t_1\cdots t_m\in W$ and
+Write the successive reflections as
+$t_{\epsilon,1},\ldots,t_{\epsilon,m_\epsilon}$, and set
+$u_{\epsilon,i}=t_{\epsilon,1}\cdots t_{\epsilon,i}$ with
+$u_{\epsilon,0}=1$. After step $i$, the current vector is
+$u_{\epsilon,i}^{-1}q_\epsilon$. At step $i$, transporting the
+removed root back to the original coordinates gives
+$u_{\epsilon,i-1}\alpha_{t_{\epsilon,i}}$. Indeed, the displayed
+identity shows inductively that
+$u_{\epsilon,i}\Pos(u_{\epsilon,i}^{-1}q_\epsilon)$ is the
+preceding transported set with this one root removed. The removed
+roots are therefore distinct positive roots of $\Pos(q_\epsilon)$.
+Positivity of these wall roots makes
+$t_{\epsilon,1}\cdots t_{\epsilon,m_\epsilon}$ reduced.
+At termination set $v_\epsilon=u_{\epsilon,m_\epsilon}\in W$ and
 $k_\epsilon=v_\epsilon^{-1}q_\epsilon\in\mathcal C$.
 All simple pairings of $k_\epsilon$ are nonpositive, so
 \[
@@ -758,40 +762,57 @@ gallery into $D$ dominance chains, using the finite width bound
 from Lemma~\ref{lem:parabolic-tails}. There is an open neighborhood $U$ of $a$
 and a number $H_0$ such that, whenever $\wh\gamma\in U$ and
 $h(\gamma)\ge H_0$, every earlier wall root $\eta\prec\gamma$ of the
-gallery satisfies $h(\eta)<h(\gamma)/2$. Otherwise, shrinking $U$ to
-$a$ and letting $H_0$ tend to infinity gives \eqref{eq:balance}.
+gallery satisfies $h(\eta)<h(\gamma)/2$. Otherwise, for each $n$
+we could choose wall roots $\eta_n\prec\gamma_n$ with
+$\|\wh{\gamma_n}-a\|<1/n$, $h(\gamma_n)\ge n$, and
+$h(\eta_n)\ge h(\gamma_n)/2$, giving \eqref{eq:balance}.
 We shall also use the following consequence. Fix $0<c<C$ and let
 $H_n\to\infty$. Suppose that $\mathcal B_n$ consists of wall roots
 of the gallery of heights in $[cH_n,CH_n]$ and that every neighborhood
 of $a$ contains all their directions for sufficiently large $n$. Then
-$|\mathcal B_n|\le D$ eventually. Indeed, if this fails, two distinct
-members of $\mathcal B_n$ belong to the same chain for infinitely many
-$n$. Their heights have ratio at least $c/C$ in increasing order.
+$|\mathcal B_n|\le D$ eventually. Otherwise, for infinitely many $n$
+we could choose $\eta_n\prec\gamma_n$ in the same chain in
+$\mathcal B_n$. Then $h(\eta_n)/h(\gamma_n)\ge c/C$ and
+$\wh{\gamma_n}\to a$ along those indices, giving \eqref{eq:balance}.
 
-Choose distinct wall roots $\beta$ of the gallery with
-$\wh\beta\to a$, and put $H=h(\beta)$. We suppress the sequence index.
-Write $wsw^{-1}$ for a reduced palindrome representing $r_\beta$
-\cite[Remark~2.8]{Fu}. Its central wall root is $\beta=w\alpha_s$.
-Reversing the palindrome and translating by $r_\beta$ pairs its
-first-half wall roots $\rho$ with distinct second-half wall roots
+Choose distinct wall roots $\beta_n$ of the gallery with
+$\wh{\beta_n}\to a$, and put $H_n=h(\beta_n)$. Then $H_n\to\infty$.
+For each $n$, write $x_n\sigma_n x_n^{-1}$ for a reduced palindrome
+representing $r_{\beta_n}$, where $\sigma_n\in S$
+\cite[Remark~2.8]{Fu}. Write $\ell_n=\ell(x_n)$, and let $s_{n,i}$
+and $\rho_{n,i}$ be the letter and the wall root at position $i$
+of the palindrome, for $1\le i\le 2\ell_n+1$. Its central wall root
+is $\rho_{n,\ell_n+1}=\beta_n=x_n\alpha_{\sigma_n}$.
+Reversing the palindrome and translating by $r_{\beta_n}$ pairs each
+first-half wall root $\rho_{n,i}$, with $1\le i\le\ell_n$, with a
+distinct second-half wall root
 \begin{equation}\label{eq:wall-partner}
-  \rho^*=-r_\beta\rho=2d\beta-\rho\in\Phi^+,
-  \qquad d=B(\rho,\beta)>0.
+  \rho^*_{n,i}=-r_{\beta_n}\rho_{n,i}
+     =2d_{n,i}\beta_n-\rho_{n,i}\in\Phi^+,
+  \qquad d_{n,i}=B(\rho_{n,i},\beta_n)>0.
 \end{equation}
-The sign of $d$ follows from $2d\beta=\rho+\rho^*$. Let $v$ be the
-chamber of the original gallery immediately before it crosses the wall
-of $\beta$, so that $v^{-1}\beta=\alpha_t$ for some $t\in S$. Since
-$v^{-1}\rho\ne\pm\alpha_t$, the roots $v^{-1}\rho$ and
-$v^{-1}\rho^*=-t(v^{-1}\rho)$ have opposite signs. Thus the original
-gallery has crossed exactly one of these two walls by the time it
-reaches $v$.
+The sign of $d_{n,i}$ follows from
+$2d_{n,i}\beta_n=\rho_{n,i}+\rho^*_{n,i}$.
+Let $v_n$ be the chamber of the original gallery immediately before
+it crosses the wall of $\beta_n$, so that
+$v_n^{-1}\beta_n=\alpha_{t_n}$ for some $t_n\in S$.
+Since $v_n^{-1}\rho_{n,i}\ne\pm\alpha_{t_n}$, the roots
+$v_n^{-1}\rho_{n,i}$ and
+$v_n^{-1}\rho^*_{n,i}=-t_n(v_n^{-1}\rho_{n,i})$
+have opposite signs. Thus the original gallery has crossed exactly
+one of these two walls by the time it reaches $v_n$.
 
-If the walls of $\rho$ and $\beta$ are disjoint, the order in which
-the palindrome crosses them gives $\rho\prec\beta$. Consequently
-$\rho$ has already been crossed by the original gallery. Moreover,
-$r_\rho(\beta-\rho)=\beta-(2d-1)\rho\in\mathcal C$, whence
+If the walls of $\rho_{n,i}$ and $\beta_n$ are disjoint, the
+crossing order in the palindrome gives $\rho_{n,i}\prec\beta_n$.
+Consequently the original gallery has already crossed the wall
+of $\rho_{n,i}$. Moreover,
+\[
+ r_{\rho_{n,i}}(\beta_n-\rho_{n,i})
+    =\beta_n-(2d_{n,i}-1)\rho_{n,i}\in\mathcal C,
+\]
+whence
 \begin{equation}\label{eq:partner-bound}
-  d\le \tfrac12\bigl(1+H/h(\rho)\bigr).
+  d_{n,i}\le \tfrac12\bigl(1+H_n/h(\rho_{n,i})\bigr).
 \end{equation}
 If the walls meet, their reflections generate a finite dihedral group.
 Every finite subgroup is conjugate into a spherical standard parabolic
@@ -799,94 +820,116 @@ subgroup. There are only finitely many such standard subgroups, so the
 possible positive pairings of intersecting walls form a finite subset
 of $(0,1)$. Let $b$ be its minimum, and set $b=1$ if this set is empty.
 
-Consider a first-half root $\rho$ with $h(\rho)\le bH$ whose wall has
-not been crossed by the original gallery before $\beta$. Its wall
-meets that of $\beta$. The original gallery has crossed the wall of
-$\rho^*$, and \eqref{eq:wall-partner} gives
+Consider the first-half roots $\rho_{n,i}$ with $h(\rho_{n,i})\le bH_n$
+whose walls have yet to be crossed by the original gallery at $v_n$.
+Each such wall meets the wall of $\beta_n$, and the original gallery
+has already crossed the wall of $\rho^*_{n,i}$. Equation~\eqref{eq:wall-partner}
+gives
 \[
-  bH\le h(\rho^*)\le 2H,\qquad
-  \wh\beta=\frac{h(\rho)}{2dH}\wh\rho
-       +\frac{h(\rho^*)}{2dH}\wh{\rho^*}.
+\begin{gathered}
+ bH_n\le h(\rho^*_{n,i})\le 2H_n,\\
+ \wh{\beta_n}
+  =\frac{h(\rho_{n,i})}{2d_{n,i}H_n}\wh{\rho_{n,i}}
+   +\frac{h(\rho^*_{n,i})}{2d_{n,i}H_n}\wh{\rho^*_{n,i}}.
+\end{gathered}
 \]
-The coefficient of $\wh{\rho^*}$ is at least $b/2$. Every summand
-whose coefficient stays bounded away from zero has height tending to infinity
-and has all its accumulation points in $E$. Hence extremality of $a$
-forces all the directions $\wh{\rho^*}$ under consideration to approach
-$a$ uniformly. More explicitly, a sequence of exceptions would give,
-after taking a subsequence in the compact height-one simplex, a convex
+The coefficient of $\wh{\rho^*_{n,i}}$ is at least $b/2$.
+Along any sequence of such positions $i_n$, every summand whose
+coefficient stays bounded away from zero has height tending to
+infinity, and all its accumulation points belong to $E$. Hence
+extremality of $a$ forces the directions $\wh{\rho^*_{n,i}}$ under
+consideration to approach $a$ uniformly in $i$ as $n\to\infty$.
+Indeed, a sequence of exceptions would give, after taking a
+subsequence in the compact height-one simplex, a convex
 decomposition of $a$ in $\co E$ with positive weight on a point other
-than $a$. The counting bound for $[bH,2H]$ now shows that there are at
-most $D$ such first-half roots missing from the original prefix.
+than $a$. Applying the counting bound to these partners in
+$[bH_n,2H_n]$ shows that for all sufficiently large $n$ at most $D$
+such first-half roots are missing from the original prefix ending at $v_n$.
 
-Fix $0<\varepsilon<b$. All first-half roots with height in
-$[\varepsilon H,bH]$ also approach $a$ in direction, uniformly. In
-fact, \eqref{eq:partner-bound} or the bound $d<1$ gives a uniform
-upper bound on $d$ in this range, so the coefficient of $\wh\rho$ in
-\eqref{eq:wall-partner} after normalization is bounded below. Of these
-roots at most $D$ occur in the original prefix, by the counting bound,
-and at most $D$ are missing. Thus the entire first half contains at
-most $2D$ roots in $[\varepsilon H,bH]$ for all sufficiently large $H$.
+Fix $0<\varepsilon<b$. The directions of all first-half roots with
+heights in $[\varepsilon H_n,bH_n]$ also approach $a$ uniformly in
+$i$. In fact, \eqref{eq:partner-bound} or the bound $d_{n,i}<1$
+gives a uniform upper bound on $d_{n,i}$ in this range, so the
+coefficient of $\wh{\rho_{n,i}}$ in the normalized partner identity
+is bounded below. Of these roots at most $D$ occur in the original
+prefix ending at $v_n$, by the counting bound, and at most $D$ are
+missing. Thus the first half of the $n$th palindrome contains at most
+$2D$ roots of height in $[\varepsilon H_n,bH_n]$ for all sufficiently
+large $n$.
 
-Take the first wall root of the palindrome whose height is at least
-$bH$, allowing the central wall. Its height is $O(H)$ and its direction
-tends to $a$. This is immediate for the central wall. For a transverse
-wall it follows from \eqref{eq:wall-partner}, and for a disjoint wall
-it follows from $\rho\prec\beta$ and $\beta-\rho\in\mathcal C$.
-If the largest height strictly before the selected root is not $o(H)$,
-pass to a subsequence on which an earlier root has height at least a
-fixed positive multiple of $H$, and select that root. Each replacement
-lies strictly before the first wall of height at least $bH$. There can
-be at most $2D$ replacements. Indeed, after $2D+1$ replacements the
-finitely many retained positive lower bounds on the height ratios have
-a positive minimum. This contradicts the bound for
-$[\varepsilon H,bH]$ on the final subsequence. We have thus found,
-after passing to a subsequence, a wall root $\theta$ such that
+Let $j_n^{(0)}$ be the first position of a wall root of height at
+least $bH_n$, allowing the central wall. The height of
+$\rho_{n,j_n^{(0)}}$ is $O(H_n)$ and its direction tends to $a$.
+For the central wall this follows from $\rho_{n,\ell_n+1}=\beta_n$.
+For a transverse wall it follows from \eqref{eq:wall-partner}.
+For a disjoint wall it follows from
+$\rho_{n,j_n^{(0)}}\prec\beta_n$ and
+$\beta_n-\rho_{n,j_n^{(0)}}\in\mathcal C$.
+
+Start with $j_n=j_n^{(0)}$. If the maximum height of the roots
+strictly before $j_n$ is not $o(H_n)$, pass to a subsequence and
+replace $j_n$ by an earlier position whose wall root has height at
+least a fixed positive multiple of $H_n$. Each replacement position
+lies strictly before $j_n^{(0)}$. There can be at most $2D$
+replacements. After $2D+1$ replacements the finitely many retained
+positive lower bounds on the height ratios would have a positive
+minimum, contradicting the count for $[\varepsilon H_n,bH_n]$
+on the final subsequence for sufficiently small fixed $\varepsilon$.
+The uniform directional estimate on that interval also applies to
+each replacement. Thus, on the resulting subsequence, the wall roots
+$\theta_n=\rho_{n,j_n}$ satisfy
 \begin{equation}\label{eq:first-large-wall}
- h(\theta)\asymp H,\qquad \wh\theta\longrightarrow a,
- \qquad \max_{i<j}h(\rho_i)=o(H),
+ h(\theta_n)\asymp H_n,\qquad \wh{\theta_n}\longrightarrow a,\qquad
+ M_n:=\max_{1\le i<j_n}h(\rho_{n,i})=o(H_n).
 \end{equation}
-where $j$ is the position of $\theta$ and $\rho_i$ denotes the $i$th
-wall root of the palindrome. An empty maximum is taken to be zero.
+An empty maximum is taken to be zero.
 
-Write $t$ for the letter at position $j$. If $p<j$ is its previous
-occurrence, telescoping the images of $\alpha_t$ along the intervening
+Write $\tau_n=s_{n,j_n}$. If $p_n<j_n$ is its previous occurrence,
+telescoping the images of $\alpha_{\tau_n}$ along the intervening
 prefixes gives
 \[
-  \theta+\rho_p=\sum_{p<i<j}-2B(\alpha_t,\alpha_{s_i})\rho_i,
+   \theta_n+\rho_{n,p_n}
+      =\sum_{p_n<i<j_n}-2B(\alpha_{\tau_n},\alpha_{s_{n,i}})\rho_{n,i}.
 \]
-where $s_i$ denotes the letter at position $i$. If $t$ occurs for the
-first time at $j$, the formula reads
-$\theta=\alpha_t+\sum_{i<j}-2B(\alpha_t,\alpha_{s_i})\rho_i$.
+If $\tau_n$ occurs for the first time at $j_n$, the formula reads
+\[
+   \theta_n=\alpha_{\tau_n}
+      +\sum_{1\le i<j_n}-2B(\alpha_{\tau_n},\alpha_{s_{n,i}})\rho_{n,i}.
+\]
 The coefficients on the right are nonnegative and uniformly bounded.
-Restore the sequence index $n$, and write the sum as
-$\sum_i c_{n,i}\rho_{n,i}$. Its total height
-$T_n=\sum_i c_{n,i}h(\rho_{n,i})$ is comparable to $H_n$, and its
-normalized direction tends to $a$ by \eqref{eq:first-large-wall}.
+Write the right-hand side as $X_n=\sum_{i\in I_n}c_{n,i}\rho_{n,i}$,
+where $I_n$ is the set of positions used in the sum. In the
+first-occurrence case include $i=0$ with
+$\rho_{n,0}=\alpha_{\tau_n}$ and $c_{n,0}=1$.
+Its total height
+$T_n=h(X_n)=\sum_{i\in I_n}c_{n,i}h(\rho_{n,i})$ is comparable
+to $H_n$, and $\wh{X_n}\to a$ by \eqref{eq:first-large-wall}.
 Suppose that, along a subsequence, terms with directions outside $U$
-account for at least a fixed fraction $\varepsilon>0$ of $T_n$.
+account for at least a fixed positive fraction of $T_n$.
 For each fixed $k$, the terms of height at most $k$ contribute
 $O_k(1)$ to $T_n$, since there are only finitely many positive roots of
 bounded height and each wall occurs at most once in a reduced palindrome.
-The possible initial simple root also has bounded contribution.
+The possible term with $i=0$ also has bounded contribution.
 For each sufficiently large integer $k$, choose a successively later
 index $n_k$ in this subsequence for which the terms of height at most $k$
-contribute at most $T_{n_k}/k$.
-Delete those terms and normalize the remaining sum. Its direction still
-tends to $a$, since the normalized roots lie in a compact simplex and the
-deleted fraction tends to zero.
+contribute at most $T_{n_k}/k$. Let $Y_k$ be the sum obtained from
+$X_{n_k}$ by deleting these terms. Then $\wh{Y_k}\to a$, since the
+normalized roots lie in a compact simplex and the deleted fraction
+tends to zero.
 
-Let $\lambda_k$ be the fraction of the remaining height contributed by
-directions outside $U$. The normalized sum is
-$\lambda_k y_k+(1-\lambda_k)z_k$, where $y_k$ and $z_k$ are the weighted
-averages of the directions outside and inside $U$, respectively.
-If the inside group is empty, take $z_k=a$. By Carath\'eodory's theorem,
-each nonempty group's average is a convex combination of at most
-$\dim V$ directions from that group. Pass to a subsequence on which $\lambda_k$ and all these
-directions and coefficients converge, padding the combinations with
-zero coefficients as needed. Every selected root has height greater
-than $k$, so its limit direction belongs to $E$. The exterior
-directions also have limits outside $U$, since its complement is
-closed. Taking limits gives
+Let $\lambda_k$ be the fraction of $h(Y_k)$ contributed by directions
+outside $U$. The normalized sum is
+$\wh{Y_k}=\lambda_k y_k+(1-\lambda_k)z_k$, where $y_k$ and $z_k$
+are the weighted averages of the directions outside and inside $U$,
+respectively. If the inside group is empty, take $z_k=a$.
+By Carath\'eodory's theorem, each nonempty group's average is a convex
+combination of at most $\dim V$ directions from that group. Pass to
+a subsequence on which $\lambda_k$ and the directions and coefficients
+in these combinations converge, padding the combinations with zero
+coefficients as needed. Every selected root has height greater than
+$k$, so its limit direction belongs to $E$. The exterior directions
+also have limits outside $U$, since its complement is closed.
+Taking limits gives
 \[
  a=\lambda y+(1-\lambda)z,\qquad
  \lambda>0,\quad y\in\co(E\setminus U),\quad z\in\co E.
@@ -895,34 +938,37 @@ The extremality of $a$ implies $y=a$ when $0<\lambda<1$, and the same
 equality follows directly when $\lambda=1$. Yet every finite convex
 combination of points of $E$ representing $a$ has all its positive
 coefficients on $a$. This contradicts $y\in\co(E\setminus U)$.
-Thus the height contribution from directions outside $U$ is $o(H)$.
+Thus the height contribution from directions outside $U$ is $o(H_n)$.
 
-Inside $U$, at most $D$ of the preceding walls are missing from the
-original prefix. By \eqref{eq:first-large-wall} their combined
-contribution is $o(H)$. The remaining walls belong to the original
-$D$ chains. In each chain, retain the members of height at least $H_0$
-whose directions lie in $U$. Each successive height is at least twice
-the previous one. Their sum is at most twice the largest height preceding
-$\theta$, hence is $o(H)$. The roots of height below $H_0$ contribute
-$O(1)$. These estimates bound the total height by $o(H)$, in
-contradiction to \eqref{eq:first-large-wall}.
+Inside $U$, at most $D$ of the walls preceding position $j_n$ are
+missing from the original prefix ending at $v_n$. Their combined
+contribution is $O(M_n)=o(H_n)$ by \eqref{eq:first-large-wall}.
+The remaining walls belong to the original $D$ chains. In each chain,
+retain the members of height at least $H_0$ whose directions lie in $U$.
+Each successive height is at least twice the previous one. Their sum
+is at most $2M_n$, hence is $o(H_n)$. The roots of height below $H_0$
+and the possible term with $i=0$ contribute $O(1)$. The coefficients
+are uniformly bounded, so these estimates give $T_n=o(H_n)$, in
+contradiction to $T_n\asymp H_n$.
 
 \emph{Passing to covers.}
-Choose a maximal proper predecessor of $\beta_n$ above or equal to the
-original $\alpha_n$. The interval is finite since every intermediate
-wall has been crossed before $\beta_n$. This replacement can only
-increase the predecessor height, so \eqref{eq:balance} still holds.
+Take pairs $(\alpha_n,\beta_n)$ satisfying \eqref{eq:balance}. For
+each $n$, choose a maximal proper predecessor $\alpha'_n$ of
+$\beta_n$ above or equal to $\alpha_n$. The interval is finite since
+every intermediate wall has been crossed before the wall of $\beta_n$.
+Since $h(\alpha'_n)\ge h(\alpha_n)$, the pairs $(\alpha'_n,\beta_n)$
+still satisfy \eqref{eq:balance}.
 No wall separates the two walls of a cover. The strong parallel wall
 theorem thus bounds their distance, and bounded-distance pairs of walls
 have finitely many $W$-orbits \cite[Theorem~C and Lemma~15]{Caprace}.
 Equivalently, one may use the description of covers in terms of signed
 elementary roots \cite[Corollary~4.17]{Fu}. Passing to a subsequence,
-we may take $B(\alpha_n,\beta_n)=d\ge1$ constant in the fixed root
-system. Finally, decompose $\beta_n=\alpha_n+(\beta_n-\alpha_n)$,
-where $\beta_n-\alpha_n\in\mathcal C$. The normalized first summand
+we may take $B(\alpha'_n,\beta_n)=d\ge1$ constant in the fixed root
+system. Finally, decompose $\beta_n=\alpha'_n+(\beta_n-\alpha'_n)$,
+where $\beta_n-\alpha'_n\in\mathcal C$. The normalized first summand
 has weight bounded away from zero and all its accumulation points
 belong to $E$. The normalized second summand belongs to $\co E$.
-Extremality of $a$ gives $\wh{\alpha_n}\to a$.
+Extremality of $a$ gives $\wh{\alpha'_n}\to a$.
 \end{proof}
 
 \section{Dihedral reflection subgroups and line segments}\label{sec:dihedral}
@@ -965,42 +1011,43 @@ gives
 We shall prove $y+ta\in\mathcal E$ for each $t\ge0$.
 
 \medskip\noindent\textit{Case 1. $d=1$.}
-Suppress the index $n$ and put $\delta=\beta-\alpha$,
-$\Delta=h(\delta)>0$, $H=h(\beta)$, and $g=r_\beta r_\alpha$.
-We have $\delta\in\mathcal C$ and
-$B(\alpha,\delta)=B(\delta,\delta)=0$. We first show that
-$\wh{\delta}\to a$. On any subsequence on which $\Delta/H$ is bounded
-away from zero, this follows from
+Put $\delta_n=\beta_n-\alpha_n$, $\Delta_n=h(\delta_n)>0$,
+$H_n=h(\beta_n)$, and $g_n=r_{\beta_n}r_{\alpha_n}$.
+We have $\delta_n\in\mathcal C$ and
+$B(\alpha_n,\delta_n)=B(\delta_n,\delta_n)=0$. We first show that
+$\wh{\delta_n}\to a$. On any subsequence on which $\Delta_n/H_n$
+is bounded away from zero, this follows from
 \[
-   \wh{\beta}=\frac{h(\alpha)}{H}\wh{\alpha}
-                 +\frac{\Delta}{H}\wh{\delta}
+   \wh{\beta_n}=\frac{h(\alpha_n)}{H_n}\wh{\alpha_n}
+                  +\frac{\Delta_n}{H_n}\wh{\delta_n}
 \]
-and the convergence of both $\wh{\alpha}$ and $\wh{\beta}$ to $a$.
-On a subsequence with $\Delta/H\to0$, use the fact that
-$\alpha+j\delta$ is a real root for every $j\in\Z$. Indeed, $g$ fixes
-$\delta$ and takes $\alpha$ to $\alpha+2\delta$ and $\beta$ to
-$\beta+2\delta$. With $m=\lfloor h(\alpha)/\Delta\rfloor$,
-the real root $\eta=\alpha-m\delta$ has height in $[0,\Delta)$.
-A real root has nonzero height, so $\eta$ is positive. In the simple-root
-basis,
+and the convergence of both $\wh{\alpha_n}$ and $\wh{\beta_n}$ to $a$.
+On a subsequence with $\Delta_n/H_n\to0$, use the fact that
+$\alpha_n+j\delta_n$ is a real root for every $j\in\Z$.
+Indeed, $g_n$ fixes $\delta_n$ and takes $\alpha_n$ to
+$\alpha_n+2\delta_n$ and $\beta_n$ to $\beta_n+2\delta_n$.
+With $k_n=\lfloor h(\alpha_n)/\Delta_n\rfloor$, the real root
+$\eta_n=\alpha_n-k_n\delta_n$ has height in $[0,\Delta_n)$.
+A real root has nonzero height, so $\eta_n$ is positive. In the
+simple-root basis,
 \[
-  \bigl\|\wh{\alpha}-\wh{\delta}\bigr\|_1
-  =\frac{\|\eta-h(\eta)\wh{\delta}\|_1}{h(\alpha)}
-  \le\frac{2\Delta}{h(\alpha)}\longrightarrow0.
+  \bigl\|\wh{\alpha_n}-\wh{\delta_n}\bigr\|_1
+  =\frac{\|\eta_n-h(\eta_n)\wh{\delta_n}\|_1}{h(\alpha_n)}
+  \le\frac{2\Delta_n}{h(\alpha_n)}\longrightarrow0.
 \]
 This proves the claimed convergence by passage to subsequences.
 
-Put $D_n(z)=A_n(z)-Q_n(z)=-B(z,\delta)$. For $z\in P$ we have
-$0\le D_n(z)\le A_n(z)$. The reflection formula and $g\delta=\delta$
+Put $D_n(z)=A_n(z)-Q_n(z)=-B(z,\delta_n)$. For $z\in P$ we have
+$0\le D_n(z)\le A_n(z)$. The reflection formula and $g_n\delta_n=\delta_n$
 give, for every integer $m\ge0$,
 \[
- g^m z=z+2mD_n(z)\alpha+
-            \bigl(2mA_n(z)+2m^2D_n(z)\bigr)\delta .
+ g_n^m z=z+2mD_n(z)\alpha_n+
+           \bigl(2mA_n(z)+2m^2D_n(z)\bigr)\delta_n .
 \]
 For $z=y$, the increase in height is $p_n(m)=l_nm+q_nm^2$, where
 \[
- l_n=2D_n(y)h(\alpha)+2A_n(y)\Delta>0,\qquad
- q_n=2D_n(y)\Delta\ge0.
+ l_n=2D_n(y)h(\alpha_n)+2A_n(y)\Delta_n>0,\qquad
+ q_n=2D_n(y)\Delta_n\ge0.
 \]
 Both coefficients tend to zero by \eqref{eq:small-pairings} and height
 comparability. Fix $t>0$ and take the least integer $m_n$ with
@@ -1010,9 +1057,9 @@ $p_n(m_n)\ge t$. Since $p_n(m_n-1)<t$,
  \le p_n(m_n)-p_n(m_n-1)
  \le l_n+q_n+2\sqrt{tq_n}\longrightarrow0 .
 \]
-The two summands in $g^{m_n}y-y$ have nonnegative coefficients, their
+The two summands in $g_n^{m_n}y-y$ have nonnegative coefficients, their
 normalized directions tend to $a$, and their total height tends to $t$.
-Consequently $g^{m_n}y\to y+ta$. Closedness and $W$-invariance of
+Consequently $g_n^{m_n}y\to y+ta$. Closedness and $W$-invariance of
 $\mathcal E$ give $y+ta\in\mathcal E$.
 
 \medskip\noindent\textit{Case 2. $d>1$.}
