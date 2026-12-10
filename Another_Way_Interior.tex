@@ -144,10 +144,18 @@ A non-affine Coxeter group could has many different limit roots. We claim that f
 
 \section{Main statement, small ranks, and quotient lifting}\label{sec:rank-four}
 \begin{theorem}\label{thm:main}
-If $|S|<6$, every infinite strict dominance chain $(\beta_n)$ has a normalized sequence $(\widehat{\beta}_n)$ converging to a unique point of $E$. In arbitrary rank $r$, the same conclusion holds for nondegenerate systems of signature $(r-1,1)$ or $(2,r-2)$.
+Let $(n_+,n_-,n_0)$ be the inertia of the simple-root Gram matrix of a finite-rank Coxeter system in the realizations specified below, and put $r=n_++n_-+n_0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $n_+\leq2$, $n_-\leq1$, or $r\leq5$, every infinite strict dominance chain of positive roots converges after height normalization to a unique point of $E$.
+\item For every triple of nonnegative integers satisfying
+\[
+ n_+\geq3,\qquad n_-\geq2,\qquad r\geq6,
+\]
+there is an irreducible realization of that inertia with an infinite strict dominance chain whose normalized roots have exactly two accumulation points.
+\end{enumerate}
 \end{theorem}
 \begin{remark}
-The proof is organized by inertia. Section~\ref{sec:signature-32} develops the relative-boundary argument in signature $(3,2)$. Section~\ref{sec:higher-rank} extends the same boundary argument to positive index two and completes the rank-five discussion. The rank-four nondegenerate case is included in that extension; no separate matrix or circle-action argument is used.
+Section~\ref{sec:signature-32} proves the rank-five case of signature $(3,2)$. Section~\ref{sec:higher-rank} proves the positive-index-two case, lifts it through an arbitrary radical, and constructs examples at every inertia in part~\textup{(ii)}. The existence assertion ranges over realizations with linearly independent simple roots and permits pairings below $-1$ on infinite edges.
 \end{remark}
 
 \subsection{Notation and the main statement}
@@ -1818,11 +1826,10 @@ Every nondegenerate system of signature $(2,n)$ has convergence of all normalize
 The chain lies in one irreducible component. Each component is nondegenerate. An infinite component of rank at least three has positive index at least two and hence uses both available positive directions; apply Theorem~\ref{thm:positive-index-two}, or the Lorentz case if its negative index is one. A rank-two component is covered by Proposition~\ref{prop:rank2}.
 \end{proof}
 
-\subsection{The low-rank special cases and completion of the main theorem}\label{subsec:low-rank-completion}
+\subsection{Low rank and arbitrary radicals in positive index two}\label{subsec:low-rank-completion}
 
 The nondegenerate signatures $(2,2)$ and $(2,3)$ are the cases $n=2$
-and $n=3$ of the preceding theorem. The remaining inertia $(2,2,1)$
-is obtained from its spanning-root-basis formulation by quotient lifting.
+and $n=3$ of the preceding theorem. Its spanning-root-basis formulation also treats positive index two with arbitrary nullity, including the remaining rank-five inertia $(2,2,1)$.
 
 \begin{proposition}\label{prop:22-special-case}
 Every infinite strict dominance chain in signature $(2,2)$ has a unique normalized limit.
@@ -1839,19 +1846,23 @@ This is Corollary~\ref{cor:2n-reducible} with $n=3$.
 \end{proof}
 
 The preceding results settle rank at most four and all rank-five inertias except $(2,2,1)$: the positive semidefinite and Lorentz cases were treated in Section~\ref{sec:rank-four}, the inertias $(3,1,1)$ and $(2,1,2)$ follow by lifting, and the nondegenerate cases follow from Section~\ref{sec:signature-32} and Proposition~\ref{prop:23-special-case}.
-\begin{proposition}\label{prop:221-unified}
-Every infinite strict dominance chain in a rank-five system of inertia $(2,2,1)$ has a unique normalized limit.
+\begin{proposition}[Positive index two with arbitrary radical]\label{prop:221-unified}
+Let $n,k\geq0$. In every finite-rank system of inertia $(2,n,k)$, every infinite strict dominance chain has a unique normalized limit.
 \end{proposition}
 \begin{proof}
-In the reducible case the chain lies in a component of rank at most four. Otherwise put $R=\rad B$ and $\overline V=V/R$. By Lemma~\ref{lem:radical-positive}, the projected simple roots form a positively independent spanning root basis: a nonzero nonnegative relation would lift to a nonzero vector in $R\cap P$. Their pairings are unchanged and the quotient has signature $(2,2)$. Its representation is faithful, and identifies the labelled real roots and their signs; hence the projected sequence remains a strict dominance chain. Apply the spanning-root-basis version of Theorem~\ref{thm:positive-index-two}. Proposition~\ref{prop:quotient-lifting} then lifts uniqueness of its projective accumulation point to uniqueness upstairs.
+By Lemma~\ref{lem:components}, work in the irreducible component containing the chain. Its positive index is at most two. Components of rank at most two are covered by Proposition~\ref{prop:rank2} and the finite rank-one case. A component of rank at least three has positive index at least two by Lemma~\ref{lem:three-positive} and interlacing. Its positive index is therefore exactly two. Write $m$ for its negative index. For $m=0$ use Lemma~\ref{lem:psd}. For $m=1$ use Lemma~\ref{lem:lorentz} or Corollary~\ref{cor:lorentz-quotient}, according to its nullity.
+
+Suppose $m\geq2$. Write $R$ for the radical of the component form and $\pi$ for the map to its quotient. The projected simple roots span the quotient of signature $(2,m)$ and retain their pairings. They are positively independent by Lemma~\ref{lem:radical-positive}, since a nontrivial nonnegative relation would give a nonzero vector in $P\cap R$. Normalize the quotient using the functional $\ell$ of that lemma.
+
+The projection preserves signs of real roots, because it takes $P\setminus\{0\}$ into $\{\ell>0\}$ and is equivariant. Hence the definition of dominance gives the same comparisons after projection. To see that strictness is preserved, suppose two roots have the same image. Their reflections then induce the same reflection in the quotient. Faithfulness of the quotient root-basis representation (Theorem~\ref{thm:root-facts}) makes these reflections equal in $W$. In the original representation their $(-1)$-eigenlines are the root lines, and two positive roots of norm one on the same line coincide. The projected roots thus form an infinite strict chain. Theorem~\ref{thm:positive-index-two} gives a unique normalized limit in the quotient, and Proposition~\ref{prop:quotient-lifting} gives a unique normalized limit in the component.
 \end{proof}
 
-\begin{proof}[Completion of Theorem~\ref{thm:main}]
-Reduce to an irreducible component and apply the inertia lists in Section~\ref{sec:rank-four}. Rank at most three is covered there; rank four follows from the Lorentz, positive semidefinite, quotient-lifting, and $(2,2)$ cases. The rank-five cases are exhausted by the preceding paragraph and Proposition~\ref{prop:221-unified}.
+\begin{proof}[Proof of Theorem~\ref{thm:main}\,\textup{(i)}]
+A chain in rank at most five lies in a component covered by the inertia lists in Section~\ref{sec:rank-four}, the signature $(3,2)$ argument of Section~\ref{sec:signature-32}, and Propositions~\ref{prop:23-special-case} and~\ref{prop:221-unified}. In arbitrary rank with $n_-\leq1$, the component containing the chain is positive semidefinite or has negative index one. Use Lemma~\ref{lem:psd}, Lemma~\ref{lem:lorentz}, or Corollary~\ref{cor:lorentz-quotient}. For $n_+=2$ use Proposition~\ref{prop:221-unified}. If $n_+<2$, Lemma~\ref{lem:three-positive} and interlacing force the rank to be at most two.
 \end{proof}
 
-\subsection{Higher rank: guarantees and counterexamples}\label{subsec:higher-rank-counterexamples}
-\begin{proposition}
+\subsection{Counterexamples in prescribed inertia}\label{subsec:higher-rank-counterexamples}
+\begin{proposition}\label{prop:six-path}
 Let $(W,S)$ be the Coxeter system with simple roots
 $\Pi=\{\alpha_1,\ldots,\alpha_6\}$ and Gram matrix
 \[
@@ -2156,38 +2167,124 @@ B(X_n,Y_n)
 \]
 so continuity gives $B(X,Y)=0$.
 \end{proof}
-\begin{remark}\label{rem:42-counterexample}
-A signature $(4,2)$ counterexample is obtained by replacing all five entries $-3$ in the six-vertex path by $-2$. Here is a parameter version of the construction, which avoids reusing the numerical constants from the preceding proof.
-For a common edge parameter $-a$, $a>1$, put $r=a+\sqrt{a^2-1}$ and $\lambda=r^2$. With $g=s_1s_2$, $t=s_5s_6$, define
+\begin{proposition}[The six-vertex path, including the standard realization]\label{prop:path-parameter}
+Take the six-vertex path with simple-root basis $\alpha_1,\ldots,\alpha_6$, diagonal entries $1$, common adjacent pairing $-a$ for $a\geq1$, and all other pairings zero. There is an infinite strict dominance chain whose odd and even normalized subsequences converge to distinct limit roots. In particular, the path with all adjacent pairings $-1$ has a chain with exactly two accumulation points.
+\end{proposition}
+\begin{proof}
+Put $g=s_1s_2$, $t=s_5s_6$, $u_m=g^m\alpha_3$, and $v_m=t^m\alpha_4$. The coefficient of $\alpha_3$ in $u_m$ and of $\alpha_4$ in $v_m$ is one. The sign dichotomy makes these roots positive. Their supports lie in the left and right triples, respectively, giving $B(u_m,v_k)=-a$ for all $m,k$.
+
+For $a>1$, put $r=a+\sqrt{a^2-1}$ and $\lambda=r^2$, and set
 \[
- x=\frac{r\alpha_1+\alpha_2}{r+1},\quad
- y=\frac{r\alpha_5+\alpha_6}{r+1},\quad
- u_m=g^m\alpha_3,\quad v_m=t^m\alpha_4.
+ x=\frac{r\alpha_1+\alpha_2}{r+1},\qquad
+ y=\frac{r\alpha_5+\alpha_6}{r+1}.
 \]
-The two-by-two reflection calculation gives
+On its pair of simple roots each of $g,t$ has matrix
+$\left(\begin{smallmatrix}4a^2-1&-2a\\2a&-1\end{smallmatrix}\right)$,
+with eigenvectors $(r,1),(r^{-1},1)$ and eigenvalues $\lambda,\lambda^{-1}$.
+The first increments in $u_m,v_m$ have coordinates $(4a^2,2a)$ and $(2a,0)$ in the respective pairs. Summing their iterates gives
 \[
- u_m=\frac{a}{2(a^2-1)}\lambda^m(r\alpha_1+\alpha_2)+O(1),\quad
- v_m=\frac{a}{2r(a^2-1)}\lambda^m(r\alpha_5+\alpha_6)+O(1).
+ u_m=\frac{a\lambda^m}{2(a^2-1)}(r\alpha_1+\alpha_2)+O(1),\qquad
+ v_m=\frac{a\lambda^m}{2r(a^2-1)}(r\alpha_5+\alpha_6)+O(1).
 \]
-Moreover $B(u_m,v_k)=-a$, $s_{u_m}y=y$, $s_{v_m}x=x$, and
+Invariance of $B$ and the eigenvector identities give
 \[
- B(u_m,x)=-\frac{a}{r+1}\lambda^{-m}<0,\qquad
- B(v_m,y)=-\frac{ar}{r+1}\lambda^{-m}<0.
+ B(u_m,x)=-\frac{a\lambda^{-m}}{r+1},\qquad
+ B(v_m,y)=-\frac{ar\lambda^{-m}}{r+1}.
 \]
-Choose $\gamma_j=u_{M_j}$ for odd $j$ and $\gamma_j=v_{M_j}$ for even $j$, recursively choosing $M_j$ so large that, for $w_{j-1}=s_{\gamma_1}\cdots s_{\gamma_{j-1}}$, the normalized image of $\gamma_j$ is within $2^{-j-4}$ of $\widehat{w_{j-1}x}$ or $\widehat{w_{j-1}y}$, respectively. This is possible by the displayed convergence and continuity at $x,y$. Put $\beta_j=w_{j-1}\gamma_j$ and $w_j=w_{j-1}s_{\gamma_j}$.
-For adjacent choices, $s_{\gamma_j}\gamma_{j+1}=\gamma_{j+1}+2a\gamma_j$ strictly dominates $\gamma_j$: the pairing is $a>1$, and the opposite dominance direction is excluded by applying $s_{\gamma_j}$. Equivariance proves that the $\beta_j$ form a strict chain; positivity follows inductively from positivity of $\beta_1$ and dominance. On odd steps $\widehat{w_jy}$ is fixed, while $\widehat{w_jx}$ is a convex combination of $\widehat{w_{j-1}x}$ and $\widehat{\beta_j}$; on even steps the roles reverse. The total displacement of each moving endpoint is at most $1/16$. Since $\|x-y\|_1=2$, their limiting endpoints are distinct, and the odd and even normalized roots converge to these respective endpoints.
-For $a=2$, the eigenvalues of the six-by-six Gram matrix are
+
+For $a=1$, put $x=(\alpha_1+\alpha_2)/2$ and $y=(\alpha_5+\alpha_6)/2$.
+On the two pairs the same matrix now has the form $I+D$ with
+$D=\left(\begin{smallmatrix}2&-2\\2&-2\end{smallmatrix}\right)$ and $D^2=0$. Summing $(I+mD)$ applied to the first increments gives
 \[
- 1-4\cos(k\pi/7),\qquad 1\leq k\leq6.
+ \begin{aligned}
+ u_m&=\alpha_3+2m(m+1)\alpha_1+2m^2\alpha_2,\\
+ v_m&=\alpha_4+2m^2\alpha_5+2m(m-1)\alpha_6 .
+ \end{aligned}
 \]
-Exactly two are negative and four positive. This proves the claimed $(4,2)$ counterexample. Adjoining $r-6$ orthogonal finite rank-one factors gives counterexamples in signatures $(r-2,2)$; the original example similarly gives $(r-3,3)$.
+Here $g$ fixes $x$, $t$ fixes $y$, and $B(u_m,x)=B(v_m,y)=-1/2$.
+
+In both cases $\widehat u_m\to x$ and $\widehat v_m\to y$, so $x,y\in E$. Also $B(u_m,y)=B(v_m,x)=0$. Start with $w_0=1$ and put $\varepsilon_j=2^{-j-4}$. On an odd step set $z=x$ and $c_m=u_m$. On an even step take $z=y$ and $c_m=v_m$. Once $w=w_{j-1}$ is fixed, choose $M_j$ larger than all previous indices with
+\[
+ wc_{M_j}\in\Phi^+,\qquad
+ \bigl\|\widehat{wc_{M_j}}-\widehat{wz}\bigr\|_1<\varepsilon_j .
+\]
+Indeed $wz\in P\setminus\{0\}$ since $E\subseteq U^*$, and $w\widehat{c_m}\to wz$. The heights are eventually positive and normalization is continuous there. Set $\gamma_j=c_{M_j}$, $\beta_j=w\gamma_j$, and $w_j=ws_{\gamma_j}$.
+
+For $p=\gamma_j$ and $q=\gamma_{j+1}$ the root $s_pq=q+2ap$ is positive and satisfies $B(p,s_pq)=a\geq1$. Thus $p$ and $s_pq$ are comparable by \cite[Lemma~3.2(iv)]{Fu2013}, including when $a=1$. Since $s_p$ sends $p$ to $-p$ and $s_pq$ to $q>0$, only $s_pq\succ p$ is possible. Equivariance gives $\beta_{j+1}\succ\beta_j$.
+
+Set $X_j=\widehat{w_jx}$ and $Y_j=\widehat{w_jy}$. At an odd step $Y_j=Y_{j-1}$ and
+\[
+ w_jx=w_{j-1}x-2B(x,\gamma_j)\beta_j .
+\]
+The coefficient of $\beta_j$ is positive, so $X_j$ is a convex combination of $X_{j-1}$ and $\widehat{\beta_j}$, and $\|X_j-X_{j-1}\|_1<\varepsilon_j$. At an even step the roles reverse. The two sequences thus converge to $X,Y$, and their total displacement gives
+\[
+ \|X-Y\|_1\geq\|x-y\|_1-\sum_{j\geq1}\varepsilon_j=2-\tfrac1{16}>0 .
+\]
+The choice of $M_j$ gives $\widehat{\beta}_{2k-1}\to X$ and $\widehat{\beta}_{2k}\to Y$. These are exactly the two accumulation points.
+\end{proof}
+
+\begin{proposition}[Three rank-six examples]\label{prop:three-inertias}
+There is an irreducible six-vertex path with a strict chain having exactly two normalized accumulation points at each of the inertias
+\[
+ (4,2,0),\qquad (3,3,0),\qquad (3,2,1).
+\]
+\end{proposition}
+\begin{proof}
+For the path with diagonal entries $1$ and common adjacent entry $-a$, the eigenvector with $s$th coordinate $\sin(sk\pi/7)$ has eigenvalue
+\[
+ \mu_k=1-2a\cos(k\pi/7),\qquad 1\leq k\leq6 .
+\]
+These six eigenvalues increase strictly with $k$ when $a>0$.
+Put $a_*=(2\cos(3\pi/7))^{-1}$. At $a=a_*$ precisely $\mu_1,\mu_2$ are negative and $\mu_3=0$. At $a=2$ exactly two eigenvalues are negative and at $a=3$ exactly three are negative, with no zero in either case. Indeed $2\cos(3\pi/7)=2\sin(\pi/14)$ lies strictly between $1/3$ and $1/2$. Also $2\cos(2\pi/7)>1$ and $\cos(4\pi/7)<0$. All three parameters exceed one. Proposition~\ref{prop:path-parameter} supplies the chain in each case.
+\end{proof}
+
+\begin{remark}
+The difference between $(3,2,0)$ and $(3,2,1)$ concerns the number of simple roots. In the last example the quotient by the radical has signature $(3,2)$ and six positively independent spanning simple roots in dimension five. Proposition~\ref{prop:quotient-lifting} shows that the two accumulation points still have distinct projective images in that quotient. Section~\ref{sec:signature-32} assumes a basis of five simple roots.
 \end{remark}
 
-For nondegenerate systems of rank $r\geq6$, the signatures $(r-1,1)$ and $(2,r-2)$ guarantee convergence of every normalized strict dominance chain. Counterexamples occur outside these families, including signatures $(3,3)$ and $(4,2)$ in rank six, so convergence does not hold for all nondegenerate systems. The positive definite case is vacuous.
+\begin{lemma}[Extending the path to prescribed inertia]\label{lem:path-gram-extension}
+Let $(i,j,k)$ be the inertia of the six-vertex path of Proposition~\ref{prop:path-parameter} for some $a>1$. For any $d_+,d_-,d_0\geq0$ there is an irreducible Coxeter Gram matrix of inertia
+\[
+ (i+d_+,\,j+d_-,\,k+d_0)
+\]
+containing that path as a standard parabolic subsystem.
+\end{lemma}
+\begin{proof}
+In the nondegenerate quotient $U$ of the path space, write $e_s$ for the image of $\alpha_s$. First we find a nonzero null vector $w$ satisfying $B(w,e_s)<0$ for all $s$. Put $b=\sum_{s=1}^6e_s$. Its simple-root pairings are $1-a$ at the endpoints and $1-2a$ at the four interior vertices. In particular $B(b,b)<0$. For
+\[
+ z=(a^{-1}-a)e_1+e_2+ae_3
+\]
+the six pairings are $(a^{-1}-2a,0,0,-a^2,0,0)$, and
+\[
+ B(z,z)=(a^{-1}-a)(a^{-1}-2a)>0.
+\]
+Every $b+t z$ for $t\geq0$ therefore pairs strictly negatively with all six roots. Its squared norm is negative at $t=0$ and positive for large $t$. A zero of this quadratic gives the required $w$.
 
-A counterexample in a standard parabolic subsystem is also a counterexample in the ambient system: dominance restricts to the standard subsystem, the same roots remain positive, and height normalization restricts to the original normalization. Thus adjoining finite direct factors yields counterexamples of signatures $(r-3,3)$ and $(r-2,2)$ in every rank $r\geq6$.
+Write $U=\mathbb R^i\oplus\mathbb R^j$ in positive and negative orthonormal coordinates. After positive rescaling we have $w=(\theta,\eta)$ with $\|\theta\|=\|\eta\|=1$. Put $N=d_++d_-+d_0$. The case $N=0$ uses the original path. Since $e_1,e_3$ span a positive definite plane, $i\geq2$. Choose $N$ distinct unit vectors $\theta_\ell$ sufficiently close to $\theta$ that each $w_\ell=(\theta_\ell,\eta)$ still pairs strictly negatively with every $e_s$. For $\ell\ne m$,
+\[
+ B(w_\ell,w_m)=\theta_\ell\cdot\theta_m-1<0.
+\]
 
-These are existence statements, not a claim that every system outside the two convergence families fails. Nor do they yet give an example in every remaining prescribed signature: that stronger assertion requires Coxeter Gram extensions with the desired inertia. Degenerate forms beyond the cases treated here remain to be studied; a complete classification solely by signature, even among nondegenerate forms, is not asserted by the constructions above.
+Enlarge $U$ by an orthogonal nondegenerate space $H$ of signature $(d_+,d_-)$. Let $f_1,\ldots,f_N$ list its positive and negative orthonormal basis vectors followed by $d_0$ zero vectors. For $T>0$ put
+\[
+ v_\ell(T)=
+ \bigl(\sqrt{T^2+1-B(f_\ell,f_\ell)}\,\theta_\ell,\ T\eta\bigr)
+ \oplus f_\ell \ \in U\oplus H .
+\]
+Each vector has squared norm one, and $v_\ell(T)/T\to w_\ell\oplus0$. Consequently a single sufficiently large $T$ makes each new--old pairing and each off-diagonal new--new pairing strictly less than $-1$. Indeed, dividing those pairings by $T$ and by $T^2$, respectively, gives strictly negative limits.
+
+On a vector space with $6+N$ independent simple roots, prescribe their Gram matrix by the images $e_s\oplus0$ and $v_\ell(T)$. All entries are allowed Coxeter pairings, and each new vertex is joined to every original vertex, so the diagram is connected. The map specified by these images is onto $U\oplus H$, since the $e_s$ span $U$ and the $f_\ell$ span $H$. The form on the independent roots is its pullback. It therefore has $i+d_+$ positive and $j+d_-$ negative directions, and its nullity is
+\[
+ (6+N)-(i+j+d_++d_-)=k+d_0 .
+\]
+The principal matrix on the first six simple roots is exactly the original path matrix.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\,\textup{(ii)}]
+Suppose $n_+\geq3$, $n_-\geq2$, and $n_++n_-+n_0\geq6$. If $n_-\geq3$, start from $(3,3,0)$. If $n_-=2$ and $n_+\geq4$, start from $(4,2,0)$. In the remaining case $n_+=3$ and $n_-=2$, so $n_0\geq1$ and we start from $(3,2,1)$. In each case Proposition~\ref{prop:three-inertias} gives the path and Lemma~\ref{lem:path-gram-extension} adds the three required differences.
+
+It remains to check the chain in the enlarged system. Let $J$ denote the original vertices. In the parabolic decomposition $w=w^J w_J$, the shortest representative $w^J$ of $wW_J$ takes $\Phi_J^+$ into $\Phi^+$. Thus $w$ and $w_J$ give the same sign to every root of $\Phi_J$. The defining implications for dominance between two old roots are exactly the same in both groups, so the old chain remains strict. Its roots have zero coefficients outside $J$. Height normalization embeds their simplex as the closed coordinate face on $J$, which preserves both accumulation points and introduces no others.
+\end{proof}
 
 \bibliographystyle{unsrt}
 \bibliography{reference}
