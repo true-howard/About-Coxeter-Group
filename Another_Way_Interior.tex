@@ -2286,6 +2286,238 @@ Suppose $n_+\geq3$, $n_-\geq2$, and $n_++n_-+n_0\geq6$. If $n_-\geq3$, start fro
 It remains to check the chain in the enlarged system. Let $J$ denote the original vertices. In the parabolic decomposition $w=w^J w_J$, the shortest representative $w^J$ of $wW_J$ takes $\Phi_J^+$ into $\Phi^+$. Thus $w$ and $w_J$ give the same sign to every root of $\Phi_J$. The defining implications for dominance between two old roots are exactly the same in both groups, so the old chain remains strict. Its roots have zero coefficients outside $J$. Height normalization embeds their simplex as the closed coordinate face on $J$, which preserves both accumulation points and introduces no others.
 \end{proof}
 
+\appendix
+\section{Dominance chains in word-hyperbolic Coxeter groups}
+\label{app:word-hyperbolic}
+
+\begin{theorem}\label{thm:wh-dominance}
+Let $(W,S)$ be a finite-rank word-hyperbolic Coxeter system with a
+simple-root basis and a Gram form $B$ as in Section~\ref{sec:rank-four}.
+For every infinite strict dominance chain $(\beta_n)$ of positive roots,
+$(\widehat{\beta}_n)$ converges to a unique point of $E$. The conclusion
+holds for every inertia of $B$, including nonzero nullity, and allows
+$B(\alpha_s,\alpha_t)=-1$ on infinite edges.
+\end{theorem}
+
+By Lemma~\ref{lem:components} a chain lies in one irreducible component.
+The component is word-hyperbolic by Moussong's criterion. A rank-one
+component is finite, and Proposition~\ref{prop:rank2} and
+Lemma~\ref{lem:psd} treat rank two and positive semidefinite forms.
+We henceforth work in an irreducible indefinite component with at least
+three generators. Put $R=\rad B$ and $\pi:V\to V/R$. The projected
+simple roots form a positively independent spanning system with the same
+labelled roots, signs and reflections, by Lemma~\ref{lem:radical-positive}
+and the argument in Proposition~\ref{prop:221-unified}.
+
+For the next two lemmas we work \emph{in the nondegenerate quotient}.
+We write $B,\alpha_s,P$ for its form, simple roots and positive cone,
+and use the height $h=\ell$ of Lemma~\ref{lem:radical-positive}.
+Write $E$ for the quotient limit roots. Form $K$ and
+$\mathcal C=\overline{WK}$ in this space as in
+Section~\ref{subsec:32-fibres}, and put $D=\mathcal C\cap\{h=1\}$.
+Then $D=\operatorname{conv}(E)$ and $B(\mathcal C,\mathcal C)\leq0$
+by \cite[Theorem~2.2]{DHR}. The image $p_0$ of the positive
+Perron--Frobenius vector belongs to the interior of $K$ and pairs strictly
+negatively with every simple root. Indeed its coefficients are strictly
+positive in a spanning family, and all the defining pairing inequalities
+are strict. The bounded-height finiteness used in
+Lemma~\ref{lem:interior-height} holds here as well. For a positive root
+$\beta=\sum_s c_s\alpha_s$ in the original space its quotient height is
+$\sum_s p_s c_s\geq(\min_s p_s)\sum_s c_s$.
+
+\begin{lemma}\label{lem:wh-boundary}
+For each $J=\{s,t\}$ with $B(\alpha_s,\alpha_t)=-1$, put
+$I_J=J\cup J^\perp$ and $\delta_J=\alpha_s+\alpha_t$.
+Let $\mathcal P$ consist of the distinct subgroups $W_{I_J}$.
+There is a continuous equivariant surjection
+\[
+ \Theta:E\longrightarrow\mathcal B=\partial(W,\mathcal P)
+\]
+such that $B(x,y)=0$ implies $\Theta(x)=\Theta(y)$.
+The fibre over the parabolic point of $W_{I_J}$ is
+$\{\widehat{\delta_J}\}$. If $\mathcal P$ is empty,
+$\mathcal B$ is the Gromov boundary of $W$.
+\end{lemma}
+
+\begin{proof}
+Moussong's criterion excludes both irreducible affine standard subgroups
+on at least three generators and two commuting infinite standard factors
+\cite[Section~6.5]{LT}. In particular $W_{J^\perp}$ is finite, so
+$W_{I_J}=W_J\times W_{J^\perp}$ is virtually cyclic.
+Every nonspherical subset of $I_J$ contains $J$, and its only
+irreducible nonspherical subset is $J$ itself. If $I_J\cap I_{J'}$ were
+nonspherical, it would contain $J'$ as an irreducible nonspherical
+subset of $I_J$, forcing $J'=J$. These observations verify
+\textup{(RH1)}--\textup{(RH3)} of Theorem~\ref{thm:caprace-relative}.
+The pair is non-elementary, since the irreducible indefinite group
+contains a non-dihedral universal reflection subgroup
+\cite[Proposition~6.4]{DHR} and the peripherals are virtually cyclic.
+
+Fix $I=I_J$. The Gram matrix on $I$ is the orthogonal sum of the affine
+pair matrix and a positive definite block. Its simple roots stay
+linearly independent in the quotient, since any relation must be a
+multiple of the formal kernel vector for $\delta_J$, whose image is
+nonzero by positive independence. The unique positive null ray in
+$V_I$ is therefore the ray of $\delta_J$, and the roots of the affine
+pair accumulate on its normalization. Moreover,
+\[
+ B(\delta_J,\alpha_r)=0\quad(r\in I),\qquad
+ B(\delta_J,\alpha_r)<0\quad(r\notin I).
+\]
+Every positive root outside $\Phi_I$ has a positive coefficient outside
+$I$ in the expansion of its original lift. Consequently it pairs
+strictly negatively with $\delta_J$. Similarly $B(z,\delta_J)<0$
+for $z\in P\setminus V_I$. The normalized roots of $\Phi_I$ have only
+$\widehat{\delta_J}$ as an accumulation point, since the other factor
+is finite. Thus
+\[
+ E\cap V_I=\{\widehat{\delta_J}\},\qquad
+ |\Pos(z)\cap\Phi_I^+|<\infty\quad (z\in E\setminus V_I).
+\]
+This gives both carrier properties
+\eqref{eq:32-carrier1} and~\eqref{eq:32-carrier2}.
+
+We check the remaining inputs to the halfspace construction of
+Section~\ref{subsec:32-fibres}. Suppose a nonzero null vector
+$z\in\mathcal C$ has finite $\Pos(z)$. The descent in
+Lemma~\ref{lem:32-nonempty} puts a translate $z'$ in $K$. In any
+positive expansion of $z'$, the identity
+$0=B(z',z')=\sum c_s B(z',\alpha_s)$ forces the pairings on its
+support to vanish. Each connected component of this support has a
+strictly positive kernel vector, so its Gram matrix is positive
+semidefinite of corank one by Perron--Frobenius. Such a component is
+affine. Moussong's criterion excludes a component on at least three
+generators and excludes two commuting affine components. Hence $z'$ is
+a positive multiple of a single $\delta_J$.
+
+Let $X$ be the Davis complex. Theorem~\ref{thm:tran-boundary} gives
+$q:\partial X\to\mathcal B$ by collapsing peripheral residue boundaries.
+A conical point has a unique visual lift. Only finitely many walls have
+a given visual endpoint in their boundary, and rays from the base
+chamber to distinct visual endpoints cross only finitely many common
+walls \cite[Lemma~20 and Section~6.5]{LT}. Here distinct endpoints in the
+hyperbolic Davis complex are joined by a geodesic line. In particular
+only finitely many reflections can fix a conical point, since each
+would fix its unique lift and hence the ray to that lift from a point on its wall.
+
+With these inputs the proofs of Lemmas~\ref{lem:32-nonempty}
+and~\ref{lem:32-unique-image} apply to the same sets $L(z)$.
+For infinite $\Pos(z)$ the chamber-subsequence argument gives
+$L(z)\ne\varnothing$. For finite $\Pos(z)$ the descent just proved
+reduces this to $L(\delta_J)=\partial R_{I_J}$ by
+\eqref{eq:32-residue}. For $x\in E$, the finite-common-wall argument
+gives a single conical image whenever $L(x)$ has only conical images.
+If $L(x)$ meets a peripheral residue boundary, the two carrier
+properties and the stabilizer argument of Theorem~\ref{thm:32-boundary-map}
+give $x\in V_I$ after conjugation and $q(L(x))=\{p_I\}$.
+Thus $q(L(x))=\{\Theta(x)\}$ defines the stated map. The closed-graph
+argument of that theorem gives continuity, and minimality gives
+surjectivity. Its parabolic fibres are the translates of $E\cap V_I$.
+
+Finally, if $x,y\in E$ and $B(x,y)=0$, then for every real root $\rho$,
+\[
+ 0\ge B(x,s_\rho y)=-2B(x,\rho)B(y,\rho).
+\]
+It follows that $L(x+y)\subseteq L(x)\cap L(y)$. The vector $x+y$ is
+nonzero and null in $\mathcal C$, so $L(x+y)$ is nonempty. This proves
+$\Theta(x)=\Theta(y)$.
+\end{proof}
+
+\begin{lemma}\label{lem:wh-orthogonality}
+In the quotient, $B(x,y)<0$ for distinct $x,y\in E$.
+\end{lemma}
+\begin{proof}
+Write $F_\xi=\Theta^{-1}(\xi)$. Suppose $x\ne y$ and $B(x,y)=0$.
+By Lemma~\ref{lem:wh-boundary} they belong to the same fibre $F_\xi$,
+and $\xi$ is conical. Consider the exposed face
+\[
+ F=D\cap(x+y)^\perp .
+\]
+It contains $x,y$ and hence has at least two distinct extreme points
+$u,v$. Both are extreme points of $D$ and belong to $E$, since
+$D=\operatorname{conv}(E)$ and $E$ is compact. Every point of $F$ is
+orthogonal to $x$ because its pairings with $x,y$ are both nonpositive
+and sum to zero. Hence $u,v\in F_\xi$. This selection of $u,v$ works
+in any Witt index.
+
+Take a conical sequence of distinct $g_n\in W$ such that $g_n\xi\to a$
+and $g_n\eta\to b$ for $\eta\ne\xi$, with $a\ne b$. Use a Euclidean
+norm adapted to $B=\operatorname{diag}(I_p,-I_q)$ and put
+$\lambda_n=\|g_n\|=\|g_n^{-1}\|$. Lemma~\ref{lem:interior-height},
+applied to $p_0$, gives $\lambda_n\to\infty$. Pass to limits
+\[
+ g_n/\lambda_n\to T,\qquad g_n^{-1}/\lambda_n\to R'=T^{*B}.
+\]
+Here $\|T\|=1$ and $\operatorname{im}T$ is totally isotropic, by
+$B$-invariance and $\lambda_n\to\infty$.
+The relatively open set $E\setminus F_\xi$ spans the quotient by
+Theorem~\ref{thm:local-spanning}. Choose $e$ in this set with $Te\ne0$.
+Then $\widehat{Te}\in F_b$. For $z\in F_\xi$ with $Tz\ne0$ one would
+have $\widehat{Tz}\in F_a$ and $B(Te,Tz)=0$, contrary to
+Lemma~\ref{lem:wh-boundary}. Consequently $T(F_\xi)=0$. The nonzero
+images under $T$ of the remaining points of $E$ normalize into $F_b$,
+so $T(\mathcal C)\subseteq\operatorname{cone}(F_b)$.
+
+After a common subsequence, for each $z\in\{u,v\}$ we have
+$\widehat{g_n z}\to z_a\in F_a$. Distinct fibres pair strictly
+negatively by Lemma~\ref{lem:wh-boundary} and $B(D,D)\le0$. Therefore
+\[
+ B(g_ne/\lambda_n,\widehat{g_nz})
+    =\frac{B(e,z)}{\lambda_n h(g_nz)}
+    \longrightarrow B(Te,z_a)<0 .
+\]
+Since $B(e,z)<0$, the sequence $\lambda_n h(g_n z)$ has a strictly
+positive finite limit. Thus $\lambda_n g_n z\to z_*\ne0$ with
+$\widehat{z_*}\in F_a$, and $R'z_*=z$. The distinct normalized
+points $u,v$ are linearly independent, so
+\[
+ \operatorname{rank}T=\operatorname{rank}R'\geq2 .
+\]
+If $b$ were parabolic, $F_b$ would be a singleton.
+Then $T(\mathcal C)$ would lie in a ray, giving
+$\operatorname{rank}T\leq1$ because $\mathcal C$ spans the quotient.
+Thus $b$ is conical.
+
+The proof of Lemma~\ref{lem:32-separation} uses the common-wall and
+carrier properties verified in Lemma~\ref{lem:wh-boundary}. It gives
+a signed root $\rho$ with $B(\rho,F_b)<0$ and $B(\rho,F_a)>0$.
+Put $d=R'\rho$ and $\gamma_n=g_n^{-1}\rho$. Then
+$\gamma_n/\lambda_n\to d$ and $B(d,z)=B(\rho,Tz)\leq0$ for
+$z\in\mathcal C$, with strict inequality at $e$. In particular $d\ne0$,
+and $B(d,p_0)<0$ since $p_0$ is interior. Hence $\gamma_n$ is
+eventually positive, $h(\gamma_n)\to\infty$, and
+$\widehat{\gamma_n}\to\widehat d$. For $z=u,v$ we now have
+\[
+ h(\gamma_n)B(\gamma_n,z)
+  =\frac{h(\gamma_n)}{\lambda_n} B(\rho,\lambda_n g_n z)
+  \longrightarrow h(d)B(\rho,z_*)>0 .
+\]
+Lemma~\ref{lem:32-extreme} gives $u=\widehat d=v$, a contradiction.
+Since all pairings on $D$ are nonpositive, the lemma follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:wh-dominance}]
+Return to the original representation. The normalized roots of a strict
+chain lie in the compact simple-root simplex. If $x,y$ are two
+accumulation points, Lemma~\ref{lem:orthogonality} gives $B(x,y)=0$.
+Their quotient images are nonzero by Lemma~\ref{lem:radical-positive},
+and normalize to limit roots of the quotient. Indeed, projection
+preserves distinct positive roots, and normalization by $\ell$ is
+continuous there. The two normalized images are orthogonal, so
+Lemma~\ref{lem:wh-orthogonality} makes them equal. By
+Proposition~\ref{prop:quotient-lifting}, projectivized projection is
+injective on the accumulation set of this chain. Thus $x=y$, and
+compactness gives convergence.
+\end{proof}
+
+In the six-vertex path of Proposition~\ref{prop:path-parameter},
+$\langle s_1,s_2\rangle$ and $\langle s_5,s_6\rangle$ generate a
+standard subgroup $D_\infty\times D_\infty$. The extensions in
+Lemma~\ref{lem:path-gram-extension} retain that subgroup. Hence all the
+examples used in Theorem~\ref{thm:main}\,\textup{(ii)} contain
+$\mathbb Z^2$ and fall outside the word-hyperbolic case.
+
+
 \bibliographystyle{unsrt}
 \bibliography{reference}
 \end{document}
