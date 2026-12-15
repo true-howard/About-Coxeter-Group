@@ -56,6 +56,11 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 
+% Shared results on orthogonal factors, proved before their first use.
+\newtheorem{sharedlemma}{Lemma}[section]
+\renewcommand{\thesharedlemma}{\thesection.\Alph{sharedlemma}}
+\newtheorem{sharedtheorem}[sharedlemma]{Theorem}
+
 \theoremstyle{definition}
 
 \newtheorem{definition}[theorem]{Definition}
@@ -157,20 +162,97 @@ hyperbolic case by \cite[Theorem~4.10]{DHR}.
 An affirmative answer would provide a natural fractal
 description of the limit-root set $E(\Phi)$.
 
-The following counterexample shows that this equality fails in general.
-
-
 \par\medskip
-\noindent\textbf{Status.} \(\checkmark\) Answered negatively in this manuscript. The rank-five counterexample below disproves the equality in general; the Lorentzian case is known. This status depends on verification of the manuscript's counterexample.
+\noindent\textbf{Status.} \(\checkmark\) Answered negatively.
+A rank-five system of signature $(3,2)$ has a point on an
+isotropic segment in $\operatorname{conv}(E)$ that is missing from $E$.
 
 \par\medskip
 \noindent\textbf{Previous work and verified progress.}
-Dyer--Hohlweg--Ripoll prove the weakly hyperbolic case in
-\cite[Theorem~4.10]{DHR}. Higashitani--Mineyama--Nakashima independently
-obtain the Lorentzian fractal description \cite[Theorem~1.2]{HMN2019}.
-Neither statement covers arbitrary signature. The negative answer below
-is a result claimed and proved in this manuscript; it is not being
-attributed to those references.
+The weakly hyperbolic case is treated in \cite[Theorem~4.10]{DHR}
+and \cite[Theorem~1.2]{HMN2019}. To exhibit the obstruction in
+higher signature we bound the ratios of two linear functionals
+on roots. The same bound will also give a test for complete
+segments between orthogonal dihedral factors.
+
+\medskip
+\noindent\emph{A family of rank five.}
+Work in a simple basis $\alpha_1,\ldots,\alpha_5$ and use coordinate-sum
+height. The Gram matrix is
+\begin{equation}\label{join:eq:gram}
+ G(c_1,c_2,d)=
+ \begin{pmatrix}
+ 1&-c_1&0&0&-d\\
+ -c_1&1&0&0&-d\\
+ 0&0&1&-c_2&-d\\
+ 0&0&-c_2&1&-d\\
+ -d&-d&-d&-d&1
+ \end{pmatrix},\qquad c_1,c_2>1,\quad d\ge1 .
+\end{equation}
+Take $I=\{1,2\}$ and $J=\{3,4\}$. The fifth coordinate cuts out the
+face on $I\cup J$. Each diagonal block of size two has signature
+$(1,1)$. The final Schur complement is
+\[ 1+\frac{2d^2}{c_1-1}+\frac{2d^2}{c_2-1}>0 .\]
+Hence the signature is $(3,2)$.
+
+Let $(a_1,b_1)=(\alpha_1,\alpha_2)$ and
+$(a_2,b_2)=(\alpha_3,\alpha_4)$. For $i=1,2$ put
+\[
+ L_i=c_i+\sqrt{c_i^2-1},\qquad
+ x_i=\frac{L_i a_i+b_i}{1+L_i},\qquad
+ p_i=\frac{a_i+L_i b_i}{1+L_i}.
+\]
+These are the two normalized null directions of the $i$th block
+\cite[Examples~2.1 and~2.3]{HLR}. Direct calculation gives
+$-B(x_i,p_i)=c_i-1$. Set $H=d+\sqrt{d^2-1}$ and write
+\[
+ U_{i,+}(v)=-B(v,p_i),\qquad U_{i,-}(v)=-B(v,x_i).
+\]
+\begin{sharedlemma}[Bound on all root ratios]\label{join:lem:bound}
+Let $T=\max(L_1,L_2)$ and $M=1+(T-1)/(1+H^2)$. For every root
+with both $U_{1,+}$ and $U_{2,+}$ positive,
+\begin{equation}\label{join:eq:band}
+ \frac{U_{1,+}}{U_{2,+}}\ \in\
+        \bigcup_{m,n\in\Z} L_1^m L_2^n [M^{-1},M].
+\end{equation}
+\end{sharedlemma}
+\begin{proof}
+Changing the sign of a root leaves the ratio unchanged. In the
+$W_{I\cup J}$-orbit of its positive representative choose a positive root
+$v=\sum_{j=1}^4 v_j\alpha_j+D\alpha_5$ of minimum height. Such a
+minimum exists by \cite[Corollary~2.11]{HLR}. The first four simple
+roots have orbits with one of the pairings zero, and so are excluded.
+Consequently each $s_i v$ for $i\le4$ is positive, and
+$B(v,\alpha_i)\le0$ by minimality. With $S=\sum_{j=1}^4 v_j$ this gives
+\[
+ 1=B(v,v)\le D(D-dS),\qquad
+ 1=B(v,v)\le D^2-2dDS+S^2 .
+\]
+The second bound uses the signs of the off-diagonal entries.
+Thus $D>0$, $S/D<1/d$ and the quadratic inequality gives $S/D<1/H$.
+
+The opposite endpoints in the first plane give
+\[
+ U_{1,+}(v)=dD+\tfrac12(L_1-1)v_1-\tfrac12(1-L_1^{-1})v_2 .
+\]
+Exchange the coordinates for $U_{1,-}$, and use $3,4,L_2$ for the
+second plane. All four pairings are positive. After dividing by $D$,
+each ratio $U_{1,\pm}/U_{2,\pm}$ is linear-fractional with positive
+denominator on the simplex $\sum v_j/D\le1/H$, $v_j\ge0$.
+Its extrema are attained at vertices, since a ratio at a convex
+combination is a weighted average of the vertex ratios. The upper
+bound is
+\[
+ \max\left\{1+\frac{T-1}{2dH},
+                \left(1-\frac{1-T^{-1}}{2dH}\right)^{-1}\right\}
+ =1+\frac{T-1}{1+H^2}=M .
+\]
+Indeed $2dH=1+H^2$, and multiplying the first term by the denominator
+of the second gives at least one. Interchanging the two blocks bounds
+the reciprocal. Each reflection in a block exchanges its two
+functionals with factors $L_i$ and $L_i^{-1}$ and fixes those in the
+other block. Transporting back proves \eqref{join:eq:band}.
+\end{proof}
 
 \begin{proposition}\label{prop:counterexample-convE-Q}
 There exists an irreducible based root system of rank five and
@@ -237,345 +319,26 @@ B(x,y)=0,
 \end{proposition}
 
 \begin{proof}
-The off-diagonal entries of $G$ belong to $\{0,-2\}$, so $G$
-defines a based root system: an entry $0$ corresponds to
-$m_{ij}=2$, whereas an entry $-2$ corresponds to $m_{ij}=\infty$.
-Its Coxeter graph is connected, since the fifth vertex is
-joined to each of the other four vertices. Hence the root
-system is irreducible.
+Here $G=G(2,2,2)$ in \eqref{join:eq:gram}, so the signature is
+$(3,2)$ and the fifth vertex makes the Coxeter diagram connected.
+The displayed $x=x_1$ and $y=x_2$ are limit roots of the two
+orthogonal dihedral subsystems. Thus $B(x,y)=0$ and
+$z=(x+2y)/3$ lies in $\operatorname{conv}(E)\cap Q$.
+All limit roots are isotropic by \cite[Theorem~2.7]{HLR}.
 
-Write
+Set $L=L_1=L_2=H=2+\sqrt3$. Since $1+L^2=4L$, the constant
+in Lemma~\ref{join:lem:bound} is $M=(1+L)/4$. Both functionals
+are positive at $z$, with
 \[
-x_+=x,
-\qquad
-x_-=\frac{\tau\alpha_1+\alpha_2}{1+\tau},
+ \frac{U_{1,+}(z)}{U_{2,+}(z)}
+ =\frac{1/3}{2/3}=\frac12,\qquad
+ \frac{M}{L}<\frac12<\frac1M.
 \]
-and
-\[
-y_+=y,
-\qquad
-y_-=\frac{\tau\alpha_3+\alpha_4}{1+\tau}.
-\]
-These are the limit roots of the two non-affine dihedral
-root subsystems supported on
-$\{\alpha_1,\alpha_2\}$ and $\{\alpha_3,\alpha_4\}$.
-
-For completeness, the matrix of $s_1s_2$ on
-$\operatorname{span}\{\alpha_1,\alpha_2\}$ is
-\[
-\begin{pmatrix}
-15&-4\\
-4&-1
-\end{pmatrix}.
-\]
-Its eigenvectors $x_+$ and $x_-$ have respective eigenvalues
-\[
-\tau^{-2}=7+4\sqrt{3},
-\qquad
-\tau^2=7-4\sqrt{3}.
-\]
-Consequently,
-\[
-\widehat{(s_1s_2)^n\alpha_1}\longrightarrow x_+.
-\]
-The corresponding argument for $s_3s_4$ gives
-\[
-\widehat{(s_3s_4)^n\alpha_3}\longrightarrow y_+.
-\]
-Thus $x_+,y_+\in E$.
-
-Direct calculation gives
-\[
-B(x_+,x_+)=B(x_-,x_-)
-=B(y_+,y_+)=B(y_-,y_-)=0,
-\]
-\[
-B(x_+,x_-)=B(y_+,y_-)=-1,
-\]
-and
-\[
-B(x_\varepsilon,y_\delta)=0
-\qquad
-(\varepsilon,\delta\in\{+,-\}).
-\]
-Let
-\[
-\eta=\alpha_5-2\alpha_1-2\alpha_2-2\alpha_3-2\alpha_4.
-\]
-Then
-\[
-\eta\perp_B
-\operatorname{span}\{x_+,x_-,y_+,y_-\},
-\qquad
-B(\eta,\eta)=17.
-\]
-The vectors $(x_+,x_-,y_+,y_-,\eta)$ form a basis of $V$,
-and the Gram matrix in this basis is
-\[
-\begin{pmatrix}
-0&-1&0&0&0\\
--1&0&0&0&0\\
-0&0&0&-1&0\\
-0&0&-1&0&0\\
-0&0&0&0&17
-\end{pmatrix}.
-\]
-Therefore $B$ has signature $(3,2)$.
-
-For $v=\sum_{i=1}^{5}c_i\alpha_i$, define linear forms
-\[
-\begin{aligned}
-A_+(v)
-&=\frac{1+\sqrt{3}}{2}c_1
-  -\frac{\sqrt{3}-1}{2}c_2+2c_5,\\
-A_-(v)
-&=-\frac{\sqrt{3}-1}{2}c_1
-  +\frac{1+\sqrt{3}}{2}c_2+2c_5,\\
-C_+(v)
-&=\frac{1+\sqrt{3}}{2}c_3
-  -\frac{\sqrt{3}-1}{2}c_4+2c_5,\\
-C_-(v)
-&=-\frac{\sqrt{3}-1}{2}c_3
-  +\frac{1+\sqrt{3}}{2}c_4+2c_5.
-\end{aligned}
-\]
-These are the first four coordinates in the preceding basis:
-\[
-v=
-A_+(v)x_++A_-(v)x_-
-+C_+(v)y_++C_-(v)y_-+c_5\eta.
-\]
-
-We claim that every positive root $\rho$ satisfies
-\begin{equation}\label{eq:root-gap-inequality}
-\bigl(20A_+(\rho)-9C_+(\rho)\bigr)
-\bigl(3A_+(\rho)-2C_+(\rho)\bigr)\geq 0.
-\end{equation}
-We first establish a useful description of positive roots.
-
-Since the simple reflections have integer matrices in the
-simple-root basis, every root has integer coordinates.
-Let $\rho=\sum_i c_i\alpha_i$ be a positive root that is
-not simple. Since
-\[
-1=B(\rho,\rho)=\sum_i c_i B(\rho,\alpha_i),
-\]
-there exists $i$ with $B(\rho,\alpha_i)>0$.
-A simple reflection preserves all positive roots other than
-its corresponding simple root. Hence
-\[
-s_i\rho\in\Phi^+,
-\qquad
-h(s_i\rho)=h(\rho)-2B(\rho,\alpha_i)<h(\rho).
-\]
-The height is a positive integer, so repeating this procedure
-eventually reaches a simple root.
-
-Reversing the resulting sequence shows that every positive
-root can be obtained from a simple root by a sequence of
-simple reflections in which each step strictly increases
-one simple-root coordinate and leaves the others unchanged.
-
-Suppose first that the fifth coordinate of $\rho$ is positive.
-Choose such a coordinate-increasing sequence.
-If the sequence contains $s_5$, let $v$ be the root immediately
-after its last occurrence.
-If it contains no $s_5$, then it must start at $\alpha_5$;
-in this case put $v=\alpha_5$.
-In either case,
-\[
-\rho=uv
-\qquad\text{for some}\qquad
-u\in W_{\{1,2,3,4\}}.
-\]
-
-Write
-\[
-v=\sum_{i=1}^{4}c_i\alpha_i+d\alpha_5,
-\qquad
-S=c_1+c_2+c_3+c_4.
-\]
-We have
-\begin{equation}\label{eq:seed-coordinate-bound}
-d\geq 2S.
-\end{equation}
-Indeed, if $v=\alpha_5$, this is immediate.
-Otherwise, let $d_0$ be the fifth coordinate immediately
-before the last occurrence of $s_5$.
-Since that step increases the fifth coordinate,
-\[
-d_0-2S
-=
-B\left(\sum_{i=1}^{4}c_i\alpha_i+d_0\alpha_5,\alpha_5\right)
-<0.
-\]
-The fifth coordinate after reflection is
-\[
-d=4S-d_0>2S,
-\]
-which proves \eqref{eq:seed-coordinate-bound}.
-
-Since $c_i\geq 0$ and $S\leq d/2$, the definitions of the
-four linear forms imply
-\[
-\frac{9-\sqrt{3}}{4}\,d
-\leq
-A_\varepsilon(v),C_\varepsilon(v)
-\leq
-\frac{9+\sqrt{3}}{4}\,d
-\qquad
-(\varepsilon\in\{+,-\}).
-\]
-In particular, these four values are strictly positive.
-Put
-\[
-R=\frac{9+\sqrt{3}}{9-\sqrt{3}}.
-\]
-Then
-\begin{equation}\label{eq:seed-ratio-bound}
-R^{-1}
-\leq
-\frac{A_\varepsilon(v)}{C_\delta(v)}
-\leq R
-\qquad
-(\varepsilon,\delta\in\{+,-\}).
-\end{equation}
-Moreover,
-\begin{equation}\label{eq:elementary-gap-bounds}
-R<\frac32,
-\qquad
-0<\tau<\frac3{10}.
-\end{equation}
-
-The action of the first two simple reflections on the
-coordinates $(A_+,A_-)$ is
-\[
-\begin{pmatrix}
-A_+(s_1v)\\
-A_-(s_1v)
-\end{pmatrix}
-=
-\begin{pmatrix}
-0&\tau^{-1}\\
-\tau&0
-\end{pmatrix}
-\begin{pmatrix}
-A_+(v)\\
-A_-(v)
-\end{pmatrix},
-\]
-and
-\[
-\begin{pmatrix}
-A_+(s_2v)\\
-A_-(s_2v)
-\end{pmatrix}
-=
-\begin{pmatrix}
-0&\tau\\
-\tau^{-1}&0
-\end{pmatrix}
-\begin{pmatrix}
-A_+(v)\\
-A_-(v)
-\end{pmatrix}.
-\]
-They fix the coordinates $(C_+,C_-)$ and the vector $\eta$.
-The reflections $s_3,s_4$ act by the same two matrices on
-$(C_+,C_-)$ and fix $(A_+,A_-)$ and $\eta$.
-
-It follows that there exist integers $k,\ell$ and signs
-$\varepsilon,\delta\in\{+,-\}$ such that
-\[
-A_+(\rho)=\tau^k A_\varepsilon(v),
-\qquad
-C_+(\rho)=\tau^\ell C_\delta(v).
-\]
-In particular, $A_+(\rho),C_+(\rho)>0$, and
-\[
-\frac{A_+(\rho)}{C_+(\rho)}
-\in
-\tau^{k-\ell}[R^{-1},R].
-\]
-If $k-\ell\leq 0$, then
-\[
-\frac{A_+(\rho)}{C_+(\rho)}
-\geq R^{-1}>\frac23.
-\]
-If $k-\ell\geq 1$, then
-\[
-\frac{A_+(\rho)}{C_+(\rho)}
-\leq \tau R<\frac9{20}.
-\]
-Thus the ratio cannot lie between $9/20$ and $2/3$.
-This proves \eqref{eq:root-gap-inequality} whenever the
-fifth coordinate of $\rho$ is positive.
-
-Suppose now that the fifth coordinate of $\rho$ is zero.
-Along a coordinate-increasing sequence producing $\rho$,
-the fifth coordinate must remain zero. Hence the sequence
-does not use $s_5$ and starts at one of
-$\alpha_1,\ldots,\alpha_4$.
-Because the two blocks $\{1,2\}$ and $\{3,4\}$ are orthogonal,
-the resulting root is supported entirely on one of them.
-
-If $\rho$ is supported on $\{\alpha_1,\alpha_2\}$, then
-$C_+(\rho)=0$, and the left-hand side of
-\eqref{eq:root-gap-inequality} is
-\[
-60A_+(\rho)^2\geq 0.
-\]
-If $\rho$ is supported on $\{\alpha_3,\alpha_4\}$, then
-$A_+(\rho)=0$, and the same expression equals
-\[
-18C_+(\rho)^2\geq 0.
-\]
-This completes the proof of
-\eqref{eq:root-gap-inequality} for every positive root.
-
-Define the continuous homogeneous quadratic function
-\[
-F(v)=
-\bigl(20A_+(v)-9C_+(v)\bigr)
-\bigl(3A_+(v)-2C_+(v)\bigr).
-\]
-For every positive root $\rho$,
-\[
-F(\widehat{\rho})=\frac{F(\rho)}{h(\rho)^2}\geq 0.
-\]
-Passing to accumulation points gives
-\[
-F(e)\geq 0
-\qquad\text{for every }e\in E.
-\]
-
-Finally, put
-\[
-z=\frac{x_++2y_+}{3}.
-\]
-Since $x_+,y_+\in E$ are isotropic and orthogonal,
-\[
-z\in\operatorname{conv}(E)\cap Q.
-\]
-On the other hand, its coordinates in the chosen basis give
-\[
-A_+(z)=\frac13,
-\qquad
-C_+(z)=\frac23.
-\]
-Therefore
-\[
-F(z)
-=
-\left(\frac{20}{3}-6\right)
-\left(1-\frac43\right)
-=
--\frac29<0.
-\]
-Consequently $z\notin E$, proving
-\[
-E\subsetneq\operatorname{conv}(E)\cap Q.
-\]
+The interval $(M/L,1/M)$ lies between the bands of exponents $-1$
+and $0$ in \eqref{join:eq:band}, hence misses every band.
+Positivity and the strict inequalities persist on a neighbourhood
+of $z$. Since the ratio is unchanged by normalization, that
+neighbourhood contains no normalized root. Therefore $z\notin E$.
 \end{proof}
 
 \subsection{Homeomorphism types of limit-root sets}
@@ -627,10 +390,9 @@ Which root systems have a connected limit-root set $E(\Phi)$?
 
 \par\medskip
 \noindent\textbf{Status.} \(\checkmark\) Answered in this manuscript for
-finite-rank symmetric based root systems. Theorem~\ref{p14:main} gives the
-criterion for an irreducible infinite system.
-Corollary~\ref{p14:reducible} describes how the irreducible factors
-contribute in a general realization.
+finite-rank symmetric based root systems. In an irreducible infinite system, connectedness is equivalent to
+the absence of a spherical separator. In general the intersections
+of the component limit sets determine connectedness.
 
 \par\medskip
 \noindent\textbf{Previous work and verified progress.}
@@ -638,9 +400,9 @@ Dyer--Hohlweg--Ripoll ask for a characterization of connectedness in
 \cite[Section~7.1]{DHR}. For a Lorentzian realization with the
 normalized isotropic sphere contained in the simple-root simplex,
 \cite[Theorem~1.2(a)]{HMN2019} gives $E=\widehat Q$, which is connected
-in rank at least three. The proof below uses the orthogonal-parabolic
-join theorem (Theorem~\ref{thm:orthogonal-parabolic-join}) in an
-irreducible ambient system. To treat polygon subsystems, it also extends
+in rank at least three. The proof uses the join of two orthogonal
+parabolic limit sets in an irreducible ambient system. To treat polygon
+subsystems, it also extends
 the signed-halfspace and conical-fibre arguments of
 \cite[Section~3]{WangUniqueness} to word-hyperbolic Coxeter groups of
 arbitrary finite rank.
@@ -725,8 +487,9 @@ The implication from a spherical separator to disconnectedness uses
 the normalized null cone. For the converse, the proof constructs
 connected subsets of $E$ inside polygon and orthogonal subsystems,
 then uses their intersections to place all of $E$ in one component.
-The join input is used only in the simple-basis realization and
-only for pairs allowed by Theorem~\ref{thm:orthogonal-parabolic-join}.
+In this proof the join is needed only in the simple-basis realization,
+and only when at least one of the two factors is affine or has rank
+at least three.
 
 \par\medskip
 \noindent\emph{A spherical separator gives two clopen sets.}
@@ -1098,59 +861,60 @@ and projective projection induces a $W$-equivariant homeomorphism
 \end{lemma}
 
 \begin{proof}
-Let $P=\sum_{s\in S}\mathbb R_{\geq 0}\alpha_s$.
-Write the Gram matrix as $I-A$, with $A$ irreducible and nonnegative.
-Indefiniteness gives $\rho(A)>1$. Choose a positive Perron vector $p$
-for $A$. The linear functional $h(v)=p^{\mathsf T}v$, in simple-root
-coordinates, annihilates $R$ by symmetry and is strictly positive on
-$P\setminus\{0\}$. Thus $R\cap P=\{0\}$, the projected simple roots
-are positively independent, and $h$ descends to a normalizing height on
-$\pi(P)$. The projected roots have the same Gram entries and the
-reflection action descends. It is faithful since every nonidentity
-element sends some positive root to a negative root, and their projected
-cones intersect only at zero.
+We prove the same conclusion for a positively independent spanning
+simple system under the following weaker condition. Whenever two
+irreducible affine standard subsystems are mutually orthogonal, their
+positive null rays coincide in $V$. This condition is vacuous under
+the hypotheses of the lemma.
 
-The map between the compact height-one sections is continuous. It
-sends distinct normalized positive roots to distinct normalized positive
-roots. Indeed, positive proportional projected roots are equal since
-their squared lengths are one. Their reflections then agree on the
-quotient. Faithfulness gives equality of the corresponding reflections
-on $V$, whose $(-1)$-eigenspaces are the original root lines.
-Every positive root downstairs lifts to a positive root upstairs.
-It follows by taking convergent subsequences in the compact sections
-that the map sends $E(\Phi)$ onto $E(\overline\Phi)$.
+Let $f:\widetilde V\to V$ send the free simple basis $(e_s)$ to
+$(\alpha_s)$, and write $G$ for its Gram matrix. Then
+$\ker f\subseteq\ker G=\ker(\pi f)$.
+The irreducible nonnegative matrix $\mathrm{Id}-G$ has spectral
+radius greater than one by indefiniteness. Its positive Perron
+vector $p$ is orthogonal to $\ker G$ by symmetry. Thus the height
+$h(v)=p^{\mathsf T}v$ descends to both quotients and is positive on
+all simple roots. The projected simple roots are positively independent,
+with unchanged Gram entries, and both maps commute with reflections.
 
-Suppose two points of $E(\Phi)$ have the same image, and choose their
-height-one representatives $x,y$. Then $y=x+r$ with $r\in R$.
-All unnormalized $W$-translates of $x,y$ belong to $P$, since the
-closed imaginary cone is $W$-invariant, contains the limit roots,
-and lies in $P$ \cite[Theorem~2.2]{DHR}. Start with $x_0=x$, $y_0=y$.
-As long as $m_n=\max_{s\in S}B(x_n,\alpha_s)>0$, choose a maximizing
-$s$ and apply its reflection to both vectors. Each reflection fixes $R$
-pointwise, so $y_n=x_n+r$ throughout. Only the $s$-coordinate of $x_n$
-changes, and it decreases by $2m_n$. All coordinates stay nonnegative.
-Thus the vectors converge coordinatewise to $u,v=u+r\in P$, with the
-terminal vectors used if the procedure stops. In an infinite descent
-the sum of the coordinates decreases by $2m_n$ at step $n$, so $m_n\to0$.
-In both cases
+The action on each quotient is faithful. Indeed, a nonidentity element
+takes some positive root to a negative one, and their images have
+opposite heights. Hence distinct positive roots remain distinct.
+Proportional images would agree by unit norm and positivity, so their
+reflections would agree on the quotient and hence upstairs, where
+their $(-1)$-eigenspaces are the original root lines. As every positive
+root lifts, compactness of the height-one positive sections now gives
+continuous surjections
 \[
-   B(u,\alpha_s)=B(v,\alpha_s)\leq0\qquad(s\in S).
+ \widetilde E\longrightarrow E(\Phi)\longrightarrow E(\overline\Phi).
 \]
-The two limits are isotropic, and $B(u,v)=B(u,u)=0$.
-If either limit vanishes, $R\cap P=\{0\}$ gives $r=0$.
 
-Otherwise put $z=u+v$ and let $J$ be its simple-root support. Since
-$B(z,z)=0$ and $B(z,\alpha_s)\leq0$ for every $s$, one has
-$B(z,\alpha_s)=0$ for every $s\in J$. On every connected component
-of $J$, its strictly positive coefficient vector thus belongs to the
-kernel of the corresponding Gram matrix. Perron--Frobenius shows that
-this matrix is positive semidefinite with one-dimensional kernel.
-Consequently each component is of affine type. By hypothesis $J$
-has only one component. Both $u$ and $v$ are supported on $J$ and
-orthogonal to its simple roots, so they lie on the same positive
-kernel ray. Their difference $r$ therefore lies in $P\cup(-P)$.
-Again $r=0$. This proves injectivity, and compactness gives the
-claimed homeomorphism.
+Lift two points with the same image in $E(\overline\Phi)$ to
+$x,y\in\widetilde E$ of height one. Their difference $r=y-x\in\ker G$
+is fixed by $W$. All unnormalized translates lie in the nonnegative
+cone, by invariance of the closed imaginary cone
+\cite[Theorem~2.2]{DHR}. While a simple pairing is positive, reflect
+both vectors in an $e_s$ maximizing that pairing. Their pairings
+agree, so the same coordinate in both vectors decreases by twice
+the maximum, with the other coordinates unchanged. Thus the vectors
+converge coordinatewise to $u,v=u+r$. In an infinite descent the
+decrements tend to zero. Hence, also allowing termination,
+\[
+ \widetilde B(u,e_s)=\widetilde B(v,e_s)\le0\qquad(s\in S),
+\]
+where $\widetilde B$ denotes the free form.
+
+The limits are isotropic. If one vanishes then so does the other,
+since their heights agree. Otherwise $u+v=2u+r$ is isotropic, so
+its simple pairings vanish on its support. On each connected
+component of that support the positive coefficients of $u+v$ form
+a kernel vector of the Gram block. Perron--Frobenius applied to
+the identity minus this block gives an affine block with
+one-dimensional kernel. The restrictions of $u$ and $v$ belong
+to the same kernel. By the assumed coincidence of the rays, $f(u)$
+and $f(v)$ therefore lie on one ray and have equal height. In either
+case $f(y)-f(x)=f(v)-f(u)=0$. This proves injectivity, and compactness
+gives the equivariant homeomorphism.
 \end{proof}
 
 \begin{corollary}\label{p14:whyp}
@@ -1180,9 +944,236 @@ Consider $n\ge3$ linearly independent simple roots in cyclic order. Consecutive 
 The marked Coxeter group is the reflection group of a convex finite-area hyperbolic $n$-gon with the specified angles. Such polygons exist by the hyperbolic polygon existence theorem, and the reflection presentation follows from the polygon theorem \cite{Beardon1983,Davis2008}. Nonconsecutive sides give no defining finite-order relations. The group is non-elementary and irreducible. It is word-hyperbolic. In the compact case it acts geometrically on the hyperbolic plane. A finite-area polygon group with a cusp has a torsion-free finite-index subgroup which is the group of a noncompact finite-type hyperbolic surface and hence free. The action on the boundary circle is geometrically finite. Its maximal parabolic subgroups are exactly the conjugates of the dihedrals from ideal corners: the two adjacent side reflections act on a horocycle high in the cusp with an interval as fundamental region. Each generator commuting with this dihedral group fixes the same cusp. Consequently the peripheral groups are exactly those of Corollary~\ref{p14:whyp}, and the circle realizes its relative boundary \cite{Bowditch,Bowditch1993}. This identifies the boundary of the marked group without imposing a Lorentzian signature on the given Gram matrix.
 \end{proof}
 
+\par\medskip
+\noindent\emph{Joining orthogonal parabolic limit sets.}
+For this argument let $\Phi$ be irreducible and let $I,J\subseteq S$
+define infinite irreducible standard parabolic subsystems with
+$B(V_I,V_J)=0$. We allow positively independent simple roots.
+Write
+\[
+ E_I*E_J=\bigcup_{x\in E_I,\,y\in E_J}[x,y].
+\]
+The case of two affine factors is covered by
+\cite[Proposition~5.30]{FRX2026}. We first isolate two ingredients
+for the general case.
+\begin{sharedlemma}[A connecting root]\label{lem:connecting-root}
+For any two factors $I,J$ as above, there is a positive root
+$\rho\in\Phi_{S\setminus(I\cup J)}$ pairing nonpositively with every
+simple root in $I\cup J$ and strictly negatively with at least one in
+each side. Moreover, $w\rho\in\Phi^+$ for every $w\in W_{I\cup J}$.
+\end{sharedlemma}
+\begin{proof}
+A shortest path in the ordinary Coxeter diagram from $I$ to $J$ has at
+least one internal vertex. All internal vertices are outside $I\cup J$.
+Start with the first internal simple root and reflect successively in the
+remaining internal vertices. Each new pairing is negative, so this yields
+a positive linear combination of all the internal roots. The first and
+last edges give the strict inequalities. The construction uses a chosen
+positive expression and works even when $\Pi$ is dependent.
+
+For a reduced expression $w=s_1\cdots s_l$ in $W_{I\cup J}$,
+\[
+ w\rho-\rho=-2\sum_{j=1}^l B(\rho,\alpha_{s_j})
+                       s_1\cdots s_{j-1}\alpha_{s_j}.
+\]
+The prefix roots are positive and each scalar coefficient is
+nonnegative. Adding $\rho$ proves the assertion.
+\end{proof}
+
+\begin{sharedlemma}[One segment suffices]\label{lem:one-segment-suffices}
+For the same factors, if $[x,y]\subseteq E$ for one pair $x\in E_I$ and $y\in E_J$,
+then $E_I*E_J\subseteq E$.
+\end{sharedlemma}
+\begin{proof}
+The two parabolic groups fix the opposite spans pointwise. The projective
+action takes a segment onto the segment of the images, and the two
+endpoint orbits are independently dense by
+\cite[Proposition~2.7 and Theorem~3.1(b)]{DHR}. Given $x'\in E_I$ and
+$y'\in E_J$, take $u_n\in W_I$ and $v_n\in W_J$ such that
+$u_n\cdot x\to x'$ and $v_n\cdot y\to y'$. For each $t\in[0,1]$,
+\[
+ (1-t)(u_n\cdot x)+t(v_n\cdot y)\in (u_nv_n)\cdot[x,y]\subseteq E.
+\]
+Closedness gives $(1-t)x'+ty'\in E$.
+\end{proof}
+
+\medskip
+\noindent\emph{An exact criterion using real roots.}
+Suppose first that both factors are indefinite. By
+\cite[Proposition~6.4]{DHR} each contains a spanning generic
+universal based root subsystem.
+Choose a strict dihedral reflection subsystem in each of the two factors,
+with positive simple roots $a_i,b_i$ and $-B(a_i,b_i)=c_i>1$.
+Index the factors by $i=1,2$ in the order $I,J$. Put
+\[
+ g_i=s_{a_i}s_{b_i},\qquad L_i=c_i+\sqrt{c_i^2-1},\qquad
+ \lambda_i=L_i^2,
+\]
+\[
+ x_i=\widehat{L_i a_i+b_i},\quad p_i=\widehat{a_i+L_i b_i}.
+\]
+The dihedral calculation in \cite[Example~2.1]{HLR} gives $g_ix_i=\lambda_i x_i$ and
+$g_ip_i=\lambda_i^{-1}p_i$. Both endpoints are limit roots.
+Write $\kappa_i=-B(x_i,p_i)>0$ and define
+\[
+ A_i(v)=-B(v,p_i)/\kappa_i,\qquad
+ \mathcal{P} v=A_1(v)x_1+A_2(v)x_2,
+\]
+\[
+ K=\{r>0:\widehat{r x_1+x_2}\in E\}.
+\]
+The two planes are orthogonal and nondegenerate, even if the ambient
+form has a radical. Thus $\mathcal{P}$ is the projection onto
+$U=\operatorname{span}\{x_1,x_2\}$ along the two repelling lines and the common
+orthogonal complement of the planes.
+
+\begin{sharedtheorem}[Root ratios]\label{join:thm:ratios}
+With these choices,
+\begin{equation}\label{join:eq:ratios}
+ K=\operatorname{cl}_{(0,\infty)}
+ \left\{\frac{A_1(\beta)}{A_2(\beta)}:
+       \beta\in\Phi,\ A_1(\beta)>0,\ A_2(\beta)>0\right\}.
+\end{equation}
+One may replace $\Phi$ on the right by the signed orbit
+$\pm W\alpha$ of any fixed simple root $\alpha$.
+The join holds exactly when $K=(0,\infty)$.
+If $\log\lambda_1/\log\lambda_2$ is irrational, the join always holds.
+\end{sharedtheorem}
+\begin{proof}
+There exist $m_j,n_j\to\infty$ with
+$\lambda_1^{m_j}/\lambda_2^{n_j}\to1$. For a rational logarithmic
+ratio take common powers. Otherwise use recurrence modulo one of
+$m\log\lambda_1/\log\lambda_2$. On $x_1,x_2$ the rescaled operators below have eigenvalues
+$\lambda_1^{m_j}/\lambda_2^{n_j}$ and $1$. Their restrictions to
+the repelling lines and the common orthogonal complement tend to zero.
+Consequently
+\begin{equation}\label{join:eq:project}
+ \lambda_2^{-n_j}g_1^{m_j}g_2^{n_j}\longrightarrow \mathcal{P} .
+\end{equation}
+For a root on the right of \eqref{join:eq:ratios}, the resulting roots
+have heights tending to $+\infty$, and hence infinitely many distinct
+positive roots occur. Their normalized limit is $\widehat{\mathcal{P}\beta}$.
+Conversely, approximate each point of $E$ on the open segment by
+normalized roots from the chosen signed orbit, using
+\cite[Theorem~3.1(c)]{DHR}. Both coefficients are positive at the
+target and their ratio is continuous there. This proves the equality.
+The same operator limit, by closedness and invariance, sends $z\in E$
+to $\widehat{\mathcal{P}z}\in E$ whenever $h(\mathcal{P}z)>0$.
+
+Lemma~\ref{lem:one-segment-suffices} gives the assertion about the join. The set $K$
+is nonempty. By \cite[Theorem~6.12(b)]{DHR}
+and $B(E,E)\le0$, a point $z\in E$ pairs strictly negatively with
+both $p_i$. The two hyperplanes are proper on $\operatorname{aff}(E)$ since
+$B(x_i,p_i)<0$. The ambient system is indefinite, as an irreducible
+affine system has only finite proper standard parabolics.
+Now use \eqref{join:eq:project}. Finally $K$ is closed in $(0,\infty)$
+and invariant under $\lambda_1^\Z\lambda_2^\Z$, since each $g_i$
+fixes the opposite block. In the irrational case this subgroup is
+dense, proving the claim.
+\end{proof}
+
+\medskip
+\noindent\emph{The join theorem.}
+We now allow either factor to be affine again.
+\begin{sharedtheorem}[Orthogonal parabolic limit sets]\label{thm:orthogonal-parabolic-join}
+Let $\Phi$ be irreducible. Suppose $I,J\subseteq S$ determine
+infinite irreducible standard parabolic subsystems satisfying
+$B(V_I,V_J)=0$. If they are not both strict dihedral systems, then
+\[
+                      E_I*E_J\subseteq E .
+\]
+For two strict dihedral systems this inclusion can fail, even in
+rank five with $I\cup J$ facial.
+\end{sharedtheorem}
+\begin{proof}
+\emph{At least one factor is affine.}
+Interchange $I$ and $J$ if necessary so that $\Phi_I$ is affine.
+Use $\rho$ from Lemma~\ref{lem:connecting-root}. Choose an infinite
+dihedral subsystem of $\Phi_I$ with positive simple roots $a,b$ with $B(a,b)=-1$. They exist by
+\cite[Theorem~4.2]{HLR} and positive semidefiniteness. Then
+$a+b$ spans the positive null ray of the irreducible affine block.
+Writing $\delta=\widehat{a+b}$, we have $B(\rho,\delta)<0$ and
+\[
+ a_n=(s_as_b)^n a=a+2n(a+b)=a+n\ell\delta,\qquad \ell>0 .
+\]
+Choose $y\in E_J$ with $B(\rho,y)<0$. For an affine factor take its
+positive null ray. Otherwise use a spanning generic universal
+subsystem from \cite[Proposition~6.4]{DHR}. At least one of its
+positive simple roots pairs negatively with $\rho$. Either dihedral
+endpoint for this root and a second one has the desired property.
+Take positive roots $\beta_m$ of the second factor with
+$\widehat{\beta_m}\to y$. Then $h(\beta_m)\to\infty$ since
+$h(\beta_m)^{-2}=B(\widehat{\beta_m},\widehat{\beta_m})\to0$.
+Orthogonality gives
+\[
+ \begin{split}
+ s_{a_n}s_{\beta_m}\rho
+ &=\rho+C n^2\delta+O(n)+D_m\widehat{\beta_m},\\
+ C&=-2\ell^2 B(\rho,\delta)>0,\\
+ D_m&=-2h(\beta_m)^2B(\rho,\widehat{\beta_m})\longrightarrow+\infty .
+ \end{split}
+\]
+For any $r>0$, take $n\sim\sqrt{rD_m/C}$. The height tends to
+$+\infty$, so $\widehat{r\delta+y}\in E$. Lemma~\ref{lem:one-segment-suffices} finishes
+the affine case.
+
+\smallskip
+\noindent\emph{Both factors are indefinite.}
+Suppose one factor, say $I$, has rank at least
+three. Choose the two dihedral pairs as above, with a third positive
+root $u$ in the first universal subsystem pairing below $-1$ with
+$a_1,b_1$. Such a triple exists by \cite[Proposition~6.4]{DHR}.
+Indeed each normalized simple root is a vertex of the convex hull
+of the normalized simple roots, by pairing with itself. Three or
+more vertices require a span of dimension at least three.
+
+Write $g=g_1$, $\lambda=\lambda_1$, $x=x_1$, $p=p_1$ and
+$A=A_1$. For $v\in W_I$ with $c=A(vx)>0$,
+\[
+                  cK\subseteq K .
+\]
+To see this, apply $v$ to $\widehat{r x+x_2}$ and then use
+\eqref{join:eq:project}. In fact $v$ fixes the second plane pointwise and
+$\mathcal{P} v(r x+x_2)=rcx+x_2$. Also $c^{-1}K\subseteq K$. Choose
+$m_j\to\infty$ and $n_j\in\Z$ with $c^{m_j}\lambda^{-n_j}\to1$
+by recurrence modulo $\log\lambda$. Apply closedness to
+$c^{m_j-1}\lambda^{-n_j}K\subseteq K$ pointwise.
+
+Write $u=A(u)x+A_-(u)p+u_0$ with $u_0\perp x,p$.
+Both coefficients are positive since $B(u,x),B(u,p)<0$. Put $d_0=\kappa_1A(u)A_-(u)>0$.
+The identity $B(u,u)=1$ and two applications of the reflection
+formula give
+\[
+ \begin{aligned}
+ B(u,g^j u)&=1+2d_0-d_0(\lambda^j+\lambda^{-j}),\\
+ c_j=A(g^{-j}s_u g^j s_u x)
+ &=1+4d_0-4d_0\lambda^{-j}B(u,g^j u)\\
+ &=\bigl(1+2d_0(1-\lambda^{-j})\bigr)^2 .
+ \end{aligned}
+\]
+Thus $c_{j+1}/c_j>1$ tends to one. The nonempty closed set
+$\log K$ is invariant under integer multiples of each
+$\log(c_{j+1}/c_j)$. Rounding to these arbitrarily small positive
+steps gives $\log K=\R$. Theorem~\ref{join:thm:ratios} now gives the full join.
+
+\smallskip
+\noindent\emph{The counterexample.}
+In Proposition~\ref{prop:counterexample-convE-Q} take $I=\{1,2\}$
+and $J=\{3,4\}$. The blocks are orthogonal, with both internal
+pairings equal to $-2$. The fifth coordinate cuts out the face on
+$I\cup J$. That proposition gives $x\in E_I$ and $y\in E_J$ with
+$(x+2y)/3\notin E$, proving the negative assertion.
+\end{proof}
+
+The statement applies to reducible sides one pair of infinite
+irreducible components at a time, since each side's limit set
+is the union of its component limit sets. A dihedral factor with
+simple pairing $-1$ is affine and is covered by the positive assertion.
 
 \par\medskip
-\noindent\emph{Constructing an invariant component.}
+\noindent\emph{Return to connectedness.}
+For the following graph arguments we work first in the free
+simple-basis realization.
 
 \begin{lemma}\label{p14:lem:atom-seed}
 Suppose that the Coxeter system is irreducible and that
@@ -1466,66 +1457,37 @@ If the system is irreducible and infinite and $\Gamma_B$ is
 complete, then $E$ is connected.
 \end{lemma}
 \begin{proof}
-We induct on the rank $r$. An irreducible positive semidefinite
-realization has one limit root: the radical is one-dimensional
-by Perron--Frobenius, and every limit root is isotropic. This also
-covers the only infinite rank-two case with $\Gamma_B$ complete.
-We may therefore assume that $B$ has a negative eigenvalue and
-$r\geq3$.
+We induct on the rank $r$. In the affine case the positive null ray
+is unique by Perron--Frobenius and every limit root is isotropic.
+This covers the only infinite rank-two case with $\Gamma_B$ complete.
+Hence assume $r\ge3$ and that the Gram matrix $G$ is indefinite.
 
-Choose a nonspherical subset $M$ of smallest cardinality.
-Suppose first that $|M|\leq r-2$. Choose distinct $a,b\notin M$,
-and put $I=S\setminus\{a\}$ and $J=S\setminus\{b\}$. Each of
-$E_I,E_J$ lies in one component of the ambient $E$. Indeed, if the
-subsystem has just one infinite irreducible factor, its limit set is
-that of this factor, and the claim follows by induction. If it has
-several infinite irreducible factors, each is affine or is indefinite
-of rank at least three: the two vertices of a strictly hyperbolic
-dihedral factor would be nonadjacent in $\Gamma_B$. Fixing any one
-infinite factor, its joins with the other infinite factors are
-connected and share its limit set. These joins lie in the ambient
-$E$ and contain the whole limit set of the subsystem. Here we used
-that every real root belongs to one irreducible factor.
-Now $E_M\subseteq E_I\cap E_J$ is nonempty. Hence both sets
-lie in the same component $C$. Each simple generator belongs to
-$I$ or $J$ and preserves the corresponding nonempty limit set, so
-it preserves $C$. Minimality gives $C=E$.
+Choose a nonspherical subset $M$ of minimum size. If $|M|\le r-2$,
+take distinct $a,b\notin M$ and put $I=S\setminus\{a\}$ and
+$J=S\setminus\{b\}$. Each infinite irreducible factor of the
+subsystem on $I$ has connected limit set by induction. Completeness
+excludes strict dihedral factors, so Theorem~\ref{thm:orthogonal-parabolic-join}
+places every join of two such limit sets in $E$. These joins connect
+the factor limit sets, whose union is $E_I$. Thus $E_I$ lies in
+a single component of $E$, and similarly for $E_J$. Both contain
+the nonempty set $E_M$, so their ambient component is the same.
+Every simple generator preserves $E_I$ or $E_J$ and therefore this
+component. Minimality gives connectedness.
 
-It remains to consider $|M|\geq r-1$, so every subset of size
-$r-2$ is spherical. We show that $B$ is nondegenerate Lorentzian.
-If a principal submatrix $A$ obtained by deleting one generator
-is indefinite, all its proper principal submatrices are positive
-definite. Its diagram is connected, since otherwise a proper
-principal submatrix would already be indefinite. Interlacing
-shows that $A$ has one negative eigenvalue and all its other
-eigenvalues are positive. The vectors $v_i$ dual to the simple
-roots of $A$ for this form are timelike, since
+Now suppose $|M|\ge r-1$, so every principal submatrix of $G$
+of order at most $r-2$ is positive definite. The smallest eigenvalue
+of $G$ is negative and simple with a strictly positive eigenvector,
+by Perron--Frobenius applied to $\mathrm{Id}-G$. If the second
+smallest eigenvalue $\lambda_2$ were nonpositive, an eigenvector
+$v=v^+-v^-$ for it would have nonzero positive and negative parts
+by orthogonality. Their supports are disjoint. Since the off-diagonal
+entries of $G$ are nonpositive, the eigenvector equation gives
 \[
-     B(v_i,v_i)=(A^{-1})_{ii}
-       =\frac{\det A_{\widehat i}}{\det A}<0 ,
+ (v^\pm)^{\mathsf T}Gv^\pm
+   =\lambda_2\|v^\pm\|_2^2+(v^+)^{\mathsf T}Gv^-\le0.
 \]
-where $A_{\widehat i}$ denotes deletion of row and column $i$.
-The lowest eigenvalue of $A$ has an eigenvector $p$ with all
-coordinates positive, by Perron--Frobenius applied to $\mathrm{Id}-A$. Then $p$ is timelike
-and $B(p,v_i)=p_i>0$ for every $i$, so the $v_i$ lie in one
-timelike component. In particular, $A^{-1}$ has strictly
-negative entries. With $b$ the column coupling $A$ to the
-remaining generator, $b\leq0$ entrywise, and the Schur
-complement $1-b^{\mathsf T}A^{-1}b$ is positive.
-
-If all the one-generator deletions are positive definite,
-interlacing and indefiniteness give the same Lorentzian inertia.
-In the remaining case some deletion $A$ is positive semidefinite
-and singular. It is connected, since its proper principal
-submatrices are positive definite, and its radical is generated
-by an entrywise positive vector $\delta$. The remaining column
-$b$ is nonzero by irreducibility, so $b^{\mathsf T}\delta<0$.
-Split off a positive definite complement to $\mathbb R\delta$ in
-the space of $A$. On the remaining two-dimensional space the
-form has matrix
-$\bigl(\begin{smallmatrix}0&b^{\mathsf T}\delta\\
-b^{\mathsf T}\delta&*\end{smallmatrix}\bigr)$ and hence has
-one eigenvalue of each sign. This proves the assertion about $B$.
+Each support would have at least $r-1$ elements, contradicting
+$2(r-1)>r$. Hence $G$ is nondegenerate Lorentzian.
 
 In this Lorentzian realization, the hyperbolic limit set is $E$,
 and the simple mirrors bound a finite-sided fundamental chamber
@@ -1630,10 +1592,9 @@ $E(\Phi)$ locally connected?
 
 \par\medskip
 \noindent\textbf{Status.} \(\checkmark\) Solved for a fixed based root system.
-Theorem~\ref{thm:lc-root-label-chain} characterizes local connectedness
-by a chain condition on the actual real-root labels of $\Phi$, tested at
-every scale. Proposition~\ref{prop:lc-affine-rank} gives a finite
-obstruction in the presence of suitable affine factors.
+Local connectedness is equivalent to a chain condition on the
+real-root labels of $\Phi$ at every scale. Suitable affine factors
+give a finite obstruction.
 
 \par\medskip
 \noindent\textbf{Previous work and verified progress.}
@@ -1642,6 +1603,25 @@ for relatively one-ended relatively hyperbolic pairs
 \cite{DH2024}, removing earlier restrictions on peripheral groups.
 This settles the corresponding case for $E$ whenever an equivariant
 homeomorphism from that boundary to $E$ is available.
+
+\medskip
+\noindent\emph{A consequence of connectedness.}
+Suppose that $\Phi$ is irreducible and indefinite of rank at least
+three. If a component of $E$ contains a nonempty relatively open
+set $U$, take any $y,z\in E$. By \cite[Lemma~3.8(b)]{DHR}, neither
+$y^\perp$ nor $z^\perp$ contains $E$. By
+\cite[Theorem~6.12(b)]{DHR} choose $x\in U$ outside both hyperplanes.
+For positive roots with $\widehat{\alpha_n}\to x$, the two points
+$s_{\alpha_n}\cdot y,s_{\alpha_n}\cdot z$ eventually belong to $U$
+by \cite[Theorem~3.11(b)]{DHR}. Applying the inverse homeomorphism
+puts $y,z$ in one component. Therefore a disconnected $E$ is
+nowhere locally connected.
+
+Under the hypotheses of Corollary~\ref{p14:whyp}, connectedness
+also implies local connectedness by
+\cite[Theorem~1.1]{DH2024} applied to the Bowditch boundary. In this setting, local connectedness is
+equivalent to the absence of a spherical separator by
+Theorem~\ref{p14:main}.
 
 \medskip
 \noindent\textbf{A criterion in terms of real-root labels.}
@@ -1678,6 +1658,20 @@ let $d_\lambda$ be the distance given by any fixed norm on $V$, evaluated on
 directions computed in this way. In both cases the comparison
 $d_\lambda(\widehat\alpha,\widehat\beta)<u$ is evaluated from the labels
 in the fixed root system, with its given simple-root relations when needed.
+
+\begin{sharedlemma}[Limits of finite chains]\label{lem:chain-limit}
+In a compact metric space, any sequence of nonempty finite
+$\varepsilon_n$-chains with $\varepsilon_n\to0$ has a subsequence
+whose vertex sets converge in the Hausdorff metric. Every such
+limit is connected.
+\end{sharedlemma}
+\begin{proof}
+The hyperspace of nonempty compact subsets is compact. A separation
+of a limit would give disjoint compact pieces at positive distance.
+For large indices the chains would lie in the union of two separated
+neighbourhoods of those pieces and meet both. A step shorter than
+the distance between the neighbourhoods cannot cross between them.
+\end{proof}
 
 \begin{theorem}[Real-root label criterion]\label{thm:lc-root-label-chain}
 The set $E$ is locally connected if and only if, for every $r>0$, there
@@ -1723,13 +1717,12 @@ The resulting chain satisfies the required bounds.
 Conversely, fix $r$ and its associated $\delta$, and let $x,y\in E$ have
 distance less than $\delta$. Apply the condition with
 $\varepsilon\to0$ to high roots whose directions converge to $x$ and
-$y$. The finite sets of chain directions have a Hausdorff-convergent
-subsequence in the compact normalized positive cone. Its limit is
-contained in $E$ because $H\ge\varepsilon^{-1}$, contains $x,y$, and is
-contained in the closed ball of radius $r$ about $x$. It is connected.
-Otherwise the two sides of a separation of the compact limit set are at
-positive distance, and sufficiently fine approximating chains cannot
-meet both sides. Now let $O$ be relatively open in $E$ and $x\in O$.
+$y$. Lemma~\ref{lem:chain-limit} gives a connected Hausdorff
+limit along a subsequence. It contains $x,y$, lies in the closed
+ball of radius $r$ about $x$ and is contained in $E$ because
+$H\ge\varepsilon^{-1}$.
+
+Now let $O$ be relatively open in $E$ and $x\in O$.
 Choose $r$ so that the closed ball in $E$ lies in $O$. Every point of $E$
 within distance $\delta$ of $x$ belongs to the component of $x$ in
 $O$. Thus every component of every relatively open set is open, which
@@ -1825,9 +1818,10 @@ The equality also forces every letter of the displayed reduced word to
 belong to $\{s\in J:B(y,\alpha_s)=0\}$. Thus an overlap between chamber
 translates uses only the walls through the common chamber representative.
 
-Let $\theta_0$ be the normalized positive null root of an irreducible
-affine standard subsystem contained in $K$. This is a limit root
-\cite[\S2.3]{HLR}. For every $i\in A$ choose $s_i\in J_i$ with
+Take $\theta_0\in E(\Phi_K)$, which is nonempty by the assumption
+on $K$. Since $\theta_0$ is supported on $K$, it pairs nonpositively
+with every simple root in $J$ and already belongs to $C_J$.
+For every $i\in A$ choose $s_i\in J_i$ with
 $B(\theta_0,\alpha_{s_i})<0$, which exists because $d_i(\theta_0)>0$.
 For $z\in C_J$ on the wall $B(z,\alpha_{s_i})=0$, the nonpositive
 off-diagonal entries give $z_{s_i}\ge -B(z_K,\alpha_{s_i})$. Using
@@ -1849,8 +1843,7 @@ Those coordinates are bounded on the raw set $W_T C_J$. Since the
 exterior height is preserved and is bounded below on $C_J$, any point
 of $\overline U\cap F$ has zero coordinates on every $J_i$ with $i\in A$.
 
-Fold $\theta_0$ into $C_J$ by $W_J$ to obtain $y$, so that
-$y_K/h_K(y)=\theta_0$. Fix $x=\sum_{i\in A}t_i\delta_i$ in the
+Put $y=\theta_0$. Fix $x=\sum_{i\in A}t_i\delta_i$ in the
 relative interior of the indicated face, with $t_i>0$ and
 $\sum_{i\in A}t_i=1$. Choose commuting lattice translations $w_n$ in
 the selected factors so that their parameters satisfy
@@ -1894,16 +1887,15 @@ Which root systems have a totally disconnected limit-root set $E(\Phi)$?
 
 \par\medskip
 \noindent\textbf{Status.} \(\checkmark\)
-Theorem~\ref{td:mesh} gives a criterion at all scales.
-For the finite criterion of Theorem~\ref{td:chordal}, first decompose
+An all-scales criterion uses dihedral limit roots.
+For the finite criterion, first decompose
 the ordinary Coxeter diagram into irreducible components $S_i$.
 For each indefinite component use the marked diagram on $S_i$ and
 the dimensions of the spans of the maximal cliques of the induced
 graph $\Gamma_B[S_i]$ in the given realization.
 With linearly independent simple roots the marked diagram alone
 suffices. With only positive independence,
-Theorem~\ref{td:same-gram} shows why the dimensions can matter even
-when all pairings are specified.
+these dimensions can matter even when all pairings are specified.
 
 \par\medskip
 \noindent\textbf{Previous work.}
@@ -1912,9 +1904,8 @@ We use the density theorem for dihedral limit roots
 \cite[Theorem~4.2]{HLR}, and the notation and separation results
 of Section~\ref{p14:connectedness}. In particular, $\Gamma_B$ joins
 $s\ne t$ when $B(\alpha_s,\alpha_t)\ge-1$, including commuting pairs.
-The new step in the necessity argument is Lemma~\ref{td:square}.
-It concerns the presence of a subsegment, which is sufficient for
-this question even when the full join fails.
+For an orthogonal square the necessity argument needs only a
+nondegenerate subsegment, even when the full join fails.
 
 \medskip
 \noindent\emph{The two independence hypotheses.}
@@ -2000,15 +1991,13 @@ diameter of every component.
 
 Suppose $E\ne\varnothing$. For each $j$ choose a nonempty graph
 component with vertex set $K_j$ whose diameter is within $1/j$ of the
-supremum at scale $2^{-j}$. The nonempty compact subsets of the compact
-metric space $E$ form a compact space in the Hausdorff metric. Pass
-to a subsequence with limit $K\subseteq E$. Then
-$\operatorname{diam}K=M$. If $K$ were the union of two disjoint nonempty
-compact sets, choose disjoint neighborhoods of those sets at positive
-distance from one another. Eventually $K_j$ lies in their union and
-meets both, whereas its vertices are joined by steps of length less than
-$2^{-j}$. This is impossible. Thus $K$ lies in one connected component
-of $E$, whose diameter must equal $M$. The stated equivalence follows,
+supremum at scale $2^{-j}$. A walk in a spanning tree visits all the vertices of $K_j$.
+Lemma~\ref{lem:chain-limit} therefore gives a connected Hausdorff
+limit $K\subseteq E$ along a subsequence. Continuity of diameter
+gives $\operatorname{diam}K=M$. Its component has diameter $M$
+by the opposite inequality.
+
+The stated equivalence follows,
 using a smaller bound $2^{-(k+1)}$ if one takes a supremum of strict
 inequalities.
 \end{proof}
@@ -2213,17 +2202,10 @@ Write $P,P',P_0$ for the three projections. Each $g_i$ acts by
 $\lambda_i,\lambda_i^{-1}$ on $x_i,p_i$ and fixes the other
 block and $Z$ pointwise.
 
-Take a shortest path in the ordinary Coxeter diagram from $I_1$ to
-$I_2$. It has at least one internal vertex. If its internal vertices
-are $v_1,\ldots,v_k$ in order, put
-\[
- \rho=s_{v_1}\cdots s_{v_{k-1}}\alpha_{v_k},\qquad s=s_\rho .
-\]
-Successive reflections give an expression for $\rho$ with positive
-coefficients along this internal path and zero coefficients elsewhere.
-Consequently $\rho$ pairs nonpositively with all four simple roots
-and strictly negatively with at least one in each block. Both null
-rays in each block have strictly positive simple coordinates.
+Take the connecting root $\rho$ from Lemma~\ref{lem:connecting-root}
+and set $s=s_\rho$. Both null rays in each block have strictly
+positive simple coordinates, so $\rho$ pairs strictly negatively
+with all four endpoints.
 Writing $P\rho$ in the $x_i$ basis as $a$ and putting
 $b_i=-2B(\rho,x_i)$ gives
 \[
@@ -2231,12 +2213,8 @@ $b_i=-2B(\rho,x_i)$ gives
  T=P s|_U=\mathrm{Id}+ab^{\mathsf T}.
 \]
 
-If $\log\lambda_1/\log\lambda_2$ is irrational, apply
-$g_1^m g_2^n$ to $s x_1$. Its two expanding coefficients are
-positive by the formula for $T$. Their ratio can approach any
-positive number with $m,n\to\infty$, by density of the irrational
-rotation. The remaining terms stay bounded. Closedness and projective
-invariance of $E$ give the entire segment.
+For irrational $\log\lambda_1/\log\lambda_2$ the entire segment
+lies in $E$ by Theorem~\ref{join:thm:ratios}.
 
 Suppose instead that
 $q=\lambda_1^{k_1}=\lambda_2^{k_2}>1$ for positive integers $k_1,k_2$.
@@ -2316,6 +2294,37 @@ The argument gives subsegments arbitrarily close to $u_*$ even
 though the point $(x+2y)/3$, with $u=1/2$, is missing.
 The isolated fifth vertex of $\Gamma_B$ gives a spherical separator
 $\varnothing$, so $E$ is disconnected but not totally disconnected.
+
+\medskip
+\noindent\emph{A finite reduction for a fixed root space.}
+Suppose that the fixed based root system is irreducible and indefinite
+and that its simple roots span $V$. Write $R=\operatorname{rad}(B|_V)$,
+and let $\overline\Phi$ be the image root system in $V/R$.
+For each irreducible affine standard subset $I$ let $\delta_I$ be a
+positive null vector of its Gram block, evaluated as a linear
+combination of the given simple roots. Let $\mathcal A_\perp$ consist of
+the pairs of mutually orthogonal irreducible affine standard subsets.
+Consider the following finite condition on the fixed root system.
+\begin{equation}\label{td:ray-condition}
+   \mathbb R_{>0}\delta_I=\mathbb R_{>0}\delta_J
+   \qquad ((I,J)\in\mathcal A_\perp).
+\end{equation}
+
+\begin{proposition}\label{td:radical-reduction}
+The set $E(\Phi)$ is totally disconnected if and only if
+\eqref{td:ray-condition} holds and $E(\overline\Phi)$ is totally
+disconnected. Under \eqref{td:ray-condition}, projective projection
+induces a homeomorphism $E(\Phi)\to E(\overline\Phi)$.
+\end{proposition}
+\begin{proof}
+If \eqref{td:ray-condition} fails, the two distinct normalized affine
+null roots are joined by a nondegenerate segment in $E(\Phi)$ by
+Theorem~\ref{thm:orthogonal-parabolic-join}. Thus total disconnectedness
+forces \eqref{td:ray-condition}. Under this condition the general form
+of the projection argument proved in Lemma~\ref{p14:lem:radical}
+gives the stated homeomorphism, and total disconnectedness is
+preserved in both directions.
+\end{proof}
 
 \medskip
 \noindent\emph{A finite test.}
@@ -2408,29 +2417,9 @@ whose plane is nondegenerate. A four-cycle with all sides commuting
 gives a nondegenerate subsegment by Lemma~\ref{td:square}.
 This proves (i). Proposition~\ref{td:gram} proves (ii).
 
-We record why an affine block orthogonal to either another affine
-block or a strict dihedral block gives a segment between the two
-chosen limit rays. Take the connecting root $\rho$ on the internal
-path as in Lemma~\ref{td:square}, now using the two given blocks.
-It pairs strictly negatively with each positive affine null vector
-and with both null rays of any strict block. An affine block contains
-positive roots $a,b$ with $B(a,b)=-1$, by dihedral density and
-positive semidefiniteness. Their sum $\delta=a+b$ is a positive
-multiple of the affine null vector. The roots
-$(s_a s_b)^m a=a+2m\delta$ give
-\[
- s_{a+2m\delta}\rho-\rho
-       =-8m^2 B(\rho,\delta)\delta+O(m).
-\]
-For a strict block use $g^n\rho-\rho=
--\lambda^n B(\rho,p)x+O(1)$ with $x,p$ as in Lemma~\ref{td:square}.
-The two increments add exactly because each block fixes the other
-pointwise. In the affine--affine case the ratios of the leading terms
-are adjusted by rounding $m\sim c n$. In the mixed case round
-$m\sim c\lambda^{n/2}$. Varying $c>0$ gives every positive ratio.
-The resulting roots have unbounded height and their normalized
-limits fill the segment. This argument includes the possibility
-that the affine rays coincide.
+By Theorem~\ref{thm:orthogonal-parabolic-join}, the null ray of
+an affine block is joined in $E$ to every limit ray of an orthogonal
+infinite irreducible block.
 
 In particular, distinct orthogonal affine null rays would give a
 nondegenerate segment, proving (iv) under (ii). If two different
@@ -2441,17 +2430,16 @@ cliques by positive semidefiniteness. Nonpositive off-diagonal
 pairings then make every vertex of $(K\cup L)\setminus J$
 orthogonal to $J$. There is a nonedge in $K\cup L$ by maximality.
 Its endpoints span a strict dihedral plane orthogonal to $J$.
-The preceding mixed case gives a nondegenerate segment since the
+The same join theorem gives a nondegenerate segment since the
 plane is nondegenerate. This proves (iii).
 
 \smallskip
 \emph{Sufficiency.}
-By the affine-ray formulation of (iv) and the simultaneous descent
-in Proposition~\ref{td:radical-reduction} below, projection to the
-nondegenerate quotient induces a homeomorphism on $E$. That descent
-is independent of the sufficiency argument. The graph, Gram matrices
-and spherical subsets are unchanged. Projection also preserves the
-coincidence of affine rays, so (iv) holds in the quotient. The strict dihedral case is immediate,
+By the affine-ray formulation of (iv) and
+Proposition~\ref{td:radical-reduction}, projection to the nondegenerate
+quotient induces a homeomorphism on $E$. The graph, Gram matrices
+and spherical subsets are unchanged. Coincident affine rays still
+coincide, so (iv) holds in the quotient. The strict dihedral case is immediate,
 so suppose that the rank is at least three. There are at least two
 maximal cliques by (ii) and indefiniteness.
 
@@ -2657,14 +2645,24 @@ Limit roots of a standard subsystem are also ambient limit roots.
 
 \medskip
 \noindent\emph{Relation to dominance chains.}
-Let $A(C)$ denote the accumulation set of the normalized roots of an
-infinite strict dominance chain. Assuming the companion result
+If $E$ is totally disconnected, every infinite strict dominance
+chain converges after normalization. Indeed, comparable positive
+roots have inner product at least one, so the chain lies in one
+irreducible component. Its accumulation points are mutually
+orthogonal by \cite[Proposition~6.8(b)]{DHR}. In an affine component
+there is a single limit root. In a strict dihedral component the two
+limit roots pair strictly negatively. In every other indefinite
+component the proof of Theorem~\ref{td:chordal} gives singleton
+fibres with strictly negative pairings across fibres. In all cases
+there is at most one accumulation point, and compactness gives convergence.
+
+For the stronger assertion about open sets, assume the companion result
 \href{https://github.com/true-howard/About-Coxeter-Group/blob/main/Dominance_Chain_Convex_Hulls.pdf}{\emph{Convex hulls of accumulation sets of dominance chains}, Theorem~1.1},
-$\operatorname{conv} A(C)\subseteq E$. Hence total disconnectedness
-forces every such chain to converge. In an irreducible system one
-nonconvergent chain in fact forces a nondegenerate segment in
-\emph{every} nonempty relatively open subset $U$ of $E$. Choose an
-interior point of the segment between two distinct accumulation points.
+which places the convex hull of the accumulation set in $E$.
+In an irreducible system one nonconvergent chain then forces a
+nondegenerate segment in every nonempty relatively open $U\subseteq E$.
+Choose an interior point of the segment between two distinct
+accumulation points.
 Some $W$-translate of that point lies in $U$ by
 \cite[Theorem~3.1]{DHR}. The normalized projective action maps the segment
 onto a segment and takes interior points to interior points.
@@ -2674,74 +2672,13 @@ strict dominance chain converges. Its accumulation points are mutually
 orthogonal by \cite[Proposition~6.8(b)]{DHR}, and orthogonal nonzero
 null vectors in Lorentzian signature are proportional. The entire circle is connected.
 
-The rank-six examples in Section~7.4 also illustrate why the
-clique test alone does not suffice. There
+The following rank-six example illustrates why the clique test
+alone does not suffice. On a six-vertex path take
 $B(\alpha_i,\alpha_{i+1})=-a$ with $a>1$ and all other off-diagonal
 pairings zero. Every clique matrix is the identity, but the pairs
 $\{1,2\}$ and $\{5,6\}$ form an orthogonal square.
 Lemma~\ref{td:square} already gives a nondegenerate segment without
 using the result on dominance chains.
-
-\medskip
-\noindent\emph{A finite reduction for a fixed root space.}
-Suppose that the fixed based root system is irreducible and indefinite
-and that its simple roots span $V$. Write $R=\operatorname{rad}(B|_V)$,
-and let $\overline\Phi$ be the image root system in $V/R$.
-For each irreducible affine standard subset $I$ let $\delta_I$ be a
-positive null vector of its Gram block, evaluated as a linear
-combination of the given simple roots. Let $\mathcal A_\perp$ consist of
-the pairs of mutually orthogonal irreducible affine standard subsets.
-Consider the following finite condition on the fixed root system.
-\begin{equation}\label{td:ray-condition}
-   \mathbb R_{>0}\delta_I=\mathbb R_{>0}\delta_J
-   \qquad ((I,J)\in\mathcal A_\perp).
-\end{equation}
-
-\begin{proposition}\label{td:radical-reduction}
-The set $E(\Phi)$ is totally disconnected if and only if
-\eqref{td:ray-condition} holds and $E(\overline\Phi)$ is totally
-disconnected. Under \eqref{td:ray-condition}, projective projection
-induces a homeomorphism $E(\Phi)\to E(\overline\Phi)$.
-\end{proposition}
-\begin{proof}
-If two of the indicated rays differ, their normalized joining segment
-lies in $E(\Phi)$ by the direct affine calculation in the necessity
-part of Theorem~\ref{td:chordal}. This proves the necessity of
-\eqref{td:ray-condition}.
-
-For the homeomorphism, let $\widetilde V$ be the free simple-basis
-realization and $f:\widetilde V\to V$ the realization map. Its kernel
-lies in the radical of the free form. The Perron height in the proof
-of Lemma~\ref{p14:lem:radical} annihilates that full radical and is
-strictly positive on the positive cone. It defines compatible compact
-normalizing sections in all three spaces. The natural maps on limit
-sets are continuous surjections by the positive-root correspondence and
-compactness, as in that lemma.
-
-Lift two points with equal image in the full radical quotient to
-height-one points $x,y$ of the free limit set. Their difference $r=y-x$
-is radical. Apply the simultaneous descent in the proof of
-Lemma~\ref{p14:lem:radical} up to the point where the support is
-decomposed into its affine components. This part uses no restriction
-on orthogonal affine subsets. Explicitly, reflecting both vectors in
-a simple root maximizing a positive pairing decreases the same
-coordinate in both vectors and preserves their difference. Their
-coordinates stay nonnegative and converge to $u,v=u+r$ with all
-simple pairings nonpositive. If one limit is zero, the other lies in
-the intersection of the positive cone with the radical, hence is zero
-as well. Otherwise $u+v$ is isotropic. At every simple root in its
-support its pairing vanishes, so the pairings of $u$ and $v$ there
-also vanish. On each irreducible support component the positive
-coefficient vector of $u+v$ is a kernel vector. Perron--Frobenius
-gives an affine Gram block, and $u,v$ are nonnegative sums of the
-positive kernel vectors of these mutually orthogonal blocks.
-
-By \eqref{td:ray-condition}, $f(u)$ and $f(v)$ therefore lie on the
-same ray. They have equal height since $v-u=r$ is radical. Thus
-$f(v)-f(u)=0$, and $f(y)-f(x)=f(r)=0$. This proves injectivity for
-the map from the given limit set to the nondegenerate quotient.
-Compactness proves it is a homeomorphism and gives the equivalence.
-\end{proof}
 
 \begin{theorem}\label{td:lorentz}
 Suppose $\Phi$ is irreducible and its Gram matrix has exactly one
@@ -2964,479 +2901,172 @@ either point contains both points.
 \end{proposition}
 
 \begin{proof}
-Let $V=\bigoplus_{i=1}^{8}\mathbb R\alpha_i$,
-and define $B$ by the Gram matrix
+Let $V$ have basis $\alpha_1,\ldots,\alpha_8$ and take the form
+$B$ with Gram matrix
 \[
-G=
-\begin{pmatrix}
-1&-2&0&0&0&0&0&0\\
--2&1&-2&0&0&0&0&0\\
-0&-2&1&-2&0&0&0&0\\
-0&0&-2&1&-2&0&0&0\\
-0&0&0&-2&1&-2&0&0\\
-0&0&0&0&-2&1&-2&0\\
-0&0&0&0&0&-2&1&-2\\
-0&0&0&0&0&0&-2&1
-\end{pmatrix}.
+ G_{ii}=1,\qquad G_{i,i+1}=G_{i+1,i}=-2,\qquad
+ G_{ij}=0\quad (|i-j|>1).
 \]
-Let
-\[
-s_i(v)=v-2B(v,\alpha_i)\alpha_i,
-\qquad
-W=\langle s_1,\ldots,s_8\rangle,
-\qquad
-\Phi=W\{\alpha_1,\ldots,\alpha_8\}.
-\]
-These data define a based root system, and its Coxeter graph
-is connected.
-The eigenvalues of $G$ are
-\[
-1-4\cos\frac{k\pi}{9},
-\qquad 1\le k\le8.
-\]
-Exactly three are negative, so the signature is $(5,3)$.
-
-Use the normalization
-\[
-h\left(\sum_i c_i\alpha_i\right)=\sum_i c_i,
-\qquad
-\widehat v=\frac{v}{h(v)}.
-\]
-Write
-\[
-E=E(\Phi),
-\qquad
-C=\operatorname{conv}(E),
-\qquad
-K=\mathbb R_{\ge0}C.
-\]
-The cone $K$ is closed and $W$-invariant, is contained in the
-nonnegative simple-root cone, and satisfies
-\[
-B(v,w)\le0
-\qquad(v,w\in K).
-\]
-These are standard properties of the closed imaginary cone;
-see \cite[Section~2]{DHR}.
+The Coxeter graph is a path, and $G$ has eigenvalues
+$1-4\cos(k\pi/9)$ for $1\le k\le8$ by the sine eigenvectors
+$(\sin(jk\pi/9))_{j=1}^8$. Exactly three eigenvalues are negative.
+Write $s_i=s_{\alpha_i}$, let $h$ be the coordinate sum and
+use $\widehat z=z/h(z)$ for $h(z)>0$. By \cite[Section~2]{DHR},
+$K=\mathbb R_{\ge0}C$ is a closed $W$-invariant cone in the
+nonnegative orthant, $B(K,K)\le0$ and $C=K\cap\{h=1\}$.
 
 \medskip
-\noindent\textit{The three dihedral blocks.}
-Put
+\noindent\textit{Three dihedral planes.}
+For $(a_i,b_i)=(1,2),(4,5),(7,8)$ in order, put
+$r_i=s_{a_i}s_{b_i}$, $\tau=2-\sqrt3$ and $\lambda=\tau^{-2}$.
+Write $p=1/(1+\tau)$ and $q=\tau/(1+\tau)$. The two vectors
 \[
-(a_1,b_1)=(1,2),
-\qquad
-(a_2,b_2)=(4,5),
-\qquad
-(a_3,b_3)=(7,8),
+ \xi_i=p\alpha_{a_i}+q\alpha_{b_i},\qquad
+ \eta_i=q\alpha_{a_i}+p\alpha_{b_i}
 \]
-and set
-\[
-\tau=2-\sqrt3,
-\qquad
-\lambda=\tau^{-2}=7+4\sqrt3.
-\]
-For $1\le i\le3$, define
-\[
-\xi_i=
-\frac{\alpha_{a_i}+\tau\alpha_{b_i}}{1+\tau},
-\qquad
-\eta_i=
-\frac{\tau\alpha_{a_i}+\alpha_{b_i}}{1+\tau}.
-\]
-These are the two limit roots of the corresponding non-affine
-dihedral subsystem. In particular,
-\[
-\xi_i,\eta_i\in E,
-\qquad
-B(\xi_i,\eta_i)=-1.
-\]
-The three two-dimensional blocks are pairwise orthogonal.
-
-We will use that $\xi_1$ and $\xi_3$ generate extreme rays of $K$.
-Indeed, for $i\in\{1,3\}$, the functional
-\[
-v\longmapsto
-B(\xi_i,v)-\sum_{j\notin\{a_i,b_i\}}c_j(v)
-\]
-is nonpositive on $C$.
-Equality forces $v$ to lie in the corresponding dihedral block
-and to be orthogonal to $\xi_i$.
-Since that block is nondegenerate of signature $(1,1)$,
-its intersection with $\xi_i^\perp$ is $\mathbb R\xi_i$.
-The normalization $h(v)=1$ then gives $v=\xi_i$.
-Thus $\xi_1$ and $\xi_3$ are exposed points of $C$.
-
-Define
-\[
-a=s_1s_2,
-\qquad
-b=s_4s_5,
-\qquad
-c=s_7s_8,
-\qquad
-T=s_3s_6.
-\]
-The elements $a,b,c$ commute. On their respective blocks,
-they have eigenvalues $\lambda,\lambda^{-1}$ with
-eigenvectors $\xi_i,\eta_i$.
+are the dihedral limit roots. Direct multiplication gives
+$r_i\xi_i=\lambda\xi_i$, $r_i\eta_i=\lambda^{-1}\eta_i$ and
+$B(\xi_i,\eta_i)=-1$. Each $\xi_i$ generates an extreme ray of $K$.
+Indeed, if $\xi_i=U+V'$ with $U,V'\in K$, nonnegativity confines
+both summands to its plane. Their pairings with $\xi_i$ are
+nonpositive and sum to zero. In that plane the orthogonal complement
+of $\xi_i$ is its own line, proving the claim.
 
 \medskip
-\noindent\textit{A family approaching a rank-two projection.}
-Define
+\noindent\textit{A rank-two projection.}
+The three planes are mutually orthogonal. The projections onto their
+eigenlines and the complementary projection are
 \[
-P_i^+(v)=-B(v,\eta_i)\xi_i,
-\qquad
-P_i^-(v)=-B(v,\xi_i)\eta_i,
+ P_i^+z=-B(z,\eta_i)\xi_i,\qquad P_i^-z=-B(z,\xi_i)\eta_i,\qquad
+ P_U=I-\sum_{i=1}^3(P_i^++P_i^-).
 \]
-and
+Put $T=s_3s_6$, $\gamma=7/3$ and, for integers $d\ge1$,
 \[
-P_U=I-\sum_{i=1}^{3}(P_i^++P_i^-).
+ F(d)=\frac{r_1^{2d}r_2^d r_3^{2d}T}{\gamma\lambda^{2d}},
+ \qquad A_0=\gamma^{-1}(P_1^++P_3^+)T,\qquad
+ A_1=\gamma^{-1}P_2^+T .
 \]
-Here $P_U$ is the projection onto the orthogonal complement of
-the sum of the three dihedral blocks.
-
-Put $\gamma=7/3$, and define
-\[
-\begin{aligned}
-A_0&=\gamma^{-1}(P_1^++P_3^+)T,\\
-A_1&=\gamma^{-1}P_2^+T,\\
-A_2&=\gamma^{-1}P_UT,\\
-A_3&=\gamma^{-1}P_2^-T,\\
-A_4&=\gamma^{-1}(P_1^-+P_3^-)T.
-\end{aligned}
-\]
-For every integer $d\ge1$, set
-\[
-g(d)=a^{2d}b^dc^{2d}T,
-\qquad
-F(d)=\frac{g(d)}{\gamma\lambda^{2d}}.
-\]
-The spectral decomposition of the three commuting blocks gives
-the exact identity
+Each $r_i$ fixes the orthogonal complement of its plane, so
 \begin{equation}\label{eq:nonexposed-factor-expansion}
-F(d)=
-A_0+\lambda^{-d}A_1+\lambda^{-2d}A_2
-+\lambda^{-3d}A_3+\lambda^{-4d}A_4.
+ F(d)=A_0+\lambda^{-d}A_1+
+ \gamma^{-1}\bigl(\lambda^{-2d}P_U+\lambda^{-3d}P_2^-
+       +\lambda^{-4d}(P_1^-+P_3^-)\bigr)T .
 \end{equation}
-
-Direct calculation gives
+The two connecting reflections give
+\[
+ T\xi_1=\xi_1+4q\alpha_3,\quad
+ T\xi_2=\xi_2+4p\alpha_3+4q\alpha_6,\quad
+ T\xi_3=\xi_3+4p\alpha_6 .
+\]
+Thus the matrix $(-B(T\xi_j,\eta_i))_{i,j=1}^3$ is
+\[
+ \begin{pmatrix}
+ 1+8pq & 8p^2 & 0\\
+ 8q^2 & 1+16pq & 8p^2\\
+ 0 & 8q^2 & 1+8pq
+ \end{pmatrix}.
+\]
+Since $pq=1/6$ and $1+8pq=\gamma$, we have
 \begin{equation}\label{eq:nonexposed-projection}
-A_0^2=A_0,
-\qquad
-\operatorname{im}A_0=\operatorname{span}\{\xi_1,\xi_3\},
-\qquad
-A_0\xi_1=\xi_1,
-\qquad
-A_0\xi_3=\xi_3.
+ A_0\xi_1=\xi_1,\quad A_0\xi_3=\xi_3,\quad
+ \operatorname{im}A_0=\operatorname{span}\{\xi_1,\xi_3\},
+ \quad A_0^2=A_0 .
 \end{equation}
-Moreover, with
-\[
-u=\frac{8+4\sqrt3}{7},
-\qquad
-v=\frac{8-4\sqrt3}{7},
-\]
-we have $u,v>0$ and
+With $u=8p^2/\gamma>0$ and $v=8q^2/\gamma>0$, we also obtain
 \begin{equation}\label{eq:nonexposed-transitions}
-A_0\xi_2=u\xi_1+v\xi_3,
-\qquad
-A_1\xi_1=v\xi_2,
-\qquad
-A_1\xi_3=u\xi_2.
+ A_0\xi_2=u\xi_1+v\xi_3,\qquad
+ A_1\xi_1=v\xi_2,\qquad A_1\xi_3=u\xi_2 .
 \end{equation}
-For example, the matrix of $(P_1^++P_2^++P_3^+)T$
-on the ordered vectors $(\xi_1,\xi_2,\xi_3)$ is
-\[
-\begin{pmatrix}
-\frac73&\frac{8+4\sqrt3}{3}&0\\
-\frac{8-4\sqrt3}{3}&\frac{11}{3}&\frac{8+4\sqrt3}{3}\\
-0&\frac{8-4\sqrt3}{3}&\frac73
-\end{pmatrix},
-\]
-from which these identities follow.
 
 \medskip
-\noindent\textit{Convergence of the products.}
-Set
-\[
-d_n=n+10,
-\qquad
-\varepsilon_n=\lambda^{-d_n},
-\qquad
-F_n=F(d_n),
-\qquad
-L_n=F_1\cdots F_n.
-\]
-Each $L_n$ is a positive scalar multiple of a group element,
-and hence
-\[
-L_nK=K,
-\qquad
-L_n^{-1}K=K.
-\]
-
-For completeness, we verify convergence in operator norm.
-Equip $V$ with the norm
-\[
-\|z\|_*=
-\|A_0z\|_\infty+\|(I-A_0)z\|_\infty,
-\]
-where $\|\cdot\|_\infty$ is the maximum norm in the simple-root
-coordinates. Since $A_0$ is a projection,
-\[
-\|A_0\|_*\le1,
-\qquad
-\|I-A_0\|_*\le1.
-\]
-Write
-\[
-F_n=A_0+R_n,
-\qquad
-\delta_n=\|R_n\|_*.
-\]
-
-The explicit matrices above give the elementary bounds
-\[
-\|A_0\|_\infty<6,
-\qquad
-\|A_j\|_\infty<8
-\quad(1\le j\le4).
-\]
-Consequently,
-\[
-\|z\|_\infty\le\|z\|_*\le13\|z\|_\infty,
-\]
-and \eqref{eq:nonexposed-factor-expansion} implies, with a
-deliberately coarse bound,
-\[
-\delta_n\le5000\varepsilon_n.
-\]
-In particular,
+\noindent\textit{Products and tails.}
+Set $d_n=n+10$, $\varepsilon_n=\lambda^{-d_n}$, $F_n=F(d_n)$,
+$L_0=I$ and $L_n=F_1\cdots F_n$. Every $L_n$ is invertible
+and maps $K$ onto itself as a positive multiple of a group element.
+Choose an auxiliary inner product making $\ker A_0$ orthogonal to
+$\operatorname{im}A_0$. In the induced operator norm $\|A_0\|=1$,
+so \eqref{eq:nonexposed-factor-expansion} gives
 \begin{equation}\label{eq:nonexposed-small-perturbation}
-S:=\sum_{n\ge1}\delta_n
-\le
-\frac{5000\lambda^{-11}}{1-\lambda^{-1}}
-<10^{-8}.
+ \delta_n:=\|F_n-A_0\|=O(\varepsilon_n),\qquad
+ \|L_n\|\le\prod_{j\ge1}(1+\delta_j)<\infty .
 \end{equation}
-
-We have the uniform bound
+Since $A_0$ is a projection,
 \[
-\|L_n\|_*
-\le
-\prod_{j=1}^{n}(1+\delta_j)
-\le e^S.
+ \begin{aligned}
+ L_n(I-A_0)&=L_{n-1}(F_n-A_0)(I-A_0)=O(\delta_n),\\
+ L_{n+1}-L_n&=L_n(F_{n+1}-A_0)-L_n(I-A_0)
+                 =O(\delta_{n+1}+\delta_n).
+ \end{aligned}
 \]
-Also,
-\[
-L_n(I-A_0)=L_{n-1}R_n(I-A_0),
-\]
-so
-\[
-\|L_n(I-A_0)\|_*\le e^S\delta_n.
-\]
-It follows that
-\[
-\begin{aligned}
-L_{n+1}-L_n
-&=L_nR_{n+1}-L_n(I-A_0),\\
-\|L_{n+1}-L_n\|_*
-&\le e^S(\delta_{n+1}+\delta_n).
-\end{aligned}
-\]
-Thus $(L_n)$ converges to an operator $L$.
-The preceding estimate also yields
-\[
-L(I-A_0)=0,
-\qquad\text{hence}\qquad
-L=LA_0.
-\]
-
-Comparing the products $F_1\cdots F_n$ and $A_0^n=A_0$
-by telescoping gives
-\[
-\|L-A_0\|_*\le e^S-1<1.
-\]
-Therefore $L$ is injective on $\operatorname{im}A_0$.
-Together with $L=LA_0$, this proves
-\[
-\operatorname{rank}L=2.
-\]
-
-Applying the same argument to each tail gives operators
-\[
-Q_n=\lim_{m\to\infty}F_{n+1}\cdots F_m
-\]
-such that
+The increments are summable, hence $L_n\to L$ and $L=LA_0$.
+The same argument applies to each tail, giving
 \begin{equation}\label{eq:nonexposed-tail}
-L=L_nQ_n,
-\qquad
-Q_n\longrightarrow A_0.
+ Q_n=\lim_{m\to\infty}F_{n+1}\cdots F_m,\qquad
+ L=L_n Q_n,\qquad Q_n\longrightarrow A_0 .
 \end{equation}
+Indeed, expanding the finite tail as a product of $A_0+(F_j-A_0)$
+gives the constant term $A_0^{m-n}=A_0$ for $m>n$. The other terms
+have total norm at most $\prod_{j>n}(1+\delta_j)-1$, which tends
+to zero. Thus for large $n$, $Q_n$ is injective on
+$\operatorname{im}A_0$, where it differs from the identity by
+less than one in norm. Since $L_n$ is invertible, $L$ is injective
+on this plane as well. Together with $L=LA_0$ this gives rank two.
 
 \medskip
-\noindent\textit{The two limiting extreme rays.}
-Put
+\noindent\textit{The limiting extreme rays.}
+The vectors $X=L\xi_1$ and $Y=L\xi_3$ are independent and lie in $K$.
+Their normalizations $x=\widehat X$, $y=\widehat Y$ belong to $E$
+by closedness and invariance under the normalized action.
+If $X=U+V'$ in $K$, then
 \[
-X=L\xi_1,
-\qquad
-Y=L\xi_3,
-\qquad
-x=\widehat X,
-\qquad
-y=\widehat Y.
+ L_n^{-1}U+L_n^{-1}V'=Q_n\xi_1\longrightarrow\xi_1 .
 \]
-The vectors $X,Y$ belong to $K$, are nonzero, and are linearly
-independent. In particular, $h(X),h(Y)>0$.
-Since normalized group actions preserve $E$,
-\[
-\widehat{L_n\xi_1},\widehat{L_n\xi_3}\in E.
-\]
-Passing to the limit gives $x,y\in E$, with $x\ne y$.
-
-We show that $X$ generates an extreme ray of $K$.
-Suppose
-\[
-X=A+B,
-\qquad A,B\in K.
-\]
-For every $n$, put
-\[
-A_n=L_n^{-1}A,
-\qquad
-B_n=L_n^{-1}B.
-\]
-These vectors belong to $K$, and
-\[
-A_n+B_n=L_n^{-1}X=Q_n\xi_1\longrightarrow\xi_1.
-\]
-Because $K$ is contained in the nonnegative coordinate cone,
-both sequences $(A_n)$ and $(B_n)$ are bounded.
-After passing to a subsequence, write
-\[
-A_n\longrightarrow A_\infty,
-\qquad
-B_n\longrightarrow B_\infty.
-\]
-Then
-\[
-A_\infty,B_\infty\in K,
-\qquad
-A_\infty+B_\infty=\xi_1.
-\]
-Since $\xi_1$ generates an extreme ray,
-$A_\infty=t\xi_1$ for some $t\ge0$.
-Therefore
-\[
-A=L_nA_n\longrightarrow L(t\xi_1)=tX.
-\]
-Thus every decomposition of $X$ in $K$ is along its ray.
-The same argument applies to $Y$, and hence
+Both summands lie in $K$ and are coordinatewise nonnegative, hence
+bounded. Pass to a common convergent subsequence. The limits lie in
+$K$ and sum to $\xi_1$, so both are nonnegative multiples of $\xi_1$.
+Applying $L_n$ back along this subsequence and using $L_n\to L$ shows
+that $U,V'$ are multiples of $X$. The same argument with $\xi_3$
+proves extremality for $Y$. Intersecting these rays with $h=1$ gives
 \begin{equation}\label{eq:nonexposed-extremality}
-x,y\in E_{\mathrm{ext}}(\Phi).
+ x,y\in E_{\mathrm{ext}}(\Phi).
 \end{equation}
 
 \medskip
-\noindent\textit{The supporting hyperplanes cannot separate the endpoints.}
-Set
-\[
-X_n=L_n\xi_1,
-\qquad
-Y_n=L_n\xi_3,
-\qquad
-Z=L\xi_2.
-\]
-Since $L=LA_0$, equation
-\eqref{eq:nonexposed-transitions} gives
+\noindent\textit{Supporting hyperplanes.}
+By $L=LA_0$ and \eqref{eq:nonexposed-transitions},
 \begin{equation}\label{eq:nonexposed-mixed-direction}
-Z=uX+vY.
+ L\xi_2=uX+vY .
 \end{equation}
-
-Using \eqref{eq:nonexposed-factor-expansion} and
-\eqref{eq:nonexposed-transitions}, together with the uniform
-boundedness of $L_n$, we obtain
-\[
-X_{n+1}-X_n
-=
-v\varepsilon_{n+1}L_n\xi_2
-+O(\varepsilon_{n+1}^2).
-\]
-Put
-\[
-t_n=\sum_{k>n}\varepsilon_k.
-\]
-Since $L_n\xi_2\to Z$ and
-$\sum_{k>n}\varepsilon_k^2=o(t_n)$, summing the preceding
-identity gives
-\[
-X-X_n=vt_nZ+o(t_n).
-\]
-By \eqref{eq:nonexposed-mixed-direction},
-\[
-X_n=(1-uvt_n)X-v^2t_nY+o(t_n).
-\]
-After normalization, this becomes
+Let $f$ be linear, nonnegative on $K$, with $f(X)=0$.
+The first-order term of \eqref{eq:nonexposed-factor-expansion}
+and the boundedness of $L_n$ yield
 \begin{equation}\label{eq:nonexposed-tangent-x}
-\widehat{X_n}
-=
-x+
-v^2\frac{h(Y)}{h(X)}t_n(x-y)
-+o(t_n).
+ \frac{f(L_{n+1}\xi_1)-f(L_n\xi_1)}{\varepsilon_{n+1}}
+ =v f(L_n\xi_2)+O(\varepsilon_{n+1})
+ \longrightarrow v^2 f(Y).
 \end{equation}
+If $f(Y)>0$, the nonnegative sequence $f(L_n\xi_1)$ would be
+eventually strictly increasing while tending to zero. Thus $f(Y)=0$.
+Conversely, when $f(Y)=0$, the corresponding difference quotient
+for $\xi_3$ tends to $u^2 f(X)$, forcing $f(X)=0$.
 
-Let $\ell$ be any linear functional attaining its maximum
-over $C$ at $x$.
-As $\widehat{X_n}\in E\subseteq C$,
-\[
-\ell(\widehat{X_n})-\ell(x)\le0.
-\]
-Divide \eqref{eq:nonexposed-tangent-x}, after applying $\ell$,
-by $t_n$ and let $n\to\infty$.
-Because $v^2h(Y)/h(X)>0$, this gives
-\[
-\ell(x)\le\ell(y).
-\]
-The maximality at $x$ gives the reverse inequality, so
-\[
-\ell(x)=\ell(y).
-\]
-Since $x\ne y$, the point $x$ is not exposed.
-
-Likewise,
-\[
-Y_{n+1}-Y_n
-=
-u\varepsilon_{n+1}L_n\xi_2
-+O(\varepsilon_{n+1}^2),
-\]
-and therefore
-\[
-\widehat{Y_n}
-=
-y+
-u^2\frac{h(X)}{h(Y)}t_n(y-x)
-+o(t_n).
-\]
-The same argument shows that every linear functional attaining
-its maximum at $y$ also attains that maximum at $x$.
-Thus $y$ is not exposed either.
-
-Combining this with \eqref{eq:nonexposed-extremality} yields
-\[
-x,y\in
-E_{\mathrm{ext}}(\Phi)\setminus E_{\mathrm{exp}}(\Phi),
-\]
-as required.
+For any supporting functional $\ell$ maximizing at $x$ on $C$,
+take $f=\ell(x)h-\ell$. Then $f$ is nonnegative on $K$ and vanishes
+at $X$, hence at $Y$, so $\ell(x)=\ell(y)$. The converse holds by
+the same argument. Every supporting hyperplane at either endpoint
+therefore contains both. Since $x\ne y$, neither point is exposed.
 \end{proof}
 
 \begin{remark}
-The counterexample points are specified by the group elements
+For the sequence $d_n=n+10$ used above, put
 \[
 g_n=
 (s_1s_2)^{2(n+10)}
 (s_4s_5)^{n+10}
 (s_7s_8)^{2(n+10)}
-s_3s_6:
+s_3s_6.
 \]
-namely,
+Then
 \[
 x=\lim_{n\to\infty}
 \widehat{g_1\cdots g_n\xi_1},
@@ -3452,7 +3082,7 @@ at either limiting point to contain the other point.
 \begin{remark}
 All infinite edges in this example have Gram parameter $-2$.
 Replacing these entries by $-1$ changes the spectral
-decomposition used in the proof: the corresponding rank-two
+decomposition used in the proof because the corresponding rank-two
 blocks become affine.
 Consequently, the proposition does not answer whether
 \[
@@ -3460,6 +3090,7 @@ E_{\mathrm{exp}}(\Phi)=E_{\mathrm{ext}}(\Phi)
 \]
 holds for every standard Tits realization.
 \end{remark}
+
 \section{Facial Structure for Subsets of \texorpdfstring{$E$}{E}}
 
 Let $(\Phi,\Delta)$ be a based root system with associated
@@ -3579,7 +3210,7 @@ Write $E_I=E(\Phi_I)$ and $E_J=E(\Phi_J)$.
 Dyer--Hohlweg--Ripoll ask in \cite[Section~7.3]{DHR} whether the
 whole segment $[x,y]$ lies in $E$ for every $x\in E_I$ and $y\in E_J$.
 Equivalently, does one always have
-\begin{equation}\tag{J1}\label{join:eq:join}
+\begin{equation}\label{join:eq:join}
  E_I*E_J=\bigcup_{x\in E_I,\ y\in E_J}[x,y]\ \subseteq\ E \,?
 \end{equation}
 Here $E(\Phi_{I\cup J})=E_I\cup E_J$. This union can have overlaps
@@ -3590,109 +3221,28 @@ segment is a single point and adds nothing to the facial intersection.
 \par\medskip
 \noindent\textbf{Status.} \(\checkmark\) The unrestricted inclusion
 fails by Proposition~\ref{prop:counterexample-convE-Q}.
-Theorem~\ref{thm:orthogonal-parabolic-join} proves the inclusion
-unless both irreducible factors are strict dihedral systems.
-For that pair, Theorem~\ref{join:thm:ratios} gives the full join
+Apply Theorem~\ref{thm:orthogonal-parabolic-join} to each
+pair of infinite irreducible components. The inclusion follows
+unless some pair consists of two strict dihedral systems.
+For such a pair, Theorem~\ref{join:thm:ratios} gives the full join
 when the logarithms of the expansion rates have irrational ratio.
-For commensurable rates, Corollary~\ref{join:cor:phase} and Proposition~\ref{join:prop:connected}
-give exact criteria. Theorems~\ref{join:thm:threshold}
-and~\ref{join:thm:arithmetic} give finite tests for two rank-five
-families.
+For commensurable rates we give two exact criteria and finite
+tests for two families of rank five.
 
 \par\medskip
-\noindent\textbf{Previous work.}
-Fu--Reeves--Xu prove that the convex hull of the limit roots of
-mutually orthogonal irreducible affine standard parabolic subgroups
-lies in $E$ \cite[Proposition~5.30]{FRX2026}. We give a common
-argument for the affine and mixed cases and then treat two
-indefinite factors.
+\noindent\textbf{Previous work and verified progress.}
+The affine case is due to Fu--Reeves--Xu
+\cite[Proposition~5.30]{FRX2026}. Theorem~\ref{thm:orthogonal-parabolic-join}
+settles the mixed case and the case of two indefinite factors
+with at least one of rank three or greater.
 
-Throughout this subsection we use a finite-rank symmetric based
-root system with positively independent simple roots of norm one.
-Let $h$ be a linear height strictly positive on the nonzero positive
-cone and write $\widehat v=v/h(v)$ for $h(v)>0$.
-Call a dihedral pair \emph{strict} if its simple pairing is below $-1$.
-
-\begin{theorem}\label{thm:orthogonal-parabolic-join}
-Let $\Phi$ be irreducible. Suppose $I,J\subseteq S$ determine
-infinite irreducible standard parabolic subsystems satisfying
-$B(V_I,V_J)=0$. If they are not both strict dihedral systems, then
-\[
-                      E_I*E_J\subseteq E .
-\]
-For two strict dihedral systems this inclusion can fail, even in
-rank five with $I\cup J$ facial.
-\end{theorem}
-
-\begin{remark}\label{rem:meaning-of-exception}
-The exceptional configuration permits both outcomes. A pairing of
-$-1$ gives an affine dihedral system, covered by the positive assertion.
-For reducible sides, joins distribute over the unions of the component
-limit sets, so the test is applied to each pair of infinite irreducible
-components, one from each side. The total rank of a reducible side
-alone is insufficient.
-\end{remark}
-
-\begin{lemma}\label{lem:connecting-root}
-For any two orthogonal irreducible factors $I,J$ as in
-Theorem~\ref{thm:orthogonal-parabolic-join}, there is a positive root
-$\rho\in\Phi_{S\setminus(I\cup J)}$ pairing nonpositively with every
-simple root in $I\cup J$ and strictly negatively with at least one in
-each side. Moreover, $w\rho\in\Phi^+$ for every $w\in W_{I\cup J}$.
-\end{lemma}
-\begin{proof}
-A shortest path in the ordinary Coxeter diagram from $I$ to $J$ has at
-least one internal vertex. All internal vertices are outside $I\cup J$.
-Start with the first internal simple root and reflect successively in the
-remaining internal vertices. Each new pairing is negative, so this yields
-a positive linear combination of all the internal roots. The first and
-last edges give the strict inequalities. The construction uses a chosen
-positive expression and works even when $\Pi$ is dependent.
-
-For a reduced expression $w=s_1\cdots s_l$ in $W_{I\cup J}$,
-\[
- w\rho-\rho=-2\sum_{j=1}^l B(\rho,\alpha_{s_j})
-                       s_1\cdots s_{j-1}\alpha_{s_j}.
-\]
-The prefix roots are positive and each scalar coefficient is
-nonnegative. Adding $\rho$ proves the assertion.
-\end{proof}
-
-\begin{lemma}\label{lem:one-segment-suffices}
-For the same factors, if $[x,y]\subseteq E$ for one pair $x\in E_I$ and $y\in E_J$,
-then $E_I*E_J\subseteq E$.
-\end{lemma}
-\begin{proof}
-The two parabolic groups fix the opposite spans pointwise. The projective
-action takes a segment onto the segment of the images, and the two
-endpoint orbits are independently dense by
-\cite[Proposition~2.7 and Theorem~3.1(b)]{DHR}. Given $x'\in E_I$ and
-$y'\in E_J$, take $u_n\in W_I$ and $v_n\in W_J$ such that
-$u_n\cdot x\to x'$ and $v_n\cdot y\to y'$. For each $t\in[0,1]$,
-\[
- (1-t)(u_n\cdot x)+t(v_n\cdot y)\in (u_nv_n)\cdot[x,y]\subseteq E.
-\]
-Closedness gives $(1-t)x'+ty'\in E$.
-\end{proof}
-
-% Lettered results and local equation tags keep the existing numbering
-% in Sections 3.2--3.5 unchanged.
-\theoremstyle{plain}
-\newtheorem{jointhm}{Theorem}
-\renewcommand{\thejointhm}{\thetheorem\Alph{jointhm}}
-\newtheorem{joinlem}[jointhm]{Lemma}
-\newtheorem{joinprop}[jointhm]{Proposition}
-\newtheorem{joincor}[jointhm]{Corollary}
-\theoremstyle{remark}
-
-\medskip
-\noindent\emph{An exact criterion using real roots.}
-Suppose first that both factors are indefinite. By
-\cite[Proposition~6.4]{DHR} each contains a spanning generic
-universal based root subsystem.
-Choose a strict dihedral reflection subsystem in each of the two factors,
-with positive simple roots $a_i,b_i$ and $-B(a_i,b_i)=c_i>1$.
-Index the factors by $i=1,2$ in the order $I,J$. Put
+For the rest of this subsection the ambient system is irreducible,
+of finite rank, with positively independent simple roots of norm one.
+Both $I,J$ are orthogonal strict dihedral standard pairs.
+Use a height $h$ strictly positive on the nonzero positive cone.
+Recall the notation of Theorem~\ref{join:thm:ratios}, taking
+$a_i,b_i$ to be the two simple roots of each pair in the order
+$I,J$, with $c_i=-B(a_i,b_i)>1$. Thus
 \[
  g_i=s_{a_i}s_{b_i},\qquad L_i=c_i+\sqrt{c_i^2-1},\qquad
  \lambda_i=L_i^2,
@@ -3700,9 +3250,9 @@ Index the factors by $i=1,2$ in the order $I,J$. Put
 \[
  x_i=\widehat{L_i a_i+b_i},\quad p_i=\widehat{a_i+L_i b_i}.
 \]
-The dihedral calculation in \cite[Example~2.1]{HLR} gives $g_ix_i=\lambda_i x_i$ and
-$g_ip_i=\lambda_i^{-1}p_i$. Both endpoints are limit roots.
-Write $\kappa_i=-B(x_i,p_i)>0$ and define
+Write $\kappa_i=-B(x_i,p_i)>0$, let $U=\operatorname{span}\{x_1,x_2\}$
+and write $P$ for the projection denoted by $\mathcal{P}$ there.
+In particular
 \[
  A_i(v)=-B(v,p_i)/\kappa_i,\qquad
  P v=A_1(v)x_1+A_2(v)x_2,
@@ -3710,57 +3260,7 @@ Write $\kappa_i=-B(x_i,p_i)>0$ and define
 \[
  K=\{r>0:\widehat{r x_1+x_2}\in E\}.
 \]
-The two planes are orthogonal and nondegenerate, even if the ambient
-form has a radical. Thus $P$ is the projection onto
-$U=\operatorname{span}\{x_1,x_2\}$ along the two repelling lines and the common
-orthogonal complement of the planes.
-
-\begin{jointhm}[Root ratios]\label{join:thm:ratios}
-With these choices,
-\begin{equation}\tag{J2}\label{join:eq:ratios}
- K=\operatorname{cl}_{(0,\infty)}
- \left\{\frac{A_1(\beta)}{A_2(\beta)}:
-       \beta\in\Phi,\ A_1(\beta)>0,\ A_2(\beta)>0\right\}.
-\end{equation}
-One may replace $\Phi$ on the right by the signed orbit
-$\pm W\alpha$ of any fixed simple root $\alpha$.
-The join holds exactly when $K=(0,\infty)$.
-If $\log\lambda_1/\log\lambda_2$ is irrational, the join always holds.
-\end{jointhm}
-\begin{proof}
-There exist $m_j,n_j\to\infty$ with
-$\lambda_1^{m_j}/\lambda_2^{n_j}\to1$. For a rational logarithmic
-ratio take common powers. Otherwise use recurrence modulo one of
-$m\log\lambda_1/\log\lambda_2$. On $x_1,x_2$ the rescaled operators below have eigenvalues
-$\lambda_1^{m_j}/\lambda_2^{n_j}$ and $1$. Their restrictions to
-the repelling lines and the common orthogonal complement tend to zero.
-Consequently
-\begin{equation}\tag{J3}\label{join:eq:project}
- \lambda_2^{-n_j}g_1^{m_j}g_2^{n_j}\longrightarrow P .
-\end{equation}
-For a root on the right of \eqref{join:eq:ratios}, the resulting roots
-have heights tending to $+\infty$, and hence infinitely many distinct
-positive roots occur. Their normalized limit is $\widehat{P\beta}$.
-Conversely, approximate each point of $E$ on the open segment by
-normalized roots from the chosen signed orbit, using
-\cite[Theorem~3.1(c)]{DHR}. Both coefficients are positive at the
-target and their ratio is continuous there. This proves the equality.
-The same operator limit, by closedness and invariance, sends $z\in E$
-to $\widehat{Pz}\in E$ whenever $h(Pz)>0$.
-
-Lemma~\ref{lem:one-segment-suffices} gives the assertion about the join. The set $K$
-is nonempty. By \cite[Theorem~6.12(b)]{DHR}
-and $B(E,E)\le0$, a point $z\in E$ pairs strictly negatively with
-both $p_i$. The two hyperplanes are proper on $\operatorname{aff}(E)$ since
-$B(x_i,p_i)<0$. The ambient system is indefinite, as an irreducible
-affine system has only finite proper standard parabolics.
-Now use \eqref{join:eq:project}. Finally $K$ is closed in $(0,\infty)$
-and invariant under $\lambda_1^\Z\lambda_2^\Z$, since each $g_i$
-fixes the opposite block. In the irrational case this subgroup is
-dense, proving the claim.
-\end{proof}
-
-\begin{joincor}[Commensurable rates]\label{join:cor:phase}
+\begin{corollary}[Commensurable rates]\label{join:cor:phase}
 Suppose $\lambda_i=Q^{e_i}$ with $Q>1$ and coprime positive integers
 $e_1,e_2$. Fix $\alpha\in\Pi$. For $\beta=\pm w\alpha$ with $\ell(w)\le N$
 and both coefficients positive, form the finite set
@@ -3774,7 +3274,7 @@ or one point. Then
  \boxed{\quad E_I*E_J\subseteq E\quad\Longleftrightarrow\quad
                     \lim_{N\to\infty}\Delta_N=0.\quad}
 \]
-\end{joincor}
+\end{corollary}
 \begin{proof}
 B\'ezout's identity gives $Q^\Z K=K$. The union of the phase sets is dense on the
 circle precisely when the nested finite sets have largest gap tending
@@ -3792,90 +3292,9 @@ the ratios by a common positive factor. All pairings of the resulting
 vectors with $w\alpha$ follow from the reflection formula in the free
 coefficient space, also for dependent realizations.
 
-\begin{proof}[Proof of Theorem~\ref{thm:orthogonal-parabolic-join}]
-\emph{At least one factor is affine.}
-Interchange $I$ and $J$ if necessary so that $\Phi_I$ is affine.
-Use $\rho$ from Lemma~\ref{lem:connecting-root}. Choose an infinite
-dihedral subsystem of $\Phi_I$ with positive simple roots $a,b$ with $B(a,b)=-1$. They exist by
-\cite[Theorem~4.2]{HLR} and positive semidefiniteness. Then
-$a+b$ spans the positive null ray of the irreducible affine block.
-Writing $\delta=\widehat{a+b}$, we have $B(\rho,\delta)<0$ and
-\[
- a_n=(s_as_b)^n a=a+2n(a+b)=a+n\ell\delta,\qquad \ell>0 .
-\]
-Choose $y\in E_J$ with $B(\rho,y)<0$. For an affine factor take its
-positive null ray. Otherwise use a spanning generic universal
-subsystem from \cite[Proposition~6.4]{DHR}. At least one of its
-positive simple roots pairs negatively with $\rho$. Either dihedral
-endpoint for this root and a second one has the desired property.
-Take positive roots $\beta_m$ of the second factor with
-$\widehat{\beta_m}\to y$. Then $h(\beta_m)\to\infty$ since
-$h(\beta_m)^{-2}=B(\widehat{\beta_m},\widehat{\beta_m})\to0$.
-Orthogonality gives
-\[
- \begin{split}
- s_{a_n}s_{\beta_m}\rho
- &=\rho+C n^2\delta+O(n)+D_m\widehat{\beta_m},\\
- C&=-2\ell^2 B(\rho,\delta)>0,\\
- D_m&=-2h(\beta_m)^2B(\rho,\widehat{\beta_m})\longrightarrow+\infty .
- \end{split}
-\]
-For any $r>0$, take $n\sim\sqrt{rD_m/C}$. The height tends to
-$+\infty$, so $\widehat{r\delta+y}\in E$. Lemma~\ref{lem:one-segment-suffices} finishes
-the affine case.
-
-\smallskip
-\noindent\emph{Both factors are indefinite.}
-Suppose one factor, say $I$, has rank at least
-three. Choose the two dihedral pairs as above, with a third positive
-root $u$ in the first universal subsystem pairing below $-1$ with
-$a_1,b_1$. Such a triple exists by \cite[Proposition~6.4]{DHR}.
-Indeed each normalized simple root is a vertex of the convex hull
-of the normalized simple roots, by pairing with itself. Three or
-more vertices require a span of dimension at least three.
-
-Write $g=g_1$, $\lambda=\lambda_1$, $x=x_1$, $p=p_1$ and
-$A=A_1$. For $v\in W_I$ with $c=A(vx)>0$,
-\[
-                  cK\subseteq K .
-\]
-To see this, apply $v$ to $\widehat{r x+x_2}$ and then use
-\eqref{join:eq:project}. In fact $v$ fixes the second plane pointwise and
-$P v(r x+x_2)=rcx+x_2$. Also $c^{-1}K\subseteq K$. Choose
-$m_j\to\infty$ and $n_j\in\Z$ with $c^{m_j}\lambda^{-n_j}\to1$
-by recurrence modulo $\log\lambda$. Apply closedness to
-$c^{m_j-1}\lambda^{-n_j}K\subseteq K$ pointwise.
-
-Write $u=A(u)x+A_-(u)p+u_0$ with $u_0\perp x,p$.
-Both coefficients are positive since $B(u,x),B(u,p)<0$. Put $d_0=\kappa_1A(u)A_-(u)>0$.
-The identity $B(u,u)=1$ and two applications of the reflection
-formula give
-\[
- \begin{aligned}
- B(u,g^j u)&=1+2d_0-d_0(\lambda^j+\lambda^{-j}),\\
- c_j=A(g^{-j}s_u g^j s_u x)
- &=1+4d_0-4d_0\lambda^{-j}B(u,g^j u)\\
- &=\bigl(1+2d_0(1-\lambda^{-j})\bigr)^2 .
- \end{aligned}
-\]
-Thus $c_{j+1}/c_j>1$ tends to one. The nonempty closed set
-$\log K$ is invariant under integer multiples of each
-$\log(c_{j+1}/c_j)$. Rounding to these arbitrarily small positive
-steps gives $\log K=\R$. Theorem~\ref{join:thm:ratios} now gives the full join.
-
-\smallskip
-\noindent\emph{The counterexample.}
-In Proposition~\ref{prop:counterexample-convE-Q} take $I=\{1,2\}$
-and $J=\{3,4\}$. The blocks are orthogonal, with both internal
-pairings equal to $-2$. The fifth coordinate cuts out the face on
-$I\cup J$. That proposition gives $x\in E_I$ and $y\in E_J$ with
-$(x+2y)/3\notin E$, proving the negative assertion.
-\end{proof}
-
 \medskip
 \noindent\emph{The geometry of the exceptional pair.}
-For the remainder of this subsection assume that $I$ and $J$ themselves are strict dihedral pairs. Take the
-two roots in each pair to be the standard simple roots, and put
+Put
 \[
  \Omega=E\setminus (V_I+V_J)^\perp .
 \]
@@ -3884,13 +3303,13 @@ appropriate part of the limit set. Merely finding a nondegenerate
 subsegment on an edge of the join would leave open the possibility
 of gaps elsewhere on that edge.
 
-\begin{joinprop}\label{join:prop:connected}
+\begin{proposition}\label{join:prop:connected}
 The inclusion \eqref{join:eq:join} holds if and only if $x_1$ and $x_2$
 lie in the same connected component of $\Omega$. If the common
 perpendicular set of simple roots outside $I\cup J$ is spherical,
 then $\Omega=E$. This last condition is automatic in ranks five and
 six.
-\end{joinprop}
+\end{proposition}
 \begin{proof}
 Write $a_+,a_-$ for $-B(-,p_1)/\kappa_1,-B(-,x_1)/\kappa_1$
 and similarly $b_+,b_-$ for the second pair. These functions are
@@ -3926,82 +3345,23 @@ irreducibility. At most one common perpendicular vertex remains.
 
 \medskip
 \noindent\emph{A sharp threshold in rank five.}
-Work in a simple basis $\alpha_1,\ldots,\alpha_5$ and use coordinate-sum
-height. The Gram matrix is
-\begin{equation}\tag{J4}\label{join:eq:gram}
- G(c_1,c_2,d)=
- \begin{pmatrix}
- 1&-c_1&0&0&-d\\
- -c_1&1&0&0&-d\\
- 0&0&1&-c_2&-d\\
- 0&0&-c_2&1&-d\\
- -d&-d&-d&-d&1
- \end{pmatrix},\qquad c_1,c_2>1,\quad d\ge1 .
-\end{equation}
-Take $I=\{1,2\}$ and $J=\{3,4\}$. The fifth coordinate cuts out the
-face on $I\cup J$. Each diagonal block of size two has signature
-$(1,1)$. The final Schur complement is
-\[ 1+\frac{2d^2}{c_1-1}+\frac{2d^2}{c_2-1}>0 .\]
-Hence the signature is $(3,2)$.
-With $L_i=c_i+\sqrt{c_i^2-1}$ as above, put $H=d+\sqrt{d^2-1}$.
-Now $\kappa_i=c_i-1$. We shall also use the unscaled pairings
-$U_{i,+}=-B(-,p_i)$ and $U_{i,-}=-B(-,x_i)$.
-
-\begin{joinlem}[Bound on all root ratios]\label{join:lem:bound}
-Let $T=\max(L_1,L_2)$ and $M=1+(T-1)/(1+H^2)$. For every root
-with both $U_{1,+}$ and $U_{2,+}$ positive,
-\begin{equation}\tag{J5}\label{join:eq:band}
- \frac{U_{1,+}}{U_{2,+}}\ \in\
-        \bigcup_{m,n\in\Z} L_1^m L_2^n [M^{-1},M].
-\end{equation}
-\end{joinlem}
-\begin{proof}
-We can first change the sign of the root to make it positive, without
-changing the ratio. In its $W_{I\cup J}$-orbit choose a positive root
-$v=\sum_{j=1}^4 v_j\alpha_j+D\alpha_5$ of minimum height. Such a
-minimum exists by \cite[Corollary~2.11]{HLR}. The first four simple
-roots have orbits with one of the pairings zero, and so are excluded.
-Consequently each $s_i v$ for $i\le4$ is positive, and
-$B(v,\alpha_i)\le0$ by minimality. With $S=\sum_{j=1}^4 v_j$ this gives
+Return to $G(c_1,c_2,d)$ in \eqref{join:eq:gram}, with
+$I=\{1,2\}$, $J=\{3,4\}$ and coordinate-sum height. Here
+$\kappa_i=c_i-1$. As in Lemma~\ref{join:lem:bound} write
 \[
- 1=B(v,v)\le D(D-dS),\qquad
- 1=B(v,v)\le D^2-2dDS+S^2 .
+ H=d+\sqrt{d^2-1},\qquad T=\max(L_1,L_2),\qquad
+ M=1+\frac{T-1}{1+H^2},
 \]
-The second bound uses the signs of the off-diagonal entries.
-Thus $D>0$, $S/D<1/d$ and the quadratic inequality gives $S/D<1/H$.
-
-The opposite endpoints in the first plane give
-\[
- U_{1,+}(v)=dD+\tfrac12(L_1-1)v_1-\tfrac12(1-L_1^{-1})v_2 .
-\]
-Exchange the coordinates for $U_{1,-}$, and use $3,4,L_2$ for the
-second plane. All four pairings are positive. After dividing by $D$,
-each ratio $U_{1,\pm}/U_{2,\pm}$ is linear-fractional with positive
-denominator on the simplex $\sum v_j/D\le1/H$, $v_j\ge0$.
-Its extrema are attained at vertices, since a ratio at a convex
-combination is a weighted average of the vertex ratios. The upper
-bound is
-\[
- \max\left\{1+\frac{T-1}{2dH},
-                \left(1-\frac{1-T^{-1}}{2dH}\right)^{-1}\right\}
- =1+\frac{T-1}{1+H^2}=M .
-\]
-Indeed $2dH=1+H^2$, and multiplying the first term by the denominator
-of the second gives at least one. Interchanging the two blocks bounds
-the reciprocal. Each reflection in a block exchanges its two
-functionals with factors $L_i$ and $L_i^{-1}$ and fixes those in the
-other block. Transporting back proves \eqref{join:eq:band}.
-\end{proof}
-
-\begin{jointhm}[Equal internal pairings]\label{join:thm:threshold}
+and use $U_{i,+}(v)=-B(v,p_i)$ and $U_{i,-}(v)=-B(v,x_i)$.
+\begin{theorem}[Equal internal pairings]\label{join:thm:threshold}
 Take $c_1=c_2=c>1$. If $d\ge3/(2\sqrt2)$ or $c\ge17/8$, then
-\begin{equation}\tag{J6}\label{join:eq:threshold}
+\begin{equation}\label{join:eq:threshold}
  \boxed{\quad E_I*E_J\subseteq E
        \quad\Longleftrightarrow\quad c\ge8d^4-8d^2+1 .\quad}
 \end{equation}
 The forward implication holds for all $d\ge1$. In particular, with
 $d=2$ the exact threshold is $c=97$, including equality.
-\end{jointhm}
+\end{theorem}
 \begin{proof}
 Write $L=L_1=L_2$, so $M=(L+H^2)/(1+H^2)$.
 Since the $\kappa_i$ agree, ratios of the $U_{i,+}$ are the slopes
@@ -4041,7 +3401,7 @@ For $H=1$ use $h_n=n+1$.
 
 Put $u=h_n$, $v=h_{n+1}$ and $z_n=1+k h_{n-1}/h_n$.
 In the basis $x_1,x_2$ of $U$, the map $P s_{\beta_n}|_U$ is
-\begin{equation}\tag{J7}\label{join:eq:matrix}
+\begin{equation}\label{join:eq:matrix}
  M_n=\mathrm{Id}+
  \begin{pmatrix}z_n\\1\end{pmatrix}
  \begin{pmatrix}u(u+kv)/k^2&Lu^2/k^2\end{pmatrix}.
@@ -4068,7 +3428,7 @@ Using $u^2-2duv+v^2=1$ to subtract the adjacent endpoints gives
  {(u+kv)(k^2+Lv^2)} .
 \]
 As $v/u\le2d$, consecutive intervals overlap or touch provided
-\begin{equation}\tag{J8}\label{join:eq:overlap}
+\begin{equation}\label{join:eq:overlap}
  k(1+k^2/L)\ge2d .
 \end{equation}
 For fixed $d$ the left side increases with $L>1$, since both
@@ -4125,7 +3485,7 @@ rate, the marked diagram, the rank, or the signature.
 We use the same family \eqref{join:eq:gram} with unequal internal pairings.
 Its behaviour can depend on a rational relation between two logarithms.
 
-\begin{jointhm}\label{join:thm:arithmetic}
+\begin{theorem}\label{join:thm:arithmetic}
 Assume $d\ge\max(c_1,c_2)>1$, both $c_i$ are rational and at least
 one $2c_i$ is an integer. Then
 \[
@@ -4135,7 +3495,7 @@ one $2c_i$ is an integer. Then
 \]
 If both $2c_i$ are integers, failure is equivalent to
 $(c_1^2-1)(c_2^2-1)$ being a square in $\mathbb{Q}$.
-\end{jointhm}
+\end{theorem}
 \begin{proof}
 Only the rational logarithmic ratio needs attention, by
 Theorem~\ref{join:thm:ratios}. Suppose $2c_1$ is integral, relabelling if
@@ -4173,7 +3533,7 @@ the rational square condition, by writing them as
 $\mathbb{Q}(\sqrt{c_i^2-1})$.
 \end{proof}
 
-\begin{joincor}\label{join:cor:pell}
+\begin{corollary}\label{join:cor:pell}
 On the line $G(2,b,b)$, for rational $b\ge2$ the full join fails
 exactly at the terms
 \[
@@ -4182,7 +3542,7 @@ exactly at the terms
 Moreover, on real Gram data the join property cannot be characterized
 by any fixed finite Boolean combination of polynomial equalities and
 inequalities, even in rank five with a fixed marked diagram.
-\end{joincor}
+\end{corollary}
 \begin{proof}
 Write $L=2+\sqrt3$ and $N=b+\sqrt{b^2-1}$.
 For rational $b$, if the logarithms are commensurable, the proof of
@@ -4214,60 +3574,46 @@ standard dihedral pairs. The preceding criteria are independent of
 Lemma~\ref{td:square}. We now use that lemma to describe the slopes
 attained even when the full join fails.
 
-\begin{joinprop}[Density of intervals]\label{join:prop:intervals}
+\begin{proposition}[Density of intervals]\label{join:prop:intervals}
 The set $K$ of attained positive slopes satisfies
 \[
                       K=\operatorname{cl}_{(0,\infty)}(\operatorname{int} K).
 \]
 Thus every attained positive slope can be approximated by interior
 points of attained intervals, even in an example with open gaps.
-\end{joinprop}
+\end{proposition}
 \begin{proof}
 By Lemma~\ref{td:square}, $K$ contains a nondegenerate compact
-interval $J_0\subset(0,\infty)$. For $w\in W$ write $M_w=Pw|_U$ in the basis $x=x_1,y=x_2$.
-Its entries are nonnegative, since $w$ takes the positive limit rays
-to positive limit rays and $B(E,E)\le0$.
-By \eqref{join:eq:project}, $M_w$ takes slopes in $K$ to attained
-slopes whenever its output has two positive coordinates.
-The slopes of $a=Pwx$ with both coordinates positive are dense in
-$K$. This follows by applying $P$ to the dense orbit of $x$
-from \cite[Theorem~3.1(b)]{DHR} near each target in the open segment.
-
-Fix such a $w$. Put $g=g_1$, $\lambda=\lambda_1$.
-If $M_w$ is nonsingular, the projective images of $J_0$ under
-$M_{wg^n}$ are nondegenerate intervals converging uniformly to the
-slope of $a$, since their two columns are $\lambda^n a$ and $Pwy$.
-
-Otherwise $Pwy=c a$ for $c\ge0$. Choose a root $\gamma$ with
-$B(y,\gamma)\ne0$ and $Pw\gamma$ independent of $a$. To justify this,
-the roots pairing nontrivially with $y$ span the simple-root space.
-Their span contains the simple roots of the second block. If a simple
-root $\alpha$ outside this span is adjacent to a simple root inside,
-some root $\beta$ pairing nontrivially with $y$ has
-$B(\alpha,\beta)\ne0$. As $B(y,\alpha)=0$, both $\beta$ and
-$s_\alpha\beta$ belong to the span, forcing $\alpha$ into it.
-Irreducibility proves the spanning assertion, and $Pw$ maps this
-space onto $U$.
-
-Set $v_n=Pwg^n\gamma$, $b_1=-2B(x,\gamma)$ and
-$b_2=-2B(y,\gamma)\ne0$. The columns of $M_{wg^ns_\gamma}$ are
-$\lambda^n a+b_1v_n$ and $ca+b_2v_n$. Their determinant is
+interval $J_0\subset(0,\infty)$. Fix a root $\beta$ with
+$r=(A_1(\beta),A_2(\beta))^{\mathsf T}>0$ coordinatewise and put
+$\ell_i=-2B(x_i,\beta)$. In the basis $x_1,x_2$ the reflection gives
 \[
-          (\lambda^n b_2-cb_1)\det(a,v_n).
+ M=P s_\beta|_U=\mathrm{Id}+r\ell^{\mathsf T}.
 \]
-The second factor is affine in $\lambda^{-n}$ since the expanding
-term of $v_n$ is parallel to $a$. It is nonzero at $n=0$, so the
-determinant is nonzero for all sufficiently large $n$. Moreover
+Its entries $A_i(s_\beta x_j)$ are nonnegative since $s_\beta x_j$
+is a positive multiple of a limit root and $B(E,E)\le0$.
+The off-diagonal entries give $\ell_i\ge0$. If $\ell_i=0$, the repelling
+coefficient of $\beta$ in the $i$th plane vanishes. Hence
 \[
- \lambda^{-n}M_{wg^ns_\gamma}
-   \longrightarrow a\,\begin{pmatrix}
-        1+b_1 A_1(\gamma)& b_2 A_1(\gamma)
-                        \end{pmatrix}.
+ \beta=r_i x_i+v,\qquad v\perp\operatorname{span}\{x_i,p_i\},
+ \qquad g_i^{-n}\beta=\lambda_i^{-n}r_ix_i+v .
 \]
-The row is nonnegative by passage to the limit, and nonzero because
-$b_2\ne0$. Hence the projective images of $J_0$ again converge
-uniformly to the slope of $a$ and are nondegenerate intervals in $K$
-for large $n$. Density and closedness give the conclusion.
+The roots on the right are distinct and tend to $v$ with $B(v,v)=1$.
+After choosing a constant sign on a subsequence, their normalized
+directions would converge to a nonisotropic limit root, contradicting
+\cite[Theorem~2.7]{HLR}. Thus $\ell_i>0$.
+
+By \eqref{join:eq:project}, $M$ takes slopes in $K$ to slopes in $K$.
+Writing $d=\ell^{\mathsf T}r>0$, we have
+\[
+ \det M=1+d,\qquad M^n=\mathrm{Id}+
+          \frac{(1+d)^n-1}{d}\,r\ell^{\mathsf T}.
+\]
+The projective images of $J_0$ are nondegenerate intervals in $K$
+and converge uniformly to the slope $r_1/r_2$, since
+$\ell^{\mathsf T}(t,1)^{\mathsf T}$ is bounded away from zero on $J_0$.
+The root ratios $r_1/r_2$ are dense in $K$ by \eqref{join:eq:ratios}.
+Closedness of $K$ in $(0,\infty)$ gives the equality.
 \end{proof}
 
 \smallskip
@@ -4295,11 +3641,10 @@ question.
 Does $E_I*E_J\subseteq E$ always hold for orthogonal irreducible
 infinite standard parabolic subsystems in the standard Tits realization?
 
-
 \par\medskip
 \noindent\textbf{Status.} \(\checkmark\)
 The inclusion holds when the ambient system is irreducible, as in
-\cite[Section~7.3]{DHR}. See Corollary~\ref{cor:standard-tits-join}.
+\cite[Section~7.3]{DHR}.
 It can fail for a reducible ambient system.
 
 \par\medskip
@@ -4335,60 +3680,19 @@ Write $E_I=\{x\}$ and $E_J=\{y\}$ for their distinct singleton limit sets.
 Every root belongs to one of the two factors, so
 $E(\Phi)=\{x,y\}$, whereas $E_I*E_J=[x,y]$ is nondegenerate.
 
-\begin{remark}\label{rem:reducible-parabolic-join}
-For reducible standard parabolic subsystems, the theorem must be
-applied to pairs of irreducible components.
-
-More precisely, suppose
+\smallskip
+\noindent\emph{Reducible subsystems.}
+In an irreducible ambient system apply the theorem componentwise.
+If $I_a,J_b$ are the irreducible components, then
 \[
-\Phi_I=\bigsqcup_a\Phi_{I_a},
-\qquad
-\Phi_J=\bigsqcup_b\Phi_{J_b}.
+ E_I*E_J=\bigcup_{a,b}(E_{I_a}*E_{J_b}).
 \]
-Then
-\[
-E_I=\bigcup_a E_{I_a},
-\qquad
-E_J=\bigcup_b E_{J_b}.
-\]
-If no pair of infinite components
-$(\Phi_{I_a},\Phi_{J_b})$ consists of two non-affine rank-two
-root systems, then
-\[
-E_I*E_J
-=
-\bigcup_{a,b}(E_{I_a}*E_{J_b})
-\subseteq E.
-\]
-In particular, having total rank greater than two does not by
-itself exclude the exceptional configuration in a reducible
-subsystem.
-\end{remark}
-
-\begin{remark}\label{rem:convex-hull-isotropic-counterexample}
-In the rank-five counterexample,
-\[
-B(x,x)=B(y,y)=B(x,y)=0.
-\]
-Thus the entire segment $[x,y]$ lies in the isotropic cone
-\[
-Q=\{v\in V:B(v,v)=0\}.
-\]
-The point $z=(x+2y)/3$ therefore satisfies
-\[
-z\in\operatorname{conv}(E)\cap Q,
-\qquad z\notin E.
-\]
-Consequently,
-\[
-\operatorname{conv}(E)\cap Q\ne E
-\]
-for this irreducible based root system.
-
-This construction does not assert that $x$ and $y$ are
-accumulation points of a common dominance chain.
-\end{remark}
-
+For general realizations one must test for exceptional pairs among
+the components, even when both sides have total rank greater than two.
+Also, $B(x,y)=0$ for $x,y\in E$ gives
+$[x,y]\subseteq\operatorname{conv}(E)\cap Q$. Membership of the
+whole segment in $E$ can fail by Proposition~\ref{prop:counterexample-convE-Q}.
+That example makes no claim about a common dominance chain.
 \subsection{The proposed join formula for facial intersections}
 
 Let $\Phi_I=\bigsqcup_{k=1}^{m}\Phi_{I,k}$ be the decomposition
@@ -4402,7 +3706,6 @@ already gives a negative answer. Take $I=\{1,2,3,4\}$.
 The point $z=(x+2y)/3$ belongs to the join of the two component
 limit-root sets, but does not belong to $E(\Phi)\cap V_I$.
 
-
 \par\medskip
 \noindent\textbf{Status.} \(\checkmark\) Answered negatively in this manuscript. Its counterexample disproves the proposed join formula; this is related to the same construction used in Question~1.1.
 
@@ -4411,9 +3714,8 @@ limit-root sets, but does not belong to $E(\Phi)\cap V_I$.
 Hohlweg--Labb\'e--Ripoll give a rank-five example in which
 $E(\Phi_I)\subsetneq E(\Phi)\cap F_I$
 \cite[Example~5.8]{HLR}. That example disproves ordinary facial
-restriction, not the stronger join formula. The negative answer to the
-join formula given above uses this manuscript's different counterexample.
-These two failures should not be conflated.
+restriction. The proposed join formula fails by the different
+example in Proposition~\ref{prop:counterexample-convE-Q}.
 
 \subsection{Obstructions to facial restriction}
 How can $E(\Phi)\cap V_I$ be described exactly? Is mixing between
@@ -4423,15 +3725,10 @@ irreducible components the only obstruction to
 \par\medskip
 \noindent\textbf{Status.} Partially solved.
 The second question has a negative answer.
-Proposition~\ref{prop:irreducible-facial-counterexample} gives an
-irreducible facial subsystem $\Phi_I$ for which
-\[
- \bigl(E(\Phi)\cap\operatorname{relint}(F_I)\bigr)
-       \setminus E(\Phi_I)\ne\varnothing.
-\]
-There is only one irreducible component in this example, so mixing
-between components cannot account for the additional limit root.
-A general description of $E(\Phi)\cap V_I$ remains open here.
+The example below has a single irreducible facial component,
+yet the relative interior of its face contains an additional
+limit root. A general description of $E(\Phi)\cap V_I$ remains
+open here.
 
 \par\medskip
 \noindent\textbf{Previous work and verified progress.}
@@ -4440,29 +3737,6 @@ $E\cap Z$ through the Pos-finite condition, where $Z$ is the normalized
 \emph{unclosed} imaginary cone. This is useful for separating affine
 combinations from other limit roots, but it does not describe the entire
 intersection $E\cap V_I$.
-
-\subsection{Facial restriction for irreducible subsystems}
-
-If $\Phi_I$ is irreducible, is it always true that
-\[
-E(\Phi_I)=E(\Phi)\cap F_I?
-\]
-
-\par\medskip
-\noindent\textbf{Status.}
-\(\checkmark\) \textit{Answered negatively in this manuscript.}
-The rank-six counterexample below has an irreducible rank-five
-facial subsystem for which the equality fails, even in the
-relative interior of the face.
-
-\par\medskip
-\noindent\textbf{Previous work and verified progress.}
-This question is raised in \cite[Section~7.3]{DHR}.
-The following construction extends
-Proposition~\ref{prop:counterexample-convE-Q}.
-An additional simple root produces a sequence of roots converging
-to a point excluded from the limit-root set of the original
-irreducible subsystem.
 
 \begin{proposition}\label{prop:irreducible-facial-counterexample}
 There exists an irreducible based root system $\Phi$ of rank six
@@ -4492,195 +3766,54 @@ G=
 -1&-1&-2&-2&0&1
 \end{pmatrix}.
 \]
-Let
+Use coordinate-sum height. The first five roots span the facial
+subsystem on $I=\{1,2,3,4,5\}$ with Gram matrix $G(2,2,2)$ of
+\eqref{join:eq:gram}. Both diagrams are connected. Eliminating
+the first two dihedral blocks leaves the Schur complement
 \[
-s_i(v)=v-2B(v,\alpha_i)\alpha_i,
-\qquad
-W=\langle s_1,\ldots,s_6\rangle,
-\qquad
-\Phi=W\{\alpha_1,\ldots,\alpha_6\}.
+ \begin{pmatrix}17&12\\12&11\end{pmatrix},
 \]
-All off-diagonal entries of $G$ are zero or at most $-1$,
-so these data define a based root system.
+which is positive definite since its determinant is $43$.
+Thus the full signature is $(4,2)$ and that on $V_I$ is $(3,2)$.
 
-Put
+Let $x=x_1$ and $y=x_2$ be the endpoints in
+Proposition~\ref{prop:counterexample-convE-Q}. In the ambient system
+apply Theorem~\ref{join:thm:ratios} to the blocks $\{1,2\}$ and
+$\{3,4\}$. Here $\kappa_1=\kappa_2=1$, and the last column gives
+$A_1(\alpha_6)=1$, $A_2(\alpha_6)=2$. Hence \eqref{join:eq:ratios}
+and Proposition~\ref{prop:counterexample-convE-Q} give
 \[
-I=\{1,2,3,4,5\},
-\qquad
-h\left(\sum_{i=1}^{6}c_i\alpha_i\right)=\sum_{i=1}^{6}c_i,
-\qquad
-\widehat v=\frac{v}{h(v)}.
+ z=(x+2y)/3\in E(\Phi)\setminus E(\Phi_I).
 \]
-Since the simple roots form a basis,
-\[
-F_I=\operatorname{conv}\{\alpha_1,\ldots,\alpha_5\}
-\]
-is a face of the simple-root simplex.
-The fifth vertex is joined to each of the first four vertices,
-so $\Phi_I$ is irreducible. The sixth vertex is also joined to
-the first four vertices, so $\Phi$ is irreducible.
-
-The restriction of $G$ to $I$ is precisely the Gram matrix in
-Proposition~\ref{prop:counterexample-convE-Q}.
-Set
-\[
-\tau=2-\sqrt3,
-\qquad
-\lambda=\tau^{-2}=7+4\sqrt3,
-\]
-and define
-\[
-x_+=\frac{\alpha_1+\tau\alpha_2}{1+\tau},
-\qquad
-x_-=\frac{\tau\alpha_1+\alpha_2}{1+\tau},
-\]
-\[
-y_+=\frac{\alpha_3+\tau\alpha_4}{1+\tau},
-\qquad
-y_-=\frac{\tau\alpha_3+\alpha_4}{1+\tau}.
-\]
-The exclusion established in that proposition gives
-\begin{equation}\label{eq:facial-excluded-point}
-z:=\frac{x_++2y_+}{3}\notin E(\Phi_I).
-\end{equation}
-
-We show that $z\in E(\Phi)$.
-Let
-\[
-w=s_1s_2s_3s_4,
-\qquad
-u=\alpha_6-\alpha_1-\alpha_2-2\alpha_3-2\alpha_4.
-\]
-The blocks $\{1,2\}$ and $\{3,4\}$ are orthogonal, and direct
-calculation gives
-\[
-wx_+=\lambda x_+,
-\qquad
-wx_-=\lambda^{-1}x_-,
-\qquad
-wy_+=\lambda y_+,
-\qquad
-wy_-=\lambda^{-1}y_-.
-\]
-Also,
-\[
-B(u,\alpha_i)=0
-\qquad(1\le i\le4),
-\]
-so $wu=u$. Since
-\[
-x_++x_-=\alpha_1+\alpha_2,
-\qquad
-y_++y_-=\alpha_3+\alpha_4,
-\]
-we obtain
-\[
-\alpha_6=u+x_++x_-+2y_++2y_-.
-\]
-Consequently,
-\begin{equation}\label{eq:facial-root-iterate}
-w^n\alpha_6
-=
-u+\lambda^n(x_++2y_+)
-+\lambda^{-n}(x_-+2y_-)
-\qquad(n\ge0).
-\end{equation}
-
-Each $w^n\alpha_6$ is a positive root.
-Indeed, reflections indexed by $\{1,2,3,4\}$ leave its sixth
-coordinate unchanged, so that coordinate is always $1$.
-The root therefore cannot be negative.
-
-As $h(u)=-5$ and $h(x_\pm)=h(y_\pm)=1$,
-\[
-h(w^n\alpha_6)=3\lambda^n+3\lambda^{-n}-5.
-\]
-These heights are strictly increasing for $n\ge0$ and tend to
-infinity. Thus the roots are distinct, and
-\eqref{eq:facial-root-iterate} yields
-\[
-\widehat{w^n\alpha_6}
-=
-\frac{
-u+\lambda^n(x_++2y_+)+\lambda^{-n}(x_-+2y_-)
-}{
-3\lambda^n+3\lambda^{-n}-5
-}
-\longrightarrow z.
-\]
-Hence
-\[
-z\in E(\Phi)\cap F_I.
-\]
-Together with \eqref{eq:facial-excluded-point} and the inclusion
-\[
-E(\Phi_I)\subseteq E(\Phi)\cap F_I,
-\]
-this proves strict inclusion.
-
-To obtain a counterexample in the relative interior of $F_I$,
-observe that the first four coordinates of $z$ are positive
-and sum to $1$, whereas its fifth and sixth coordinates vanish.
-Thus
-\[
-B(z,\alpha_5)=-2,
-\qquad
-s_5z=z+4\alpha_5,
-\qquad
-h(s_5z)=5.
-\]
-Define
+Since $B(z,\alpha_5)=-2$, we obtain
 \begin{equation}\label{eq:facial-interior-counterexample}
-z^\circ:=\widehat{s_5z}
-=\frac{z+4\alpha_5}{5}.
+ z^\circ=s_5\cdot z=\frac{z+4\alpha_5}{5}
+                 \in\operatorname{relint}(F_I).
 \end{equation}
-All coordinates of $z^\circ$ indexed by $I$ are strictly positive,
-so
+Indeed, its first five coordinates are strictly positive and the
+sixth vanishes. Both limit sets are $W_I$-invariant, so $z^\circ$
+still belongs to $E(\Phi)\setminus E(\Phi_I)$. This proves both claims.
+\end{proof}
+
+\subsection{Facial restriction for irreducible subsystems}
+
+If $\Phi_I$ is irreducible, is it always true that
 \[
-z^\circ\in\operatorname{relint}(F_I).
-\]
-The normalized $W$-action preserves $E(\Phi)$, hence
-$z^\circ\in E(\Phi)$.
-If $z^\circ\in E(\Phi_I)$, normalized $W_I$-invariance would give
-\[
-\widehat{s_5z^\circ}=z\in E(\Phi_I),
-\]
-contradicting \eqref{eq:facial-excluded-point}.
-Therefore
-\[
-z^\circ\in
-\bigl(E(\Phi)\cap\operatorname{relint}(F_I)\bigr)
-\setminus E(\Phi_I).
+E(\Phi_I)=E(\Phi)\cap F_I?
 \]
 
-Finally, the signatures can be checked explicitly.
-Put
-\[
-\eta=\alpha_5-2\alpha_1-2\alpha_2-2\alpha_3-2\alpha_4.
-\]
-In the basis $(x_+,x_-,y_+,y_-,\eta,u)$, the Gram matrix is
-\[
-\begin{pmatrix}
-0&-1\\
--1&0
-\end{pmatrix}
-\oplus
-\begin{pmatrix}
-0&-1\\
--1&0
-\end{pmatrix}
-\oplus
-\begin{pmatrix}
-17&12\\
-12&11
-\end{pmatrix}.
-\]
-The last block is positive definite, since its determinant is
-$43$ and its first diagonal entry is positive.
-Thus $B$ has signature $(4,2)$.
-The first five basis vectors span $V_I$, on which the signature
-is $(3,2)$.
-\end{proof}
+\par\medskip
+\noindent\textbf{Status.}
+\(\checkmark\) \textit{Answered negatively in this manuscript.}
+Proposition~\ref{prop:irreducible-facial-counterexample} gives
+a counterexample even in the relative interior of the face.
+
+\par\medskip
+\noindent\textbf{Previous work and verified progress.}
+This question is raised in \cite[Section~7.3]{DHR}.
+The extra simple root in
+Proposition~\ref{prop:irreducible-facial-counterexample} realizes
+a ratio excluded in the rank-five subsystem.
 
 \begin{remark}
 Although the initial counterexample point $z$ has reducible
@@ -4816,117 +3949,135 @@ classification of all orbit closures in arbitrary signature.
 
 \section{Ergodic Theory for the \texorpdfstring{$W$}{W}-Action on \texorpdfstring{$E$}{E}}
 
-A classical problem in the ergodic theory of discrete
-groups is to determine whether a group acting on its
-limit set admits an invariant measure, whether such
-a measure is unique, and how to construct it.
-
-In the present setting, a natural problem is to study
-the existence and properties of $W$-invariant measures
-on $E(\Phi)$.
-
-\begin{remark}
-In \cite[Section~7.6]{DHR}, the authors ask about invariant measures
-on $E$ without specifying their total mass. In the next three
-subsections we classify $W$-invariant Borel probability measures.
-Since $E$ is compact and metrizable, normalization identifies these
-with nonzero invariant Radon measures up to positive scalar multiples.
-If infinite mass is allowed, every orbit $Wx$ carries the invariant
-counting measure $A\mapsto\#(A\cap Wx)$, whose total mass is infinite
-when $Wx$ is infinite.
-\end{remark}
-
 \subsection{Existence of invariant measures}
+
+\begin{quote}
+``Thus a natural problem in our framework is the search for
+$W$-invariant measures on $E$.'' \cite[Section~7.6]{DHR}
+\end{quote}
+
+\par\medskip
+\noindent\textbf{Status.} \(\checkmark\) Solved for Borel probability
+measures. Such a measure exists exactly when $E$ contains a finite
+$W$-orbit.
+
 Throughout these three subsections, $\Phi$ is a finite-rank based root
-system and $W$ acts on $E=E(\Phi)$ by normalization.
-A Borel probability measure $\mu$ is $W$-invariant if
-$\mu(w\cdot A)=\mu(A)$ for every Borel set $A\subseteq E$ and every
-$w\in W$.
+system and $W$ acts on $E=E(\Phi)$ by normalization. A Borel measure
+$\mu$ is invariant if $\mu(w\cdot A)=\mu(A)$ for every Borel set
+$A\subseteq E$ and every $w\in W$.
+The question in \cite[Section~7.6]{DHR} leaves the total mass
+unspecified. Since $E$ is compact and metrizable, the probability
+case also classifies nonzero invariant Radon measures up to positive
+scaling. If infinite mass is allowed, counting measure on any infinite
+orbit gives an invariant Borel measure of infinite mass.
 
-\noindent\textbf{Status.} $\checkmark$ Solved. An invariant probability
-exists precisely when $E$ contains a finite $W$-orbit.
-
-\begin{proposition}\label{prop:limit-root-invariant-probability}
-If $\Phi$ is irreducible of indefinite type and has rank at least
-three, then $E$ admits no $W$-invariant Borel probability measure.
-\end{proposition}
+\begin{theorem}[Finite orbits and invariant probabilities]
+\label{prop:limit-root-invariant-probability}
+Let $O_1,\ldots,O_m$ be the distinct finite $W$-orbits in $E$.
+They consist of the singleton limit sets of affine components and
+the two-point limit sets of indefinite dihedral components, with
+repetitions removed. Every $W$-invariant Borel probability on $E$
+is supported on $\bigcup_{j=1}^m O_j$. Such a probability exists
+if and only if $m\ge1$.
+\end{theorem}
 
 \begin{proof}
-Suppose that $\mu$ is such a measure. By
-\cite[Theorem~3.1(b)]{DHR}, every orbit is dense in $E$. In particular,
-the support of $\mu$, being nonempty, closed and invariant, equals $E$.
-The infinite group $W$ acts faithfully on $E$ by
-\cite[Theorem~6.1]{DHR}, so $E$ is infinite. A finite orbit would be
-closed and dense, hence every orbit is infinite. Consequently
-$\mu(\{x\})=0$ for each $x\in E$, since all points of its orbit have
-the same mass.
+First suppose that $\Phi$ is irreducible of indefinite type and
+rank at least three. By \cite[Theorems~3.1(b) and~6.1]{DHR}, the
+action on $E$ is minimal and faithful. Thus $E$ is infinite, since
+$W$ is infinite, and every orbit is infinite by minimality.
+If an invariant probability $\mu$ existed, its nonempty closed
+invariant support would be $E$. Invariance would give equal mass
+to all points of each infinite orbit, so $\mu$ would have no atoms.
 
-Fix $x\in E$. By \cite[Lemma~3.8(b)]{DHR}, there is $y\in E$ with
-$B(x,y)<0$. Choose $0<\varepsilon<-B(x,y)$ and set
+Fix $x\in E$. Choose $y\in E$ with $B(x,y)<0$ by
+\cite[Lemma~3.8(b)]{DHR}, and let $0<\varepsilon<-B(x,y)$.
+The compact set
 \[
-K=\{z\in E:B(x,z)\le -\varepsilon\}.
+ K=\{z\in E:B(x,z)\le-\varepsilon\}
 \]
-This compact set contains a relative neighborhood of $y$, so
-$\mu(K)>0$. Choose positive roots $\alpha_n$ with
-$\widehat{\alpha_n}\to x$. Put $Z=\operatorname{conv}(E)$ and fix a
-Euclidean norm on the ambient space. Since $K$ is closed in $Z$ and
-disjoint from $Z\cap x^\perp$, \cite[Theorem~3.11(a)]{DHR} gives,
-for each $m\ge1$ and all sufficiently large $n$,
+contains a relative neighbourhood of $y$, hence $\mu(K)>0$.
+Choose positive roots $\alpha_n$ with $\widehat{\alpha_n}\to x$.
+Apply \cite[Theorem~3.11(a)]{DHR} to the compact set $K$,
+disjoint from $x^\perp$, and the open ball of radius $1/k$ about
+$x$ in $\operatorname{conv}(E)$. By invariance of $E$, for each
+integer $k\ge1$ and all sufficiently large $n$ this gives
 \[
-s_{\alpha_n}\cdot K\subseteq U_m
-   :=\{z\in E:\|z-x\|<1/m\}.
+ s_{\alpha_n}\cdot K\subseteq
+ U_k=\{z\in E:\|z-x\|<1/k\}.
 \]
-Here we apply the theorem to the corresponding neighborhood in $Z$
-and use the invariance of $E$. Thus $\mu(U_m)\ge\mu(K)$ for every
-$m$. As $U_m\downarrow\{x\}$, continuity from above yields
-$\mu(\{x\})\ge\mu(K)>0$, a contradiction.
+Invariance gives $\mu(U_k)\ge\mu(K)$ for every $k$. Continuity
+from above yields $\mu(\{x\})\ge\mu(K)>0$, a contradiction.
+
+For the other irreducible types, the limit set is empty in finite
+type, a singleton in affine type, and a pair of points in indefinite
+rank two \cite[Example~2.1 and Corollary~2.15]{HLR}. The pair forms
+one orbit by minimality.
+
+In general, $E$ is the finite union of the closed invariant subsets
+$E(\Phi_i)$ associated to the irreducible components. The action on
+each factors through $W_i$, and some of these sets may coincide
+\cite[Remark~3.3]{DHR}. Positive mass on any indefinite component
+of rank at least three would give an invariant probability there
+by normalized restriction. Thus all mass is carried by the listed
+finite orbits. Conversely, the uniform probability on any such orbit
+is invariant.
 \end{proof}
 
-For the remaining irreducible types, a finite root system has empty
-limit set, an affine root system has a single limit root, and a
-rank-two indefinite root system has two limit roots
-\cite[Example~2.1 and Corollary~2.15]{HLR}. In the last case the two
-points form one orbit by minimality.
-
-For a general $\Phi$, let $\Phi_i$ be its irreducible components.
-By \cite[Remark~3.3]{DHR}, $E$ is the finite union of the closed
-invariant sets $E(\Phi_i)$, and $W$ acts on each through $W_i$.
-If an invariant probability assigned positive mass to the limit set
-of an indefinite component of rank at least three, its normalized
-restriction would contradict
-\cref{prop:limit-root-invariant-probability}. Thus all mass lies in
-the union of the singleton affine orbits and the two-point indefinite
-dihedral orbits. Conversely, the uniform probability on any finite
-orbit is invariant. This proves the existence criterion.
-
 \subsection{Uniqueness of invariant measures}
-\noindent\textbf{Status.} $\checkmark$ Solved. There is a unique
-$W$-invariant Borel probability measure on $E$ precisely when $E$
-contains exactly one finite $W$-orbit.
 
-Indeed, all mass is carried by the finite orbits, and invariance
-forces equal masses at points in the same orbit. If there is just one
-such orbit, this determines the measure. Two distinct finite orbits
-give distinct invariant probabilities by taking the uniform measure
-on each. We count distinct orbits since component limit sets can
-coincide when the simple roots are linearly dependent
-\cite[Remark~3.3]{DHR}.
+\begin{quote}
+Dyer--Hohlweg--Ripoll ask for ``a (unique) invariant measure''
+\cite[Section~7.6]{DHR}.
+\end{quote}
+
+\par\medskip
+\noindent\textbf{Status.} \(\checkmark\) Solved for Borel probability
+measures. For nonzero finite measures the corresponding uniqueness
+is up to positive scaling.
+
+\begin{corollary}[Uniqueness]\label{cor:invariant-unique}
+There is exactly one $W$-invariant Borel probability measure on $E$
+if and only if $E$ contains exactly one finite $W$-orbit.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{prop:limit-root-invariant-probability}, if $m=0$
+there is no such probability. If $m=1$, invariance forces equal
+masses on the points of the sole supporting orbit. If $m\ge2$,
+two distinct finite orbits give distinct uniform probabilities.
+\end{proof}
 
 \subsection{Construction of invariant measures}
-\noindent\textbf{Status.} $\checkmark$ Solved. Let $O_1,\dots,O_m$
-be the distinct finite $W$-orbits in $E$. For $m\ge1$, all invariant
-Borel probabilities are given by
+
+\begin{quote}
+On construction the authors add ``and how to construct it''
+\cite[Section~7.6]{DHR}.
+\end{quote}
+
+\par\medskip
+\noindent\textbf{Status.} \(\checkmark\) Solved for Borel probability
+measures. The masses of the distinct finite orbits give all parameters.
+
+\begin{corollary}[Construction]\label{cor:invariant-construction}
+With $m\ge1$ and $O_j$ as in
+Theorem~\ref{prop:limit-root-invariant-probability}, the invariant
+Borel probabilities are exactly
 \[
-\boxed{\displaystyle
-\mu=\sum_{j=1}^{m}\frac{t_j}{|O_j|}
-                 \sum_{\xi\in O_j}\delta_\xi,\qquad
-t_j\ge0,\quad \sum_{j=1}^{m}t_j=1.}
+ \mu=\sum_{j=1}^m\frac{t_j}{|O_j|}\sum_{\xi\in O_j}\delta_\xi,
+ \qquad t_j\ge0,\qquad \sum_{j=1}^m t_j=1,
 \]
-Here $\delta_\xi$ is the unit point mass at $\xi$. Each group element
-permutes each $O_j$, so every measure in the display is invariant.
-Conversely, the weights are recovered uniquely as $t_j=\mu(O_j)$.
-In particular, a singleton contributes its point mass and a two-point
-orbit contributes the average of its two point masses.
+where $\delta_\xi$ is the unit point mass at $\xi$.
+The coefficients are unique. Thus a singleton contributes its
+point mass and a two-point orbit contributes the average of the
+two point masses.
+\end{corollary}
+\begin{proof}
+Each group element permutes each $O_j$, so the displayed measures
+are invariant. Conversely, the theorem gives full mass to the union
+of the finite orbits. On $O_j$ invariance forces each point to have
+mass $\mu(O_j)/|O_j|$. Since distinct orbits are disjoint, the only
+possible weights are $t_j=\mu(O_j)$.
+\end{proof}
 
 \subsection{Hausdorff dimension}
 Furthermore, when the root system is of indefinite
@@ -5153,19 +4304,13 @@ Hence the full normalized sequence does not converge.
 \end{proof}
 
 \begin{remark}
-For $a=2,3$, this construction uses the same Gram matrices as
-the rank-six dominance-chain examples discussed below, but the
-chains themselves are different. In those examples, the odd
-and even roots lie in $W\alpha_3$ and $W\alpha_4$, respectively.
-Indeed, for integral $a$, each simple reflection preserves every
-simple-root coordinate modulo $2$, so these two orbits are
-disjoint. Since comparable roots in the root poset must lie
-in the same $W$-orbit, no odd term of the original dominance
-chain is comparable in the root poset with an even term.
-By contrast, every root in
-Proposition~\ref{prop:nonconvergent-root-poset-chain}
-belongs to $W\alpha_3$ and every step is explicitly upward.
+All the roots in Proposition~\ref{prop:nonconvergent-root-poset-chain}
+lie in $W\alpha_3$. For integer $a$ each reflection preserves all
+simple-root coordinates modulo $2$, since $2B(\rho,\alpha_i)$ is
+even for every integral root $\rho$. In particular $W\alpha_3$
+and $W\alpha_4$ are disjoint.
 \end{remark}
+
 \subsection{Infinite reduced words and periodic root sequences}
 
 The convergence problem for increasing root sequences leads to
@@ -5207,12 +4352,13 @@ of the full sequence.
 \par\medskip
 \noindent\textbf{Status.}
 $\checkmark$ Convergence is characterized for a fixed initial root.
-Theorem~\ref{thm:normalized-root-orbits} treats powers of a fixed
-element, and Corollary~\ref{cor:periodic-root-phases} gives all phase
-limits for a periodic word with infinite period orbit.
-Remark~\ref{rem:word-component-weights} gives a necessary and sufficient
-condition for an arbitrary left-infinite reduced word in terms of root
-heights and component weights. A criterion read directly from the
+For powers of a fixed element we determine the normalized orbit
+asymptotics. For a periodic word with infinite period orbit this
+gives every phase limit. For any left-infinite reduced word there
+is a necessary and sufficient condition in terms of root heights
+and component weights.
+
+A criterion read directly from the
 letters in general, and a description of all accumulation sets in the
 divergent case, remain open here.
 
@@ -5382,89 +4528,32 @@ infinite components of the parabolic closure
 Hence $\rho^m$ is an algebraically simple eigenvalue of $A^m$
 for every $m\geq1$.
 
-Every element of $W$ fixes $R$ pointwise.
-Lemma~\ref{lem:periodic-trace-bound} therefore gives
+Since $W$ fixes $R$ pointwise, passing from $A^k$ to $u^k$ on $V$
+only adds eigenvalues equal to one. Thus $\rho^k$ is simple on $V$
+for every $k\geq1$. For $|z|=1$ let $m(z)$ be the algebraic
+multiplicity of $\rho z$ on $V$, with value zero for a missing
+eigenvalue. By Lemma~\ref{lem:periodic-trace-bound},
 \[
-\operatorname{tr}_{\overline V}(A^n)
-\geq\dim\overline V-2n\ell(u).
+ a_n:=\rho^{-n}\bigl(\operatorname{tr}_V(u^n)+2n\ell(u)\bigr)\geq0.
 \]
-Let $F\subseteq\overline V$ be the real spectral subspace
-corresponding to all eigenvalues of modulus $\rho$, and put
+Taking traces over the complex numbers gives
+$a_n=\sum_{m(\zeta)>0}m(\zeta)\zeta^n+o(1)$, since the contributions
+of smaller eigenvalues and the linear correction tend to zero.
+The Ces\`aro mean of $\zeta^n$ for $|\zeta|=1$ is zero unless
+$\zeta=1$, when it is one. Expanding $|1-z^n|^2$ therefore gives
 \[
-T=\rho^{-1}A|_F.
+ \lim_{N\to\infty}\frac1N\sum_{n=1}^N a_n|1-z^n|^2
+ =2m(1)-m(z)-m(\overline z)=2(1-m(z)),
 \]
-Since $T$ is semisimple and all its eigenvalues have modulus
-one, the closure
-\[
-K=\overline{\{T^n:n\in\mathbb Z\}}
-\]
-is a compact abelian group.
-Define
-\[
-f(k)=\operatorname{tr}_F(k)
-\qquad(k\in K).
-\]
-This function is real-valued, and
-\[
-\rho^{-n}\operatorname{tr}_{\overline V}(A^n)
-=
-f(T^n)+o(1).
-\]
-Every element of $K$ is a limit of a sequence $T^{n_j}$ with
-$n_j\to\infty$.
-The trace lower bound consequently implies
-\[
-f(k)\geq0
-\qquad(k\in K).
-\]
+using the reality of $u$ and simplicity of $\rho$.
 
-Let $\mu$ be normalized Haar measure on $K$.
-Decompose the complex representation $F_{\mathbb C}$ into
-characters of $K$:
-\[
-f=\sum_{\chi}m_\chi\chi.
-\]
-The multiplicity of the trivial character is one, since
-the eigenvalue $\rho$ of $A$ is simple.
-Thus
-\[
-\int_K f\,d\mu=1.
-\]
-
-Suppose that a nontrivial character $\chi$ occurs.
-By character orthogonality,
-\[
-m_\chi=\int_K f\,\overline{\chi}\,d\mu.
-\]
-Since $f\geq0$ and $|\chi|=1$,
-\[
-1\leq m_\chi
-\leq\int_K f\,d\mu=1.
-\]
-It follows that $m_\chi=1$ and
-\[
-\int_K f(k)\bigl(1-\operatorname{Re}\chi(k)\bigr)\,d\mu(k)=0.
-\]
-The integrand is continuous and nonnegative.
-Hence $\chi(k)=1$ whenever $f(k)>0$.
-Since
-\[
-f(1)=\dim F>0,
-\]
-the kernel of $\chi$ contains a neighborhood of the identity.
-It is therefore an open subgroup of the compact group $K$,
-so $\chi(K)$ is finite.
-
-Choose $m\geq1$ such that $\chi(T)^m=1$.
-The trivial-character space and the $\chi$-space then both
-contribute to the eigenvalue $\rho^m$ of $A^m$.
-This contradicts the algebraic simplicity of that eigenvalue.
-Thus no nontrivial character occurs, proving that $\rho$ is
-the unique eigenvalue of modulus $\rho$.
-
-Finally, the action on $R$ is the identity.
-Passing from $\overline V$ back to $V$ only adds eigenvalues
-equal to $1$, so the conclusion also holds on $V$.
+If $z\ne1$ and $m(z)>0$, nonnegativity forces $m(z)=1$ and
+the displayed limit is zero. For each $k\geq1$ the inequality
+$|1-z^{kn}|\leq k|1-z^n|$ gives the same zero limit for $z^k$,
+so $m(z^k)=1$. Finiteness of the spectrum forces $z$ to be a
+root of unity. Taking $k$ to be its order, $\rho$ and $\rho z$
+would both contribute to the eigenvalue $\rho^k$ of $u^k$,
+contradicting simplicity.
 \end{proof}
 
 \begin{lemma}
@@ -5505,23 +4594,6 @@ We use here the characterization of the interior of the
 Tits cone by facets with finite stabilizer
 \cite[Corollary~2.2.5]{Krammer2009}.
 
-Since
-\[
-(u-I)V\subseteq V_J,
-\]
-define extensions to $V$ by
-\[
-F_\pm(z)
-=
-\frac{f_\pm((u-I)z)}{\rho^{\pm1}-1}.
-\]
-They satisfy
-\[
-F_\pm|_{V_J}=f_\pm,
-\qquad
-F_\pm\circ u=\rho^{\pm1}F_\pm.
-\]
-
 There exists $X\in\operatorname{int}\mathcal T$ whose
 restriction to $V_J$ is $x_J$.
 To see this, move $x_J$ into a fundamental face for $W_J$.
@@ -5531,52 +4603,26 @@ simple roots outside $J$, and then move the extension back.
 The resulting functional lies in the interior of the
 ambient Tits cone by the same finite-stabilizer criterion.
 
-Consequently,
+Put $d=(u-I)\beta\in V_J$. Since
+$u^n\beta-\beta=\sum_{j=0}^{n-1}u^jd$, the restriction of $X$
+to $V_J$ gives
 \[
-X=F_++F_-+\eta,
-\qquad
-\eta|_{V_J}=0.
+ X(u^n\beta)=X(\beta)
+ +\frac{\rho^n-1}{\rho-1}f_+(d)
+ +\frac{\rho^{-n}-1}{\rho^{-1}-1}f_-(d).
 \]
-Since $(u-I)V\subseteq V_J$, we have $\eta\circ u=\eta$, and
-therefore
-\[
-X(u^n\beta)
-=
-\rho^nF_+(\beta)
-+\rho^{-n}F_-(\beta)
-+\eta(\beta).
-\]
+For every $M>0$ only finitely many roots $\gamma$ satisfy
+$|X(\gamma)|\leq M$, by applying \cite[Lemma~5.7.1]{Krammer2009}
+to both signs. An infinite cyclic orbit has no repetitions, so
+$|X(u^n\beta)|\to\infty$. Hence $f_+(d)\neq0$.
 
-For every $X\in\operatorname{int}\mathcal T$ and every
-$M>0$, only finitely many roots $\gamma$ satisfy
-$|X(\gamma)|\leq M$.
-This follows by applying
-\cite[Lemma~5.7.1]{Krammer2009}
-to $\gamma$ and $-\gamma$.
-Since an infinite cyclic root orbit has no repetitions,
-\[
-|X(u^n\beta)|\longrightarrow\infty.
-\]
-The preceding formula then forces
-\[
-F_+(\beta)\neq0.
-\]
-
-By Lemma~\ref{lem:periodic-strict-gap}, $\rho$ is simple
-and strictly dominant on $V_J$.
-The action induced by $u$ on $V/V_J$ is the identity,
-so the same assertion holds on $V$.
-Let $P_\rho$ be the corresponding spectral projection.
-Because $F_+\circ u=\rho F_+$,
-\[
-F_+=F_+\circ P_\rho.
-\]
-Thus $P_\rho\beta\neq0$, and the strict spectral gap gives
-\[
-\rho^{-n}u^n\beta\longrightarrow P_\rho\beta.
-\]
-Finally, a $\rho$-eigenvector belongs to $V_J$, since $u$
-acts trivially on $V/V_J$ and $\rho\neq1$.
+Since $(u-I)V\subseteq V_J$, the action on $V/V_J$ is trivial.
+Lemma~\ref{lem:periodic-strict-gap} on $V_J$ therefore gives
+a simple strictly dominant eigenvalue $\rho$ on $V$ as well.
+Thus $\rho^{-n}u^n\beta\to P_\rho\beta$, where $P_\rho$ is its
+spectral projection and $\operatorname{im}P_\rho\subseteq V_J$.
+Multiplying the displayed identity by $\rho^{-n}$ and passing
+to the limit gives $X(P_\rho\beta)=f_+(d)/(\rho-1)\neq0$.
 \end{proof}
 
 \begin{theorem}[Convergence of normalized root orbits]
@@ -5861,7 +4907,7 @@ concerns the infinitude of the root orbit, not merely
 the order of the group element.
 An infinite-order element may have finite root orbits.
 
-The conclusion also extends to a finite based root system
+The conclusion also extends to a finite-rank based root system
 whose simple roots are only positively independent.
 Choose a linear functional $h$ strictly positive on the
 simple roots, and lift the realization to the vector space
@@ -5911,39 +4957,15 @@ u_j\cdot x=x
 \end{corollary}
 
 \begin{proof}
-By the proof of
-Theorem~\ref{thm:normalized-root-orbits},
-there exist positive numbers $a_n\to\infty$ and a nonzero
-vector $v$ such that
-\[
-a_n^{-1}w^n\alpha_0\longrightarrow v,
-\qquad
-x=\widehat v.
-\]
-For each $j$,
-\[
-a_n^{-1}u_jw^n\alpha_0\longrightarrow u_jv\neq0.
-\]
-The vectors $u_jw^n\alpha_0$ are roots.
-Thus
-\[
-u_jv\in(P\cup(-P))\setminus\{0\},
-\]
-so $h(u_jv)\neq0$, and normalization gives
-\[
-\widehat{u_jw^n\alpha_0}
-\longrightarrow
-\widehat{u_jv}
-=
-u_j\cdot x.
-\]
-Each phase has infinitely many terms, so each displayed
-limit is an accumulation point.
-Conversely, every convergent subsequence of the full
-sequence has a further subsequence with a fixed residue
-class modulo $p$, and its limit must be the corresponding
-phase limit.
-The assertion about convergence follows.
+Theorem~\ref{thm:normalized-root-orbits} gives $x\in E(\Phi)$.
+Since $h(u_jx)\ne0$ by the normalized action on $E(\Phi)$,
+the map $z\mapsto u_jz/h(u_jz)$ is continuous at $x$. Applying it
+to $\widehat{w^n\alpha_0}\to x$ proves the phase limit.
+Every phase occurs infinitely often and every subsequence has
+a further subsequence in a fixed residue class modulo $p$.
+Thus the phase limits exhaust the accumulation set, and the full
+sequence converges exactly when they all agree with the phase
+$j=0$ limit $x$.
 \end{proof}
 
 \begin{remark}
@@ -5963,8 +4985,11 @@ If the period orbit is infinite, both phase limits in
 Corollary~\ref{cor:periodic-root-phases} belong to
 $E(\Phi_{\{s,t\}})\subseteq E_2(\Phi)$.
 Indeed, every term before normalization differs from $\alpha_0$
-by a vector in $V_{st}$. Dividing by $a_n\to\infty$ as in the proof
-of the corollary shows that both limiting directions lie in $V_{st}$.
+by a vector in $V_{st}$. The proof of
+Theorem~\ref{thm:normalized-root-orbits} gives $a_n\to\infty$
+such that $a_n^{-1}w^n\alpha_0\to v\ne0$. Hence
+$a_n^{-1}u_jw^n\alpha_0\to u_jv\in V_{st}$ for $j=0,1$, so both
+phase limits lie in this plane.
 They are isotropic, and the normalized isotropic directions of this
 infinite dihedral plane are precisely its limit roots
 \cite[Examples~2.1 and~2.3]{HLR}. For example, a finite orbit occurs
@@ -6012,24 +5037,19 @@ matrix $\mathrm{Id}-G_J$ gives spectral radius one, with one a simple
 eigenvalue. By symmetry, $G_J$ is positive semidefinite of corank one.
 This proves the required conditions since $t_J(n)\to h(p_Jx)$.
 
-For sufficiency, choose a tail using only $I$ and let $\gamma$ be the
-root just before that tail. The tail product up to time $n$ splits into
-commuting factors $g_{J,n}\in W_J$. Each fixes the other component
-spaces pointwise, so
+For sufficiency, take any accumulation point $z$ of $x_n$ in the
+compact normalized simplex. Since $H_n\to\infty$, $B(z,z)=0$ and
+the eventually constant coordinates of $\beta_n$ outside $I$
+vanish after normalization. On each non-affine component $J$,
+the coordinates of $p_Jx_n$ are nonnegative with sum $t_J(n)\to0$.
+Orthogonality of the remaining components gives
 \[
- \beta_n=\gamma+\sum_J d_{J,n},\qquad
- d_{J,n}=g_{J,n}\gamma-\gamma=p_J(\beta_n-\gamma).
+ 0=B(z,z)=\sum_{J\ {\rm affine}} B(p_Jz,p_Jz).
 \]
-Invariance of $B$ gives
-$B(d_{J,n},d_{J,n})=-2B(\gamma,d_{J,n})$.
-Since $\beta_n$ has coordinates of one sign, $d_{J,n}=O(H_n+1)$.
-Dividing the identity by $H_n^2$ shows that every accumulation
-point of $p_Jx_n$ is isotropic. For affine $J$, positive semidefiniteness
-puts that point in the null line, and its height fixes it uniquely
-as $t_J\widehat{\delta_J}$. For other $J$, the nonnegative coordinates
-of $p_Jx_n$ sum to $t_J(n)\to0$. The coordinates outside $I$ also
-vanish after normalization. Compactness of the normalized simplex
-now yields the stated limit.
+Every summand is nonnegative, so each $p_Jz$ belongs to the
+corresponding radical. Since $h(p_Jz)=t_J$, it equals
+$t_J\widehat{\delta_J}$. This determines every accumulation point
+uniquely, proving convergence to the stated limit.
 \end{remark}
 
 \subsection{Uniqueness of limits of dominance chains}
@@ -6051,10 +5071,9 @@ for nondegenerate systems of signature $(r-1,1)$ or $(2,r-2)$.
 It also constructs rank-six strict dominance chains with exactly
 two distinct normalized accumulation points, in signatures
 $(3,3)$ and $(4,2)$.
-These counterexamples use Gram parameters strictly below $-1$
-on infinite edges; they do not settle the general question
-restricted to the standard Tits realization, where those
-parameters are fixed at $-1$.
+The recursive construction here also works with all infinite
+edges labelled by the Gram entry $-1$, giving a counterexample
+in the standard Tits realization of signature $(4,2)$.
 
 \par\medskip
 \noindent\textbf{Previous work and subsequent progress.}
@@ -6146,50 +5165,105 @@ negatively \cite[Section~4.1]{WangUniqueness}; the component reduction
 gives part~(2) in general.
 \end{proof}
 
+\begin{proof}[The rank-six counterexamples in part~(4)]
+Use the six-vertex path of Proposition~\ref{prop:nonconvergent-root-poset-chain}
+with consecutive pairings $-a$, $a\ge1$, and coordinate-sum height.
+The graph is connected. Its Gram eigenvalues $1-2a\cos(k\pi/7)$,
+$1\le k\le6$, give signature $(3,3)$ for $a=3$ and $(4,2)$ for
+both $a=2$ and $a=1$.
+
+Set $L=a+\sqrt{a^2-1}$, $g=s_1s_2$, $t=s_5s_6$ and
+\[
+ x=\frac{L\alpha_1+\alpha_2}{L+1},\qquad
+ y=\frac{L\alpha_5+\alpha_6}{L+1},\qquad
+ u_m=g^m\alpha_3,\quad v_m=t^m\alpha_4 .
+\]
+The two root sequences are positive since their respective third
+and fourth coordinates stay equal to one. Only the middle edge
+contributes to $B(u_m,v_\ell)=-a$. Moreover, $gx=L^2x$, $ty=L^2y$,
+and invariance of $B$ gives
+\[
+ B(u_m,x)=-\frac{aL^{-2m}}{L+1},\qquad
+ B(v_m,y)=-\frac{aL^{1-2m}}{L+1}.
+\]
+The two cross pairings $B(u_m,y)$ and $B(v_m,x)$ vanish.
+
+We claim $\widehat{u_m}\to x$ and $\widehat{v_m}\to y$.
+For $a>1$ the displayed pairings show that the roots in each
+sequence are distinct, so their heights tend to infinity by
+\cite[Corollary~2.11]{HLR}. Every limit of a subsequence of
+$\widehat{u_m}$ lies in the first dihedral plane and is orthogonal
+to $x$. In this nondegenerate plane the null vector $x$ spans its
+own orthogonal complement, so normalization forces the limit to
+equal $x$. The argument for $y$ is identical. For $a=1$ induction
+using $g,t$ gives
+\[
+ \begin{aligned}
+ u_m&=2m(m+1)\alpha_1+2m^2\alpha_2+\alpha_3,\\
+ v_m&=\alpha_4+2m^2\alpha_5+2m(m-1)\alpha_6 .
+ \end{aligned}
+\]
+These formulas give the same convergence and distinctness.
+
+Set $w_0=1$ and $\varepsilon_n=2^{-n-2}$. With $w=w_{n-1}$ fixed,
+take $(\gamma_n,z)=(u_{M_n},x)$ for odd $n$ and
+$(\gamma_n,z)=(v_{M_n},y)$ for even $n$. Choose $M_n$ large enough
+that
+\[
+ \beta_n=w\gamma_n\in\Phi^+,\qquad
+ \|\widehat{\beta_n}-\widehat{wz}\|_1<\varepsilon_n .
+\]
+This is possible because $w$ inverts only finitely many positive
+roots and, inductively, $wx,wy$ are nonzero and nonnegative.
+Put $w_n=ws_{\gamma_n}$. The pairings above show that
+$w_nz=wz-2B(\gamma_n,z)\beta_n$ adds a positive multiple of
+$\beta_n$ to $wz$, while the other endpoint is unchanged. This
+proves the induction. After normalization the moving endpoint lies
+on $[\widehat{wz},\widehat{\beta_n}]$, so its displacement is less
+than $\varepsilon_n$. Both endpoints therefore converge, say to
+$X,Y$. Since only one moves at each step,
+\[
+ \|X-Y\|_1\ge\|x-y\|_1-\sum_{n\ge1}\varepsilon_n=7/4 .
+\]
+The same estimate on each step gives
+$\widehat{\beta_{2n-1}}\to X$ and $\widehat{\beta_{2n}}\to Y$.
+
+Finally, $\eta=s_{\gamma_n}\gamma_{n+1}=\gamma_{n+1}+2a\gamma_n$
+satisfies $B(\gamma_n,\eta)=a\ge1$. Thus $\gamma_n$ and $\eta$
+are comparable by \cite[Proposition~1.4.7(b)]{Krammer2009},
+including the equality case. Since $s_{\gamma_n}$ sends $\gamma_n$
+to a negative root and $\eta$ to the positive root $\gamma_{n+1}$,
+we have $\gamma_n\prec\eta$. Applying $w_{n-1}$ yields
+$\beta_n\prec\beta_{n+1}$, as required.
+\end{proof}
+
 \begin{corollary}\label{cor:word-hyperbolic-dominance-chain}
 Under the hypotheses of Corollary~\ref{p14:whyp}, every infinite
 strict dominance chain has a unique normalized limit.
 \end{corollary}
 \begin{proof}
+Let $A$ be the accumulation set of the normalized chain.
 For $x,y\in A$ we have $B(x,y)=0$. Lemma~\ref{p14:coding} sends them to
 the same boundary point. The map is injective by
 Corollary~\ref{p14:whyp}, so $x=y$. Compactness gives convergence.
 \end{proof}
 
-\begin{proof}[The rank-six counterexamples in part~(4)]
-Let $G_a$ have diagonal entries $1$, consecutive entries
-$B(\alpha_i,\alpha_{i+1})=-a$, and all other off-diagonal entries zero.
-Its eigenvalues are $1-2a\cos(k\pi/7)$ for $1\le k\le6$.
-Thus $a=3$ gives signature $(3,3)$ and $a=2$ gives $(4,2)$.
-Put $g=s_1s_2$, $t=s_5s_6$, $u_m=g^m\alpha_3$ and $v_m=t^m\alpha_4$.
-Their normalized limits $x$ and $y$ lie in the two orthogonal outer
-dihedral planes. The coefficients of $\alpha_3$ in $u_m$ and of
-$\alpha_4$ in $v_\ell$ are both one, so $B(u_m,v_\ell)=-a$.
-
-Choose $\gamma_n=u_{M_n}$ for odd $n$ and $\gamma_n=v_{M_n}$ for
-even $n$. Set $w_0=1$, $w_n=w_{n-1}s_{\gamma_n}$ and
-$\beta_n=w_{n-1}\gamma_n$. The rank-two dominance relation
-$s_{\gamma_n}\gamma_{n+1}=\gamma_{n+1}+2a\gamma_n\succ\gamma_n$
-gives $\beta_{n+1}\succ\beta_n$ by $W$-invariance. The positivity
-and growth estimates in \cite[Proposition~4.10 and Remark~4.11]{WangUniqueness}
-allow $M_n$ to be chosen so that the moving endpoints
-$\widehat{w_nx}$ and $\widehat{w_ny}$ have summable displacements
-and stay a positive distance apart. The odd and even normalized
-roots approach the corresponding endpoints, giving
-\[
- \widehat{\beta}_{2n-1}\longrightarrow X,\qquad
- \widehat{\beta}_{2n}\longrightarrow Y,\qquad X\ne Y .
-\]
-For $a=3$ one may take $M_n=10^n$. For $a=2$ the choice is recursive.
-\end{proof}
-
 \begin{remark}
+For $a=1,2,3$ these chains use the same matrices as
+Proposition~\ref{prop:nonconvergent-root-poset-chain}. Their odd
+and even terms belong to the disjoint orbits $W\alpha_3$ and
+$W\alpha_4$, respectively, by the parity argument following that
+proposition. Since comparable roots in the root poset belong to
+one orbit, the dominance chains constructed here cannot serve
+as the increasing root-poset chains of that proposition.
+
+For $a=3$, the explicit choice $M_n=10^n$ is justified in
+\cite[Proposition~4.10]{WangUniqueness}. The recursive choice above
+also works for the standard Tits realization $a=1$, where the two
+outer dihedral groups act on affine root systems.
 Adjoining $r-6$ orthogonal rank-one factors preserves the chains
 and gives reducible examples of signatures $(r-3,3)$ and $(r-2,2)$
-for $r>6$. The two rank-six examples are irreducible. In the standard
-Tits realization $a=1$, the outer dihedral factors are affine and the
-exponential growth used in the construction disappears. Uniqueness
-in the general standard Tits realization remains open here.
+for $r>6$.
 \end{remark}
 
 \subsection{Ends of the dominance order}
