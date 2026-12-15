@@ -1157,7 +1157,20 @@ claimed homeomorphism.
 For a finite-rank irreducible, non-elementary word-hyperbolic Coxeter system with independent simple roots, $E$ is equivariantly homeomorphic to the Bowditch boundary with peripheral family $W_{I(J)}$ of Lemma~\ref{p14:coding}.
 \end{corollary}
 \begin{proof}
-Such a realization is indefinite. Moussong's criterion gives the hypothesis of Lemma~\ref{p14:lem:radical}. Pass to the nondegenerate quotient given there. The Gram data, and hence the peripheral family, are unchanged. Lemma~\ref{p14:coding} gives the map and the sign conditions. The local spanning property follows from \cite[Lemma~3.8 and Theorem~6.12(a)]{DHR} since the quotient simple roots span. The conical and bounded parabolic alternatives are part of the boundary action. Proposition~\ref{p14:fibres} proves injectivity.
+Such a realization is indefinite. Moussong's criterion gives the
+hypothesis of Lemma~\ref{p14:lem:radical}. Pass to the nondegenerate
+quotient given there. The Gram data, and hence the peripheral family,
+are unchanged. Lemma~\ref{p14:coding} gives the map and the sign
+conditions. Write $\overline V$ for the quotient space and
+$\overline E$ for its limit-root set.
+For every nonempty relatively open $U\subseteq\overline E$,
+\cite[Theorem~6.12(a)]{DHR} gives
+$\operatorname{aff}(U)=\operatorname{aff}(\overline E)$.
+Since the images of the simple roots span $\overline V$,
+\cite[Proposition~2.5]{DHR} now gives
+$\operatorname{span}(U)=\operatorname{span}(\overline E)=\overline V$.
+The conical and bounded parabolic alternatives are part of the
+boundary action. Proposition~\ref{p14:fibres} proves injectivity.
 \end{proof}
 
 \begin{corollary}\label{p14:poly}
@@ -1882,10 +1895,13 @@ Which root systems have a totally disconnected limit-root set $E(\Phi)$?
 \par\medskip
 \noindent\textbf{Status.} \(\checkmark\)
 Theorem~\ref{td:mesh} gives a criterion at all scales.
-The finite criterion of Theorem~\ref{td:chordal} uses the marked
-Coxeter diagram and the dimensions of the spans of its maximal
-cliques in $\Gamma_B$. With linearly independent simple roots the
-marked diagram alone suffices. With only positive independence,
+For the finite criterion of Theorem~\ref{td:chordal}, first decompose
+the ordinary Coxeter diagram into irreducible components $S_i$.
+For each indefinite component use the marked diagram on $S_i$ and
+the dimensions of the spans of the maximal cliques of the induced
+graph $\Gamma_B[S_i]$ in the given realization.
+With linearly independent simple roots the marked diagram alone
+suffices. With only positive independence,
 Theorem~\ref{td:same-gram} shows why the dimensions can matter even
 when all pairings are specified.
 
@@ -2580,10 +2596,12 @@ compactness. This proves sufficiency.
 \emph{Finite data and reducible systems.}
 The graph and every clique matrix are fixed by the Coxeter labels
 and the marks $-1$ or $<-1$ on infinite pairs. No actual value below
-$-1$ enters the test. Under positive independence one may supply
-$d_K$ for each maximal clique. Only cliques of corank at least two
-can require this extra information. Under linear independence
-$d_K=|K|$ throughout.
+$-1$ enters the test. Under positive independence, take
+$d_K=\dim V_K$ for the maximal cliques $K$ of each
+$\Gamma_B[S_i]$ separately, where $S_i$ ranges over the irreducible
+indefinite components of the ordinary Coxeter diagram.
+Only cliques of corank at least two can require this extra
+information. Under linear independence $d_K=|K|$ throughout.
 For (iii) it suffices to check adjacent maximal cliques of $T_0$,
 since $K\cap L$ lies in every edge intersection on the path between
 $K$ and $L$. These are intersections of index sets, even if the roots
@@ -2884,6 +2902,17 @@ have inertia $(4,1,1)$ in positive, negative and zero order. In the
 first quotient the limit set is the disjoint union of the preceding
 Cantor space and the extra affine point. In the second quotient the
 five-root free summand embeds, so its segment survives.
+
+To see why the clique dimensions must be taken componentwise, put
+$K=\{a_1,b_1,a_2,b_2\}$ and $A=\{a_3,b_3\}$.
+The only maximal cliques of the full graph are $K\cup A$ and
+$\{u\}\cup A$. In both quotients their spans have dimensions five
+and three, respectively. Indeed, each defining relation is supported
+on $K\cup A$ and neither is supported on $\{u\}\cup A$.
+In the induced graph on the first component, $K$ itself is maximal.
+Only the first relation is supported on $K$, so $d_K$ is three in
+the first quotient and four in the second. Since $G_K$ has rank two,
+the corresponding values of $\nu_K$ are one and two.
 
 \subsection{Exposed points and extreme points}
 
@@ -3496,15 +3525,39 @@ for some $x\in E(\Phi)$.
 
 
 \par\medskip
-\noindent\textbf{Status.} No general solution verified. A dense orbit need not equal the limit-root set, and facial compatibility requires an additional argument.
+\noindent\textbf{Status.} Partially solved.
+No assignment choosing a single nonempty orbit on every infinite
+based root system can satisfy \eqref{eq:facial-restriction} for
+every facial subsystem of infinite type. A classification of the
+facial restrictions of individual orbits remains open here.
 
 \par\medskip
 \noindent\textbf{Previous work and verified progress.}
-Minimality gives $\overline{W\cdot x}=E$, not $W\cdot x=E$
-\cite[Theorem~3.1]{DHR}. Density therefore does not by itself settle
-facial restriction for an orbit. No general single-orbit classification
-was located. The assignment must be defined compatibly across root
-systems before functoriality can be tested.
+For irreducible $\Phi$, minimality gives
+$\overline{W\cdot x}=E(\Phi)$ for every $x\in E(\Phi)$
+\cite[Theorem~3.1(b)]{DHR}. Density alone does not determine
+the intersection of an orbit with a face.
+
+Consider the following special case of the question in
+\cite[Section~7.2]{DHR}. Suppose that $E^*(\Psi)$ is a single
+nonempty orbit for every infinite based root system $\Psi$ and
+that \eqref{eq:facial-restriction} holds for all facial subsystems
+of infinite type.
+Take the standard Tits realization of the universal Coxeter group
+of rank three. The facial subsystems on $\{1,2\}$ and $\{2,3\}$
+are affine dihedral, with unique limit rays generated by
+\[
+ \delta_{12}=\alpha_1+\alpha_2,\qquad
+ \delta_{23}=\alpha_2+\alpha_3.
+\]
+Thus the chosen ambient orbit must contain both normalized points.
+Each simple reflection preserves the lattice
+$L=\bigoplus_{i=1}^3\mathbb Z\alpha_i$ and acts trivially on $L/2L$,
+since $B$ has integral entries and $s_i v=v-2B(v,\alpha_i)\alpha_i$.
+If $w\cdot\widehat{\delta_{12}}=\widehat{\delta_{23}}$, then
+$w\delta_{12}$ is a positive multiple of $\delta_{23}$.
+Both vectors are primitive in $L$, so they are equal.
+This contradicts their distinct residues modulo $2L$.
 
 \section{Facial Restriction for \texorpdfstring{$E(\Phi)$}{E(Phi)}}
 
@@ -4244,16 +4297,21 @@ infinite standard parabolic subsystems in the standard Tits realization?
 
 
 \par\medskip
-\noindent\textbf{Status.} \(\checkmark\) Answered in this manuscript, conditional on its join theorem. Infinite rank-two standard parabolic subsystems in the standard Tits realization are affine, excluding the exceptional configuration.
+\noindent\textbf{Status.} \(\checkmark\)
+The inclusion holds when the ambient system is irreducible, as in
+\cite[Section~7.3]{DHR}. See Corollary~\ref{cor:standard-tits-join}.
+It can fail for a reducible ambient system.
 
 \par\medskip
 \noindent\textbf{Previous work and verified progress.}
-The affine-component case is covered by
-\cite[Proposition~5.30]{FRX2026}. This does not establish the full statement
-below when a standard parabolic factor is non-affine of higher rank.
-The corollary below instead uses this manuscript's join theorem and
-the fact that infinite rank-two subsystems in the standard Tits
-realization are affine.
+For an irreducible non-affine ambient system of finite rank,
+\cite[Proposition~5.30]{FRX2026} covers the case of two affine
+factors. To include higher-rank indefinite factors, we use
+Theorem~\ref{thm:orthogonal-parabolic-join}.
+The rank-two observation in the proof concerns standard parabolic
+subsystems. For example, in the standard universal system of rank
+three, $B(\alpha_1,s_2\alpha_3)=-3$, so these two roots generate
+a non-affine dihedral reflection subsystem.
 
 \begin{corollary}\label{cor:standard-tits-join}
 Suppose that $(\Phi,\Pi)$ is an irreducible root system in the
@@ -4270,6 +4328,12 @@ product $-1$. Every infinite rank-two standard parabolic
 subsystem is therefore affine. The exceptional case in
 Theorem~\ref{thm:orthogonal-parabolic-join} cannot occur.
 \end{proof}
+
+For the reducible case take the standard realization of
+$D_\infty\times D_\infty$ with factors indexed by $I$ and $J$.
+Write $E_I=\{x\}$ and $E_J=\{y\}$ for their distinct singleton limit sets.
+Every root belongs to one of the two factors, so
+$E(\Phi)=\{x,y\}$, whereas $E_I*E_J=[x,y]$ is nondegenerate.
 
 \begin{remark}\label{rem:reducible-parabolic-join}
 For reducible standard parabolic subsystems, the theorem must be
@@ -4355,11 +4419,19 @@ These two failures should not be conflated.
 How can $E(\Phi)\cap V_I$ be described exactly? Is mixing between
 irreducible components the only obstruction to
 \eqref{eq:facial-restriction} for the full limit-root set?
-This question remains open in this manuscript.
-
 
 \par\medskip
-\noindent\textbf{Status.} No general solution verified. Existing obstructions do not classify every failure of facial restriction.
+\noindent\textbf{Status.} Partially solved.
+The second question has a negative answer.
+Proposition~\ref{prop:irreducible-facial-counterexample} gives an
+irreducible facial subsystem $\Phi_I$ for which
+\[
+ \bigl(E(\Phi)\cap\operatorname{relint}(F_I)\bigr)
+       \setminus E(\Phi_I)\ne\varnothing.
+\]
+There is only one irreducible component in this example, so mixing
+between components cannot account for the additional limit root.
+A general description of $E(\Phi)\cap V_I$ remains open here.
 
 \par\medskip
 \noindent\textbf{Previous work and verified progress.}
@@ -4367,8 +4439,7 @@ For the affine part, \cite[Corollary~5.33]{FRX2026} identifies
 $E\cap Z$ through the Pos-finite condition, where $Z$ is the normalized
 \emph{unclosed} imaginary cone. This is useful for separating affine
 combinations from other limit roots, but it does not describe the entire
-intersection $E\cap V_I$. No proof that component mixing is the only
-obstruction was located.
+intersection $E\cap V_I$.
 
 \subsection{Facial restriction for irreducible subsystems}
 
@@ -5884,6 +5955,22 @@ Its normalized sequence converges exactly when all terms
 in one such period have the same normalization.
 Thus finite period orbits are also completely determined,
 but their accumulation points need not be limit roots.
+
+For the period-two observation in \cite[Section~7.7]{DHR},
+let the alternating generators be $s,t$ and put
+$V_{st}=\operatorname{span}\{\alpha_s,\alpha_t\}$.
+If the period orbit is infinite, both phase limits in
+Corollary~\ref{cor:periodic-root-phases} belong to
+$E(\Phi_{\{s,t\}})\subseteq E_2(\Phi)$.
+Indeed, every term before normalization differs from $\alpha_0$
+by a vector in $V_{st}$. Dividing by $a_n\to\infty$ as in the proof
+of the corollary shows that both limiting directions lie in $V_{st}$.
+They are isotropic, and the normalized isotropic directions of this
+infinite dihedral plane are precisely its limit roots
+\cite[Examples~2.1 and~2.3]{HLR}. For example, a finite orbit occurs
+when $\alpha_0$ is orthogonal to both simple roots. Both reflections
+then fix $\alpha_0$, so the normalized sequence is constant at
+$\widehat{\alpha_0}\notin E(\Phi)$.
 \end{remark}
 
 \begin{remark}[Convergence for an arbitrary left-infinite reduced word]
@@ -5901,9 +5988,11 @@ If the roots $\beta_n$ take finitely many values, then $x_n$ converges
 exactly when it is eventually constant. If they take infinitely many
 values, then $x_n$ converges if and only if all three conditions hold:
 \[
- H_n\to\infty,\qquad
- t_J(n)\to0\ \text{for every non-affine }J,\qquad
- t_J(n)\to t_J\ \text{for every affine }J.
+\begin{aligned}
+ H_n&\to\infty,\\
+ t_J(n)&\to0 &&\text{for every non-affine }J,\\
+ t_J(n)&\to t_J &&\text{for every affine }J.
+\end{aligned}
 \]
 In that case the limit is $\sum_{J\ {\rm affine}}t_J\widehat{\delta_J}$.
 
@@ -6115,26 +6204,49 @@ $E(\Phi)$ with the ends of the dominance order.
 
 
 \par\medskip
-\noindent\textbf{Status.} Open at the level of ends. In a nondegenerate realization the
-walls of an individual chain recover its normalized accumulation set.
-Passing from chains to ends still requires a well-defined assignment
-on equivalent chains.
+\noindent\textbf{Status.} Partially solved for individual chains.
+If $B$ is nondegenerate and the normalized imaginary cone has
+nonempty interior in the height-one hyperplane, the relative
+boundaries below recover the normalized accumulation set of a chain.
+The question for ends remains open here. It requires an assignment
+independent of the representative chain.
 
-Let $D$ be the interior of the normalized imaginary cone in the
-height-one hyperplane. For a positive root $\rho$ set
-$C_\rho=\{z\in D:B(z,\rho)>0\}$. When $\rho^\perp$ meets $D$,
-the relative boundary $\partial_D C_\rho$ spans $\rho^\perp$:
-it contains a relatively open piece of the height-one slice of that
-hyperplane. If $B$ is nondegenerate, projective duality therefore gives,
-for each subsequence and each height-one point $x$,
+Let $D$ be the interior of the normalized imaginary cone in
+$\{h=1\}$ and assume $D\ne\varnothing$. For a positive root $\rho$ set
+\[
+ C_\rho=\{z\in D:B(z,\rho)>0\}.
+\]
+Every wall $\rho^\perp$ meets $D$. Indeed, the normalized reflection
+$z\mapsto s_\rho\cdot z=s_\rho z/h(s_\rho z)$ preserves the normalized
+imaginary cone by \cite[Proposition~2.7]{DHR}. Its denominator is
+positive there, so it is a local homeomorphism of the height-one
+hyperplane at each point of the cone and preserves its interior.
+For $z\in D$ we have
+\[
+ B(s_\rho\cdot z,\rho)=-\frac{B(z,\rho)}{h(s_\rho z)}.
+\]
+By convexity the segment $[z,s_\rho\cdot z]$ lies in $D$ and meets
+$\rho^\perp$. Since $D$ is open in $\{h=1\}$, the relative boundary
+$\partial_D C_\rho=D\cap\rho^\perp$ contains a nonempty relatively
+open subset of the affine hyperplane $\{h=1\}\cap\rho^\perp$.
+Every such open subset affinely spans the slice, whose linear span
+is $\rho^\perp$. Hence $\operatorname{span}(\partial_D C_\rho)=\rho^\perp$.
+
+If $B$ is nondegenerate, the map $[v]\mapsto v^\perp$ is a
+homeomorphism from projective space to the Grassmannian of
+hyperplanes. Thus for each subsequence and each height-one point $x$,
 \[
  \operatorname{span}(\partial_D C_{\rho_{n_j}})\longrightarrow x^\perp
  \quad\Longleftrightarrow\quad \widehat{\rho}_{n_j}\longrightarrow x,
 \]
-where the limit on the left is in the Grassmannian of hyperplanes and
-each wall is assumed to meet $D$. This equivalence concerns the walls.
-The regions themselves can accumulate on a nontrivial segment: in the
-rank-five example of Proposition~\ref{prop:counterexample-convE-Q},
+where the limit on the left is taken in that Grassmannian.
+Nondegeneracy alone does not imply $D\ne\varnothing$. Adjoining an
+orthogonal finite rank-one factor to a nondegenerate indefinite
+system preserves nondegeneracy but confines the imaginary cone to
+the original proper subspace.
+
+The regions themselves can accumulate on a nontrivial segment.
+In the rank-five example of Proposition~\ref{prop:counterexample-convE-Q},
 take a dihedral chain in the first factor with attracting endpoint $x$
 on its positive side, and a limit root $y$ of the orthogonal second
 factor. Then $B(x,\rho_n)>0$ and $B(y,\rho_n)=0$. By convexity and
