@@ -1,0 +1,1341 @@
+% Self-contained source. Run pdfLaTeX twice.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,hmargin=1.15in,vmargin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Equality of limits of dominance chains under changes of Coxeter parameters},
+ pdfsubject={Convergence, parabolic subgroups and the faces contracted by recurrent galleries},
+ pdfkeywords={Coxeter groups, dominance, imaginary cone, limit roots}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Ccal}{\mathcal C}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\al}{\alpha}
+\newcommand{\be}{\beta}
+\newcommand{\eps}{\varepsilon}
+
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Pos}{Pos}
+\DeclareMathOperator{\ext}{ext}
+\DeclareMathOperator{\conv}{conv}
+\newcommand{\para}[1]{\smallskip\noindent\textbf{#1}\enspace}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\ee}{\mathfrak e}
+\title[Equality of limits of dominance chains]{Equality of limits of dominance chains\\ under changes of Coxeter parameters}
+\date{}
+\begin{document}
+\begin{abstract}
+For a finite-rank Coxeter system with a simple-root basis, we give
+a diagram criterion for two symmetric realizations to preserve
+equality of limits of dominance chains. It allows simultaneous changes
+on infinite edges and degenerate forms. A second criterion characterizes
+convergence of every chain. Equivalently, each recurrent gallery in a
+connected indefinite standard subsystem contracts exactly one ray of
+its closed imaginary cone. The proofs use a variance estimate and a construction with commuting parabolics.
+\end{abstract}
+\maketitle
+
+\section{Introduction and main results}\label{intro}
+
+Dominance is intrinsic to the abstract roots of a Coxeter system.
+Equality of limits can change with the representation. Consider a
+six-vertex path with all edges labelled $\infty$. Every realization has
+a divergent chain, yet the middle pairing can vary freely below $-1$
+without affecting the convergence of any chain or any equality of
+limits. Every other edge admits changes that separate two limits.
+
+\para{Realizations and chains.}
+Let $(W,S)$ be a Coxeter system of finite rank. An admissible form $B$
+on the space with basis $e_s=\alpha_s$ is symmetric, with diagonal one,
+entries $-\cos(\pi/m_{st})$ for finite off-diagonal labels and entries
+at most $-1$ for infinite labels. We allow a radical. An infinite edge $st$ is \emph{strict}
+if $B_{st}<-1$. Write $h(v)=\sum_s v_s$, $\wh v=v/h(v)$ for $h(v)>0$,
+and $r_\alpha v=v-2B(v,\alpha)\alpha$ for a real root $\alpha$.
+Identify positive roots across forms by their reflections. Write
+$\alpha\prec\beta$ if $\alpha\ne\beta$ and every element sending
+$\beta$ to a negative root sends $\alpha$ to a negative root.
+
+A \emph{chain} is an infinite sequence $\beta_1\prec\beta_2\prec\cdots$
+of positive roots. Let $\mathfrak D_B$ denote the chains for which
+$(\wh\beta_i)$ converges, and $\pi_B(C)$ the resulting limit of $C$.
+Two forms \emph{preserve equality} if for all $C,C'$ in their common
+domain $\mathfrak D_{B_1}\cap\mathfrak D_{B_2}$,
+\[
+  \pi_{B_1}(C)=\pi_{B_1}(C')\quad\Longleftrightarrow\quad
+  \pi_{B_2}(C)=\pi_{B_2}(C').
+\]
+
+\para{Two diagram tests.}
+Draw edges for $m_{ij}>2$. Write $N(T)$ for the vertices
+outside $T$ adjacent to it and $T^\perp=S\setminus(T\cup N(T))$.
+We say $I,J$ commute, written $I\perp J$, if $J\subseteq I^\perp$.
+A vertex meets a set if it is adjacent to some member. A subset is
+spherical or infinite according to its standard parabolic subgroup.
+A minimal infinite set is minimal under inclusion and is connected.
+A connected infinite subdiagram is affine if its Gram matrix is
+positive semidefinite and indefinite otherwise.
+
+Fix an infinite edge $\ee$. For each minimal infinite $J\subseteq
+\ee^\perp$ let $P_J$ be the component of $J^\perp$ containing $\ee$.
+Test the following condition, vacuous if $\ee^\perp$ is spherical.
+\begin{equation*}\tag{C}\label{C}
+ P_J\cap\{r\}^\perp\text{ is spherical for every such }J
+                 \text{ and every }r\in N(P_J).
+\end{equation*}
+Write $\mathcal F(B)=\{st:m_{st}=\infty,\ B_{st}=-1\}$.
+
+\begin{theorem}[Equality of limits]\label{main}
+Two admissible forms $B_1,B_2$ preserve equality if and only if
+$\mathcal F(B_1)=\mathcal F(B_2)$ and every infinite edge on which
+the forms differ satisfies \eqref{C}. When the two sets $\mathcal F$
+agree, preservation of equality is equivalent to
+$\mathfrak D_{B_1}=\mathfrak D_{B_2}$.
+\end{theorem}
+
+\begin{cor}\label{all}
+All pairs of realizations with strict parameters on every infinite edge
+preserve equality if and only if every infinite edge satisfies \eqref{C}.
+\end{cor}
+
+Our second test concerns convergence in the sense of
+\cite[Section~7.7]{DHR}. For every commuting pair of minimal infinite
+subsets $I,J$ require
+\begin{equation*}\tag{D}\label{D}
+ \text{deleting } N(I)\cap N(J) \text{ separates } I \text{ from } J .
+\end{equation*}
+\begin{theorem}[Universal convergence]\label{allconv}
+There exists an admissible form in which every chain converges if and only if
+\eqref{D} holds. In that case every chain converges in every realization.
+If \eqref{D} fails, each realization admits a chain with exactly two
+accumulation points.
+\end{theorem}
+
+This extends the rank, inertia and word-hyperbolic cases of
+\cite[Theorems~2.1 and~A.1]{ULR}. Sections~\ref{graph}--\ref{loc}
+locate a divergent chain using the galleries of \cite{CH}.
+Sections~\ref{var}--\ref{series} prove stability under strict changes
+satisfying \eqref{C}. Sections~\ref{bad}--\ref{changes} construct the
+counterexamples when either test fails. Section~\ref{pair} gives a
+geometric interpretation and examples.
+
+\section{Commuting subdiagrams and the two criteria}\label{graph}
+Call $I,s,t,J$ a configuration if $I\perp J$ are connected infinite
+subsets and $s,t$ are two further adjacent vertices, $s$ meeting
+$I$ and missing $J$, and $t$ meeting $J$ and missing $I$.
+Condition \eqref{D} fails exactly when a configuration occurs. Indeed
+a shortest surviving path has at least two internal vertices. Enlarge
+$I$ by all but the last two of them. Conversely choose minimal infinite
+subsets inside the two blocks of a configuration. Their common
+neighbors are among those of the original blocks and the path through
+$s,t$ extends to the smaller sets inside the two blocks.
+
+For a connected induced diagram $R$ let $\Gamma_R$ have the connected
+infinite subsets as vertices, with an edge between two subsets if they
+commute. All neighborhoods and perpendiculars inside $R$ are taken
+relative to $R$ unless specified otherwise. A component $\mathcal X$ of $\Gamma_R$ \emph{spans} $R$
+if it has at least two vertices and their union is $R$.
+
+\begin{lemma}\label{graphlem}
+If $\Gamma_R$ has a spanning component, $R$ contains a configuration.
+For an infinite edge $\ee$, the following are equivalent.
+\begin{enumerate}
+\item The edge fails \eqref{C}.
+\item Some connected induced $R$ has a spanning component containing
+the node $\ee$.
+\item There exist connected $P,J$ with $\ee\subseteq P$,
+$P\perp J$, $J$ infinite, and an exterior vertex $r$ meeting both
+but missing a connected infinite $I\subseteq P$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Start at any node $T$ of a spanning component, taking $T=\ee$ when
+proving (2) implies (3). Inside $R$ choose a maximal connected $P$
+containing $T$ and commuting with some connected infinite $J$.
+This is possible since $T$ has a neighbor in $\Gamma_R$.
+Every $r\in N_R(P)$ meets every connected infinite subset of
+$P^\perp$ in $R$, by maximality. If each such $r$ also met every
+connected infinite subset of $P$, a path in $\Gamma_R$ from $P$
+could never leave $P\cup P^\perp$. Each node along it would be entirely
+on one side of this partition, and every outside vertex would meet it.
+Since $P$ belongs to the component of $T$ via $J$, this contradicts
+spanning and connectedness of $R$. Thus some $r$ misses an infinite
+component $I$ of $P\setminus N(\{r\})$. A neighbor of $I$ in $P$
+must meet $r$, giving a configuration and proving (3) when $T=\ee$.
+
+For (3) implies (1) choose minimal infinite $J_0\subseteq J$.
+The component $P_{J_0}$ contains $P$. If $r$ lies outside it then
+$r$ witnesses failure. Otherwise follow a path from $r$ to $J_0$
+whose subsequent vertices belong to $J$. The first vertex outside
+$P_{J_0}$ misses $I$ and witnesses failure.
+Finally if \eqref{C} fails, take a connected infinite $I\subseteq P_J\cap\{r\}^\perp$ for a witnessing pair $J,r$. This gives (2) in
+$R=P_J\cup J\cup\{r\}$. Indeed $r$ meets $J$ by maximality of the
+component $P_J$. The nodes $\ee,P_J,I$ commute with $J$, and $I$
+also commutes with $J\cup\{r\}$. Their union is $R$.
+\end{proof}
+
+\begin{cor}[A polynomial test for a single edge]\label{poly}
+First restrict to the connected component containing $\ee$. If
+$\ee^\perp$ is spherical the test passes. Otherwise put
+\[
+  Z_{\ee}=\{v\in N(\ee):\ee^\perp\cap\{v\}^\perp
+                         \text{ is spherical}\}
+\]
+and let $P$ be the component containing $\ee$ after deleting $Z_{\ee}$.
+Then \eqref{C} holds precisely when
+\[
+ P^\perp\text{ infinite},\qquad
+ P\cap\{v\}^\perp\text{ spherical for all }v\in Z_{\ee},
+\]
+and the same test passes recursively inside $P$.
+\end{cor}
+\begin{proof}
+Assume \eqref{C} and choose a maximal connected $P_*$ containing
+$\ee$ and commuting with an infinite subset. Every exterior neighbor
+of $P_*$ meets every connected infinite subset of $P_*^\perp$ by
+maximality, and of $P_*$ by Lemma~\ref{graphlem}(3). In particular it
+meets $\ee$. Hence $\ee^\perp\subseteq P_*\cup P_*^\perp$, a union
+with no cross edges. This gives $N(P_*)\subseteq Z_{\ee}$. A vertex
+of $N(\ee)$ inside $P_*$ misses $P_*^\perp$, so the reverse inclusion
+holds. Thus $P_*=P$.
+
+Conversely $N(P)=Z_{\ee}$ by definition. Every vertex there meets
+every connected infinite subset on either side of
+$P\cup P^\perp$, since $P^\perp\subseteq\ee^\perp$.
+In any induced subdiagram containing $\ee$, a commuting path starting
+at $\ee$ must stay in this union, with each node entirely on one
+side. If this path component spans a connected
+induced diagram, that diagram must lie wholly in $P$ by connectedness.
+The recursion excludes precisely this case by Lemma~\ref{graphlem}.
+Also \eqref{C} is inherited by induced subdiagrams containing
+the edge, by the same lemma. Whenever the two displayed checks pass,
+$P$ is strictly smaller. At most $|S|$ rounds are needed, each with
+$O(|S|)$ tests for spherical type and elementary graph operations.
+The finite Coxeter classification permits each such test in polynomial
+time on the labelled diagram.
+\end{proof}
+
+\section{Carrying galleries and contracted faces}\label{cones}
+
+We may assume $W$ infinite. Let $V_+$ be the nonnegative simple-root cone and $E$ the accumulation set of
+the normalized positive roots. We use
+\cite[Section~2 and proof of Proposition~4.19]{DHR} and \cite[Thm.~2.7 and Cor.~2.11]{HLR}.
+\[
+ K=\{v\in V_+:B(v,\al_s)\le0\ \forall s\},\qquad
+ K\subseteq\Ccal=\R_{\ge0}\conv E=\bigcap_{w\in W}wV_+,\qquad
+ B(\Ccal,\Ccal)\le0.
+\]
+Here $\Ccal$ is the closed imaginary cone. All points of $E$ are isotropic.
+Only finitely many positive roots have height below a fixed bound.
+Use subscripts $J$ for the standard subsystem in $V_J=\sum_{s\in J}\R e_s$.
+Its roots are $\Phi\cap V_J$, characterized by reflections in $W_J$.
+Each real root has connected support. Comparability is equivalent to pairing at
+least one \cite[Lemma~3.2(v)]{Fu}, so comparisons in a subsystem
+agree with the ambient ones by the sign criterion. A fixed element
+inverts only finitely many positive roots. Thus every positive root
+has finitely many predecessors and any fixed translate acts
+projectively on the accumulation set of a chain after a finite cut.
+
+\para{The carrying gallery.}
+An infinite reduced word $\mathbf s$ with prefixes $u_n$ carries a
+chain if its walls $u_{n-1}e_{s_n}$ include all chain roots.
+By \cite[Theorem~2.1]{CH} we can rebase any chain, translating by
+an inverse prefix and dropping finitely many terms, so that a
+recurrent gallery carries the tail in a connected infinite subsystem
+$J$. Recurrence means that every letter of $J$ occurs infinitely often. This reduction uses
+the same abstract labels in both forms. An affine carrier has a unique
+limit direction \cite[Corollary~2.16]{HLR}.
+
+In indefinite type let $L$ be the accumulation set of the normalized
+walls and put
+\begin{equation}\label{face}
+ F_J(\mathbf s)=\{z\in\Ccal_J:u_n^{-1}z\longrightarrow0\},\qquad
+ D_J=F_J(\mathbf s)\cap\{h=1\}.
+\end{equation}
+By \cite[Lemma~2.3 and Theorem~3.1]{CH}, $F_J(\mathbf s)$ is a closed face of $\Ccal_J$, $D_J=\conv L$ is a face of
+$\conv E_J$ and, outside a fixed finite set of walls, every wall
+pairs strictly positively with every $z\in D_J$. Each such wall is
+strictly dominated by every sufficiently late wall. These statements
+apply to any recurrent gallery in $J$. Indeed the eventual dominance
+assertion of \cite[Lemma~2.3]{CH} already produces a carried chain by
+successive choices. Any two members of $F_J(\mathbf s)$ are orthogonal
+by invariance under $u_n^{-1}$ and convergence to zero.
+
+For $z\in D_J$ and $g\in W_J$ we have
+\begin{equation}\label{full}
+                              \supp(gz)=J.
+\end{equation}
+Indeed, for every late carried root $\beta_i$, $g\beta_i>0$ and
+$B(gz,g\beta_i)>0$. Thus $r_{g\beta_i}(gz)\in V_+$ gives
+$\supp(g\beta_i)\subseteq\supp(gz)$. By
+\cite[Corollary~2.4]{CH} the reflections of this tail have parabolic
+closure $W_J$, unchanged by conjugating by $g$. Hence \eqref{full}.
+
+Call two chains cofinal if each term of either is dominated by a
+term of the other. Their carrying galleries may differ.
+
+\begin{lemma}\label{cofinal}
+Two chains with the same normalized limit either are cofinal, or a
+single group element sends both tails into the same connected affine
+standard subsystem.
+\end{lemma}
+\begin{proof}
+If both carriers are indefinite, the common limit pairs strictly
+positively with both tails, by the carrying results applied separately
+and then pulled back. Thus each fixed tail root pairs to more than one
+with all sufficiently late roots of the other chain, since their
+heights tend to infinity. Comparability and finiteness of predecessors
+give cofinality.
+
+If one carrier is affine, rebase both chains by its prefix. The common
+limit $\delta_J$ has positive coordinates on $J$ and pairs strictly
+negatively with every exterior neighbor of $J$. Its pairings with all
+other simple roots are zero. For each root $\beta$ of the second tail, $B(\delta_J,\beta)\ge0$
+by passing to the limit in the dominance inequality. Thus
+$\supp\beta\subseteq J\cup J^\perp$.
+By convergence the connected support eventually meets $J$,
+so it lies in $J$.
+\end{proof}
+
+\begin{lemma}\label{eqthm}
+Two forms preserve equality exactly when both their sets
+$\mathcal F$ and their convergence domains agree.
+\end{lemma}
+\begin{proof}
+A chain converging in just one form gives two subsequences with
+distinct limits in the other. If $\mathcal F$ changes, take the two
+positive dihedral chains on the changed edge \cite[(3.1)--(3.2)]{Fu}.
+For $c=-B_{st}$ the recurrence $\rho_{n+1}=2c\rho_n-\rho_{n-1}$
+gives a common null direction when $c=1$ and distinct ones when $c>1$.
+
+Conversely suppose both sets agree and take two chains with a
+common limit in one form. In the cofinal case of Lemma~\ref{cofinal}
+interleave subsequences into one chain. It converges in both forms,
+forcing the two limits to agree in the second. In the affine case
+the same translate places both tails in the same subsystem in both
+forms. It stays affine since a connected affine diagram containing
+an infinite edge consists of just that edge with pairing $-1$.
+Interchange the forms.
+\end{proof}
+
+\section{Localization of divergent chains}\label{loc}
+
+\para{From a face to two directions.}
+Fix a divergent chain. Rebase it as in Section~\ref{cones} and write
+$S$ for the resulting connected indefinite subsystem. Its carrying
+gallery has at least two normalized wall accumulation points. Choose
+two distinct $x,y\in\ext D_S$ and set $p=x+y$. By \eqref{face} and
+\cite[Theorem~3.1]{CH}, both rays are extreme in $\Ccal$ and
+$u_n^{-1}p\to0$. They are isotropic and mutually orthogonal. In
+particular, $p$ is isotropic and for every $M>0$,
+\begin{equation}\label{ext}
+                     My-x\notin\Ccal,\qquad Mx-y\notin\Ccal.
+\end{equation}
+Otherwise one extreme ray would decompose using the other. The
+points $x,y$ need not be limits along the original chain. Strict
+positivity on its tail suffices.
+
+\para{A gallery parametrized by $\tau$.}
+We construct a second gallery from the path $p+\tau k$.
+Choose $k$ in the interior of $K$, for instance a positive eigenvector
+of the Gram matrix for its least eigenvalue. Write
+$\ell_0=-B(k,\cdot)$, so $\ell_0\asymp h$ on $V_+$. Throughout,
+$\lesssim$ denotes an inequality up to a fixed positive factor and
+$\asymp$ denotes two such inequalities. For this new gallery let
+$w_n=r_1\cdots r_n$ be the prefixes, identifying letters with
+their simple reflections. Write
+\[
+   \rho_i=w_{i-1} e_{r_i},\qquad H_i=\ell_0(\rho_i),\qquad
+   P=w^{-1}p,\qquad X=w^{-1}k
+\]
+at prefix $w$, and call a simple reflection step a firing.
+
+Move $p+\tau k$ into $K$ as $\tau$ decreases from infinity to zero.
+This is a piecewise linear construction. For any $\tau>0$ only
+finitely many positive roots have nonnegative pairing with $p+\tau k$,
+since $r_\beta p\in V_+$ gives $2B(p,\beta)h(\beta)\le h(p)$ and
+$-B(k,\beta)\asymp h(\beta)$. The same holds uniformly on $\tau\ge b$
+for each $b>0$. All pairings are negative for large $\tau$. The thresholds of
+positive sign changes are
+$B(p,\beta)/\ell_0(\beta)$ for $B(p,\beta)>0$. At each threshold
+descend into $K$ for a parameter just below it by reflecting at
+positive simple pairings. Each step adds a new wall with positive
+pairing for the current parameter. Indeed all earlier inversions have
+positive pairing, so a new positive firing cannot undo one. This
+gives a reduced word, and the finite procedure inverts all roots
+of positive pairing since a vector in $K$ pairs nonpositively with
+every positive root. Ties may be traversed in any such reduced order.
+
+At step $i$ only the $r_i$-coordinates of $P,X$ change, with
+$\Delta X_{r_i}=2H_i>0$ and $\Delta P_{r_i}=-\tau\Delta X_{r_i}$.
+Consequently $V=P+\tau X$ is continuous even at ties and lies in $K$.
+As $\tau\downarrow0$, the vector $V$ decreases
+and $V/\tau$ increases coordinatewise, since between firings
+\[
+                 \frac{dV}{d\tau}=X,\qquad
+                 \frac{d(V/\tau)}{d\tau}=-\frac{P}{\tau^2}.
+\]
+A reduced word applied to a vector in $K$ adds nonnegative coordinates
+by \cite[(3.2)]{CH}. Thus $h(V)\le
+h(u_n^{-1}(p+\tau k))$ for every fixed prefix of the carrying gallery.
+First letting $\tau\downarrow0$ and then $n\to\infty$ gives
+$0\le P\le V\to0$. By \eqref{full} every coordinate of $P$ is positive
+at every finite stage. Since only its own letter changes a coordinate,
+each letter recurs. Hence $X_i\to\infty$ for every $i$, as the
+$H_i$ are uniformly bounded below. Both summands $w^{-1}x,w^{-1}y$
+of $P$ tend to zero. The wall set is precisely
+$\Pos(p)=\{\rho\in\Phi^+:B(p,\rho)>0\}$ and contains the rebased
+chain tail. On every such wall $x,y$ pair positively, by the
+common positive set in \cite[Lemma~2.3]{CH} for the carrying gallery.
+
+\para{Descent.}
+For $p\in\Ccal$ reflect successively at a simple root of largest positive
+pairing, stopping if none exists. The vectors decrease coordinatewise
+to $v\in K$, since in the infinite case the height drops tend to zero.
+If $q\in\Ccal$ is orthogonal to $p$, then along the same reflections
+$q$ also decreases coordinatewise. This follows at each step from
+\[
+   B(p,\gamma)B(q,\gamma)\ge0
+     \quad\text{whenever } B(p,q)=0,\quad \gamma\in\Phi,
+\]
+by applying $B(r_\gamma p,q)\le0$. At any letter used infinitely
+often the limit of either descent has zero simple pairing.
+Each connected component of the set of recurrent letters is infinite
+type. Otherwise after the last nonrecurrent letter its restriction
+would range over a finite orbit, while the corresponding coordinates
+strictly decrease at each of its steps.
+
+We repeatedly use one consequence of Perron--Frobenius. If a
+nonnegative vector pairs to zero with every vertex of a connected
+infinite set $T$, then it is zero on $N(T)$, and also on $T$ if $T$
+is indefinite. In fact the restricted Gram matrix times the restricted
+vector is nonnegative. A positive left eigenvector for the least
+eigenvalue, which is nonpositive, proves both assertions. In
+particular a nonzero vector in $\Ccal$ has an infinite support
+component, since otherwise it has positive square.
+
+\para{Labels from commuting subdiagrams.}
+Use as labels the components of $\Gamma_S$ with at least two nodes
+and the singleton components with an affine node. If $H$ belongs to
+such a component, every connected infinite subset of $H$ belongs
+to it too, by the same commuting partner or by affine minimality.
+
+For $0\ne b\in\Ccal$ each component $H$ of $\supp b$ is infinite and
+$b_H\in\Ccal$. Indeed $W_H b_H$ is nonnegative by restriction of
+$W_H b$. The subsystem cone identity puts $b_H$ in $\Ccal_H\subseteq
+\Ccal$, the inclusion following from inclusion of limit sets.
+Positive definiteness excludes a spherical component. Say that $b$
+has label $\mathcal X$ if every such $H$ belongs to $\mathcal X$.
+
+\begin{lemma}\label{span:orth}
+For orthogonal nonzero $b,d\in\Ccal$, if both have labels they agree.
+Both have labels whenever $\Pos(b)\cap\Pos(d)=\varnothing$,
+where $\Pos(b)=\{\gamma\in\Phi^+:B(b,\gamma)>0\}$.
+\end{lemma}
+\begin{proof}
+In the preceding descent take $T$ to be a component
+of the terminal support, or in an infinite descent a component of
+the recurrent letters. In both cases $T$ is infinite and the limit
+of an orthogonal partner vanishes on $N(T)$, by orthogonality to a
+vector in $K$ or by the Perron--Frobenius observation there.
+
+Suppose both vectors have labels. Descend a support component
+$b_H$ with partner $d$, using $B(b_H,d)=0$ by nonpositivity.
+Then $T\subseteq H$. If the partner tends to zero it was supported in
+$H$ since only letters in $H$ occur. Otherwise a support component of
+its limit still belongs to the label of $d$ by monotonicity, and lies
+in $T$ or in $T^\perp$. Either way the labels agree.
+
+Now assume the positive pairing sets are disjoint. Descend $d$.
+The partner $b$ is fixed at each step by the sign rule, and
+disjointness persists since a simple reflection permutes the other
+positive roots. Thus $\supp b\subseteq T\cup T^\perp$.
+If $T$ is indefinite, no support component of $b$ lies in $T$.
+For infinite descent this follows from Perron--Frobenius. At a
+terminal vector $v\in K$, the vertices in $T$ pairing to zero with
+$v$ form a proper subset. On each of its connected components $L$
+the restricted Gram matrix satisfies $G_Lv_L\ge0$ with a strict
+entry from the rest of $T$. A positive least eigenvector shows $L$
+is spherical. Thus $T$ is affine or has an infinite commuting partner.
+Every support component of $b$ belongs to the component of
+$\Gamma_S$ containing $T$. Interchange $b,d$.
+\end{proof}
+
+\begin{prop}\label{localization}
+One component $\mathcal X$ spans $S$. For every limit of $\wh P$ or
+$\wh X$ along a subsequence, each support component that is affine
+or has an infinite commuting partner belongs to $\mathcal X$.
+\end{prop}
+\begin{proof}
+Write $x_n=w_n^{-1}x$, $y_n=w_n^{-1}y$, $P_n=x_n+y_n$,
+$X_n=w_n^{-1}k$. Take any joint subsequential limit
+\[
+        (x_n/h(P_n),y_n/h(P_n),\wh X_n)\to(u,v,a).
+\]
+At least one of $u,v$ is nonzero, say $u$. We first find
+$0\ne b\in\Ccal$ orthogonal to $u,a$ with $\Pos(b)\cap\Pos(u)=\varnothing$.
+
+For any $\eps>0$, \eqref{ext} and the cone identity give a translated
+coordinate $f=\ell_i\circ g$ with $f(x)<\eps f(y)$, where $\ell_i$
+is the $i$th coordinate. Since $x,y\in\Ccal$, necessarily $f(y)>0$.
+For a reduced expression
+$gw_n=s_1\cdots s_m$, telescoping the successive changes of that
+coordinate, as in the prefix calculation of \cite[Section~3]{CH}, gives
+\[
+ f(w_n z)=\ell_i(z)-B(D_n,z),\qquad
+ D_n=2\sum_{j:s_j=i}s_m\cdots s_{j+1}e_i .
+\]
+The suffix roots are distinct and positive. Now
+$-B(D_n,y_n)=f(y)-\ell_i(y_n)\to f(y)>0$ while $y_n\to0$,
+so $h(D_n)\to\infty$. Any further limit $b_\eps$ of $\wh D_n$
+belongs to $\Ccal$, since every fixed translate negates only
+finitely many of the distinct suffix roots, with uniformly bounded
+total negative contribution.
+
+Testing on $X_n$ gives $-B(D_n,X_n)=f(k)-\ell_i(X_n)$, hence
+$B(b_\eps,a)=0$. Testing on $x_n,y_n$ and dividing by
+$h(D_n)h(P_n)$ gives
+\[
+                  0\le -B(b_\eps,u)\le\eps(-B(b_\eps,v)).
+\]
+Indeed $f(x)-\ell_i(x_n)<\eps(f(y)-\ell_i(y_n))$ eventually.
+For $\gamma\in\Pos(b_\eps)$, $f(w_n\gamma)\to-\infty$ on this
+subsequence. Hence $w_n\gamma<0$ eventually, since $g$ negates only
+finitely many positive roots. Then $-w_n\gamma$ is a gallery wall,
+so $B(x_n,\gamma)\le0$ and $B(u,\gamma)\le0$.
+Any limit of $b_\eps$ as $\eps\downarrow0$ gives the required $b$.
+
+By Lemma~\ref{span:orth}, $u,b$ have a common label. If $v\ne0$ it
+also has a label by symmetry, the same one by $B(u,v)=0$.
+Label the triple accordingly. Since $u+v$ is orthogonal to $u$ and
+$a$ to $b$, every support component in the assertion has this label
+by restriction, nonpositivity and the lemma.
+
+The parts of the cluster set with fixed label are closed. Indeed,
+take a summand nonzero at the limit and pass to a fixed support for
+that summand along the approximating triples. Each remaining support
+component inherits its label. For consecutive prefixes with a fixed
+next letter $s$, the limiting summand $u\ne0$ becomes
+$su/h(s(u+v))$. The two supports are nested because only one
+coordinate changes. Their labels therefore agree. Assigning each
+late triple to the nearest of the finitely many disjoint compact
+parts gives an eventually constant label $\mathcal X$, since infinitely
+many changes would give consecutive limits of different labels.
+
+Let $M$ be the union of the nodes of $\mathcal X$. If $s\in N(M)$,
+it meets every node. Otherwise along a path the last node it meets
+could be enlarged by $s$ while still commuting with the next.
+But $s$ recurs, and at any consecutive limit for that letter we may take a
+nonzero summand $u$. Then $su$ would acquire a positive $s$-coordinate while retaining the label
+$\mathcal X$, impossible. Thus $M=S$ by connectedness, and $S$ is
+indefinite so a singleton affine label cannot suffice.
+\end{proof}
+
+By Lemma~\ref{graphlem}, divergence forces a configuration, proving
+sufficiency of \eqref{D} in Theorem~\ref{allconv}. From now on let
+$\ee=\{s,t\}$ satisfy \eqref{C} in the original diagram with both
+endpoints in the reduced subsystem. Then $\ee\notin\mathcal X$.
+In particular,
+\begin{equation*}\tag{*}\label{omit}
+ \text{no support component of a limit of $\wh P$ or $\wh X$
+ lies in $\ee^\perp$.}
+\end{equation*}
+Such a component would have $\ee$ as a commuting partner.
+
+\section{A variance estimate and sampling}\label{var}
+
+Fix the edge $\ee=\{s,t\}$ of \eqref{omit}. In this section all vectors
+are computed in a single realization. We compare the images of two
+interior vectors under the same prefixes. Their coordinate ratios have
+a weighted variance bounded away from zero, whereas the integral of
+the squared differences along edges is finite.
+
+Assume the edge is strict. Write $c=-B(e_s,e_t)>1$, $b_{ij}=-B(e_i,e_j)$ for $i\ne j$, and
+$u=-\log\tau$. Set
+\[
+ Z=V/\sqrt\tau=Y+Q,\quad Y=P/\sqrt\tau,\quad Q=\sqrt\tau X,\quad
+ d_i=-B(V,e_i),\quad \delta_i=d_i/\sqrt\tau .
+\]
+All $\delta_i\ge0$. For $E_0=-B(p,k)>0$ we have at late times
+\begin{equation}\label{normK}
+ \sum_i Z_i\delta_i=-B(Z,Z)=2E_0-\tau B(k,k)\asymp 1,
+ \qquad (c-1)Z_s Z_t\le -B(Z,Z).
+\end{equation}
+For the inequality take the summand with the smaller endpoint coordinate.
+
+Put $a_0=B(k,x)/B(k,p)\in(0,1)$. Choose $k',k-k'$ interior to $K$
+with $B(k',x-a_0p)\ne0$. Otherwise $x-a_0p$ lies in the radical by
+openness. It would be fixed by $W$ and tend to zero under the inverse
+prefixes, although $x,p$ are independent. Define
+\[
+ X'=w^{-1}k',\quad R_i=X'_i/X_i\in(0,1),\quad
+ \omega_i=d_i X_i=\delta_i Q_i,\quad F=\sum_i\omega_i R_i^2 .
+\]
+Indeed $X'$ and $X-X'$ remain positive by the firing formula.
+The total weight is $-B(V,X)=E_0-\tau B(k,k)$. At a firing only a coordinate
+of zero weight changes its ratio, so $F$ is continuous. Between firings
+$d_i'=\tau B(X,e_i)$, with derivative in $u$. Expanding gives
+\begin{equation}\label{rev}
+ F'=\tau B(k',k')-\mathcal D,\qquad
+ \mathcal D=\sum_{i<j} b_{ij}Q_i Q_j(R_i-R_j)^2 .
+\end{equation}
+In particular $\int_{u_0}^\infty\mathcal D\,du<\infty$ since $F\ge0$.
+
+We claim $\min_q\sum_i\omega_i(R_i-q)^2$ stays bounded away from
+zero. Write $B=A-L$ as a difference of nonnegative quadratic forms
+\[
+ A(v)=\sum_{i<j}b_{ij} Z_iZ_j(v_i/Z_i-v_j/Z_j)^2,\qquad
+ L(v)=\sum_i\delta_i v_i^2/Z_i .
+\]
+For the minimizing $q\in[0,1]$ let $v=\sqrt\tau(X'-qX)$ and
+$r=w^{-1}(x-a_0p)/\sqrt\tau$. Then $|r_i|\le Y_i$ and
+\[
+ L(v)\le\sum_i\omega_i(R_i-q)^2,\qquad
+ L(r)\le\sum_i\delta_iY_i=E_0 .
+\]
+Also $B(v,v)=O(\tau)$ and $B(r,r)=0$. If the variance tended to
+zero along a subsequence, so would $A(v)$ and $L(v)$. Cauchy--Schwarz
+in both forms would force $B(v,r)=B(k',x-a_0p)$ to vanish.
+
+\para{Sampling before the next firing.}
+Call a parameter outside the firing times regular. For regular $\tau$ let $J_t(\tau)$
+be the integral of $\mathcal D\,du$ up to the next $t$-firing,
+starting at the sample. Recall that time runs towards smaller parameters.
+
+\begin{lemma}\label{sample}
+There is no sequence of such samples $\tau\to0$ satisfying
+\[
+                  \mathcal D(\tau)+J_t(\tau)=o(Q_t(\tau))
+\]
+and any one of the following three conditions.
+\begin{enumerate}
+\item $Z$ is bounded on $\{s\}\cup N(\{s\})$ and
+$\mathcal D=o(Q_s Q_t)$.
+\item $Z_s\to\infty$.
+\item $Z$ tends to zero on $\{s\}\cup N(\{s\})$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In each case $Z_t$ is bounded, by \eqref{normK} in (2).
+Thus $\mathcal D\to0$. Pass to subsequences so all coordinates
+of $Q,Z$ have limits in $[0,\infty]$ and all weights and ratios
+converge. We show $R_j-R_t\to0$ whenever $\omega_j$ has positive
+limit, contradicting the variance bound by taking $q=R_t$.
+
+The vectors $V,Z,X,Q$ all belong to $\Ccal$. If $U\subseteq S$ and vectors
+in $\Ccal$ converge on $U$ and vanish in the limit on $N(U)$,
+the limiting restriction belongs to $\Ccal_U$. Indeed the coordinates
+on $U$ of any fixed $W_U$-translate depend only on these coordinates
+and their exterior neighbors. Apply the cone identity in $U$.
+In particular for connected affine $H$ and $D\in\Ccal$,
+\begin{equation}\label{partial}
+ h(D_{N(H)})\le\eps h(D_H)
+     \quad\Longrightarrow\quad
+ D_l\gtrsim h(D_H)\quad(l\in H)
+\end{equation}
+for some fixed $\eps>0$. Otherwise normalize by $h(D_H)$ and take
+a limit as $\eps\to0$. The only possible limit on $H$ is its
+strictly positive height-one null vector.
+
+\para{Large coordinates.}
+Let $H$ be a component of the vertices with $Z_l\to\infty$, and
+put $\lambda=h(Z_H)$. For its Gram matrix $G_H$ we have
+\[
+ (G_H Z_H)_l=\sum_{j\notin H} b_{lj}Z_j-\delta_l=O(1)\quad(l\in H).
+\]
+Here $\delta_l\to0$ by \eqref{normK}. Testing on a positive least
+eigenvector forces the least eigenvalue to be zero. Hence $H$ is
+affine, $Z_l\asymp\lambda$ on $H$ by \eqref{partial}, and
+$\delta_l=O(1/\lambda)$ there. Testing again on the same eigenvector
+gives $Z_j=O(1/\lambda)$ throughout $N(H)$.
+
+All such components $H$ belong to $\mathcal X$. For a largest one, $h(Z)=O(\lambda)$
+and one of $Y,Q$ has height at least $\lambda/2$ on $H$ along a
+subsequence. Its normalized limit has a support component inside $H$,
+necessarily all of $H$ by affine minimality. Use
+Proposition~\ref{localization}. The other large components commute
+with this one. As $\ee\notin\mathcal X$, each $H$ must contain or
+meet an endpoint. In (1) and (3) none contains or meets $s$. In (2)
+the component through $s$ meets $t$ and all others miss $s$.
+Thus every $H$ meets $t$.
+
+If $j\in H$ has positive limiting weight, $Q_j\gtrsim\lambda$.
+By \eqref{partial} all coordinates of $Q_H$ are comparable to
+$\lambda$. Following a path from $t$ through $H$ gives $R_j-R_t\to0$
+by $\mathcal D=o(Q_t)$.
+
+\para{Neighbors.}
+Suppose $j\ne t$ of positive limiting weight neighbors a large
+component. Choose a largest such $H$ adjacent to $j$, fixed on a
+subsequence. Then $\delta_j=O(\lambda)$, so $Q_j\asymp1/\lambda$.
+Put $m=h(V_H(\tau))=\lambda\sqrt\tau$. Follow $V(v)$ from the
+sample until $h(V_H(v))=m/2$, possible by continuity and $V\to0$.
+Throughout this interval
+\[
+ h(V_{N(H)}(v))=O(m/\lambda^2)
+\]
+by coordinatewise decrease. Thus $V_l(v)\asymp m$ on $H$ by
+\eqref{partial}. No neighbor can fire, since its simple pairing
+is strictly negative. In particular the interval precedes the next
+$t$-firing. The $X$-coordinates and ratios on $N(H)$ are constant,
+with $X_j\asymp 1/m$ and every neighboring $X_i=O(1/m)$.
+
+Let $l(v)=h(X_H(v))$. When $l(v)\ge C/m$ for a sufficiently large
+constant, \eqref{partial} makes all $X$-coordinates on $H$ comparable
+to $l(v)$. Along a path from $t$ through $H$ to $j$ every product
+of adjacent $X$-coordinates is then $\gtrsim X_t l(v)$.
+Cauchy--Schwarz along this bounded-length path gives
+\[
+ \mathcal D(v)\gtrsim v X_t l(v)(R_t-R_j)^2 .
+\]
+Over the full interval $\int l(v)\,|dv|=m/2$ because $dV/dv=X$
+between firings. Removing $l(v)<C/m$ costs at most
+$C\tau/m=o(m)$. Integration against $|dv|/v$ gives
+$J_t(\tau)\gtrsim m X_t(R_t-R_j)^2
+=\lambda Q_t(R_t-R_j)^2$, proving the desired agreement.
+
+\para{Remaining vertices.}
+Remove all large components and their neighbors, leaving $U$.
+The limit of $Q_U$ lies in $\Ccal_U$ by the restriction observation.
+Each support component is infinite and contains or meets $s$ or $t$.
+Indeed it commutes with every large component, so belongs to
+$\mathcal X$ if any exist. Otherwise use \eqref{omit} on the
+normalization of the limit when nonzero. Positive limiting weight
+in $U$ requires a positive limiting coordinate since $\delta$ is
+bounded there. Ratios agree along paths of positive limiting coordinates.
+An edge to $t$ suffices by $\mathcal D=o(Q_t)$. In (1) an edge to $s$
+also suffices since $\mathcal D=o(Q_sQ_t)$ gives $R_s-R_t\to0$ and
+$\mathcal D=o(Q_s)$. In (2) and (3) the support in $U$ cannot contain
+or meet $s$. This exhausts the positive limiting weights.
+\end{proof}
+
+\section{Summability and stability under parameter changes}\label{series}
+
+We first estimate how much a run of one endpoint can affect all
+subsequent walls. The sum of these bounds will control the effect
+of changing $B_{st}$, without any smallness assumption on the change.
+
+Keep only $s,t$ in the letter sequence to define maximal runs of
+equal letters. All prefixes and times still refer to the full gallery.
+Let $T_t$ be the last firing parameter of a $t$-run, $T_s$ the first
+of the following $s$-run and $T'_t$ the next $t$-firing after that.
+On the gap $[T_s,T_t]$ use the moving prefix after the last $t$ and before
+the first $s$, including all intervening letters. Define
+\[
+ A=X_t,\qquad a=P_s,\qquad M=\max_{T_s\le v\le T_t}d_s(v)/v,
+ \qquad I=\int_{T'_t}^{T_t}\mathcal D(v)\,\frac{dv}{v}.
+\]
+The first two values are constant on the gap, and $X_t=A$ until the next $t$.
+
+\begin{prop}\label{sumrev}
+For every sufficiently late run,
+\[
+                         A(a+1/M)\lesssim I .
+\]
+Thus both $\sum Aa$ and $\sum A/M$ converge, also with $s,t$
+interchanged.
+\end{prop}
+\begin{proof}
+At a $t$-firing, $V_t\ge cV_s$ by the zero pairing, and conversely
+$V_s\ge cV_t$ at an $s$-firing. As $V$ decreases and $V/v$ increases
+in forward time, opposite firings are separated by a factor at least
+$c^2$ in parameter. Immediately before a $t$-firing $P_t\ge cP_s$,
+and immediately after it $X_t\ge cX_s$, by the signs of the
+increments. The analogous statements hold at $s$.
+
+In particular $X_s\le A/c$ on the gap and $P_t\le a/c$ until $T'_t$,
+using the first $s$-firing. Evaluating $V_t\ge cV_s$ at $T_t$ and
+$V_s\ge cV_t$ at $T_s$ gives
+\begin{equation}\label{timebound}
+ a\lesssim T_t A,\qquad V_t(T_t)\lesssim T_t A,\qquad
+ T_s A\lesssim a,\qquad V_s(T_s)\lesssim a .
+\end{equation}
+Also $Aa\le Z_s Z_t=O(1)$ on the gap, whence $a^2\lesssim T_t$.
+At $T_t$, $d_s\ge c V_t-V_s\ge(c-1/c)V_t$ gives $M\gtrsim A$.
+
+If the asserted bound fails, pass to runs with $I=o(A(a+1/M))$.
+We produce samples contradicting Lemma~\ref{sample}. Throughout
+$(T'_t,T_t)$ one has $Q_t=A\sqrt v$ and $J_t(v)\le I$.
+
+\para{When $aM$ stays bounded away from zero.}
+On this subsequence $I=o(Aa)$. Put $\sigma=(1+c^{-2})/2$ and take the first
+$s$-firing at which $P_s$ drops to at most $\sigma a$. Its parameter
+$T$ exists since just before $T'_t$ we have $P_s\le P_t/c\le a/c^2$.
+
+If $a/\sqrt T$ is bounded, use the interval $[T/c,T_s]$.
+It precedes the next $t$ since $T'_t\le T/c^2$. There $Z_s$ and all its neighboring coordinates are bounded, by
+the zero pairing at $T_s$, \eqref{timebound} and decrease of $V$.
+Moreover $Q_t\gtrsim Aa$ and
+\[
+ \int_{T/c}^{T_s} Q_t Q_s\,\frac{dv}{v}
+ =A\int_{T/c}^{T_s}X_s(v)\,dv
+ \ \ge\ (1-1/c)(1-\sigma)Aa .
+\]
+Indeed an increment $\Delta X_s$ at parameter $v_l\in[T,T_s]$
+contributes at least $(v_l-T/c)\Delta X_s$ to the second integral
+before multiplication by $A$. The sum of $v_l\Delta X_s$ is the
+drop in $P_s$ through $T$, including all firings tied at $T$. With respect to $Q_t Q_s\,dv/v$,
+the average of $\mathcal D/(Q_tQ_s)$ on this interval is at most
+$I/((1-1/c)(1-\sigma)Aa)=o(1)$. A regular sample with
+$\mathcal D=o(Q_tQ_s)$ also satisfies $I=o(Q_t)$, contradicting case (1).
+
+Otherwise pass to $a/\sqrt T\to\infty$. Choose $L\to\infty$ so
+slowly that $T<a^2/(cL)$ and $I=o(Aa/\sqrt L)$.
+The window $[a^2/(cL),a^2/L]$ lies in $(T,T_t)$ since
+$a^2\lesssim T_t$. There $P_s\ge\sigma a$, so $Z_s\to\infty$
+and $Q_t\asymp Aa/\sqrt L$. Its fixed logarithmic length gives a
+regular sample with $\mathcal D+I=o(Q_t)$, contradicting case (2).
+
+\para{When $aM\to0$.}
+Now $I=o(A/M)$. We have $M\sqrt{T_t}\gtrsim1$. Otherwise on a
+subsequence $Z_t$ and its neighbors vanish at $T_t$ by
+\eqref{timebound}, the firing identity and $A\lesssim M$.
+Then $\delta_s\le M\sqrt{T_t}\to0$, forcing all neighbors of $s$
+to vanish as well. Since $h(Z)$ is bounded below by \eqref{normK},
+one of $Y,Q$ would have a normalized limit supported in
+$\ee^\perp$, contrary to \eqref{omit}.
+
+Choose $\eta\downarrow0$ slowly with $aM+IM/A=o(\eta)$ and put
+$T_0=\max(T_s,\eta^2/M^2)$. The window $[T_0,cT_0]$ lies in
+the gap, and $Q_t\ge\eta A/M$. If $T_0=T_s$, the firing identity
+and \eqref{timebound} give $Z_s$ and all its neighbors of size
+$O(a/\sqrt{T_s})=o(1)$ throughout, using $V(v)/v\le V(T_s)/T_s$.
+Otherwise $Z_s\le a/\sqrt v+\sqrt v A/c=O(aM/\eta+\eta)=o(1)$
+and $\delta_s\le M\sqrt v=O(\eta)$, with the same conclusion.
+A regular sample with $\mathcal D+I=o(Q_t)$ now contradicts case (3).
+
+These cases suffice after subsequence extraction. Finally the
+intervals defining $I$ have disjoint interiors for distinct $t$-runs.
+Sum \eqref{rev} in integral form and interchange $s,t$.
+\end{proof}
+
+\para{Uniform comparison of subsequent walls.}
+For a $t$ at position $i$ and a later wall $\rho_j$ we have
+\begin{equation}\label{wall}
+                       (w_i^{-1}\rho_j)_s\le H_j/M
+\end{equation}
+with $M$ for that run. If $j$ precedes the next $s$, the suffix
+contains no $s$ and the coordinate is zero. Otherwise take a prefix
+$w$ in the gap at a maximizer of $d_s(v)/v$. We can take it after
+the last $t$ and before the next $s$, since $V$ is continuous at
+ties and $d_s(T_s)=0<M T_s$. The remaining reduced suffix gives
+$\gamma=w^{-1}\rho_j>0$ with the same $s$-coordinate. Hence
+\[
+ d_s\gamma_s\le -B(V,\gamma)=v H_j-B(p,\rho_j)\le v H_j.
+\]
+
+Change only $c$ to $c'>1$, using primes for the corresponding
+matrices and walls. For $N$ ending a run put
+$\widetilde\rho_j=w_N(w_N')^{-1}\rho_j'$ for $j>N$.
+Telescoping with primed prefixes and unprimed suffixes gives
+\begin{equation}\label{tel}
+ \widetilde\rho_j-\rho_j=
+ 2(c'-c)\!\!\sum_{\substack{N<i<j\\r_i\in\{s,t\}}}
+ (w_i^{-1}\rho_j)_{\bar r_i}\,\widetilde\rho_i,
+ \qquad \bar s=t,\quad\bar t=s .
+\end{equation}
+Indeed the reflection difference at $r_i$ sends $v$ to
+$2(c'-c)v_{\bar r_i}e_{r_i}$. After dividing each wall by its
+$H$-value, the sum of absolute coefficients on the right is bounded by
+\[
+       \theta_N=|c'-c|\sum_{\text{runs after }N} A/M\to0
+\]
+uniformly in $j$, by \eqref{wall}, $\sum_{i\text{ in run}}2H_i\le A$
+and Proposition~\ref{sumrev}, with the letters exchanged on $s$-runs.
+For $C_0=\sup_i\|\rho_i\|_1/H_i<\infty$ and $\theta_N<1$,
+induction in \eqref{tel} now gives
+\[
+ \sup_{j>N}\frac{\|\widetilde\rho_j-\rho_j\|_1}{H_j}
+          \le\frac{C_0\theta_N}{1-\theta_N}.
+\]
+Since $H_j\asymp\|\rho_j\|_1$, fix one $N$ making the
+projective error less than a third of the distance between two
+distinct original cluster lines. The rebased chain tail occurs among the walls, in the same order
+in both forms, since each wall has the same abstract label.
+Its two corresponding subsequences therefore have separated cluster
+sets in the aligned primed representation. The alignment is
+one fixed invertible map, so divergence persists.
+
+If an endpoint was absent in the reduced subsystem, its form was
+unchanged. Interchanging $c,c'$ and varying the differing entries
+one at a time now proves sufficiency in Theorem~\ref{main}
+by Lemma~\ref{eqthm}.
+
+\section{Alternating chains in commuting configurations}\label{bad}
+
+Assume \eqref{D} fails and fix a configuration $I,s,t,J$. The
+six-vertex path construction in \cite[Proposition~4.11]{ULR}
+and \cite[Theorem~7.11(4)]{OPD} alternates between two dihedral
+blocks. Here either block can have arbitrary rank, $m_{st}$ can be
+finite, and the pairing of successive auxiliary roots may vary.
+Section~\ref{changes} uses this freedom to compare two forms.
+
+\para{A family in one block.}
+Let $e=e_s$ or, more generally, a positive root supported outside $I$
+whose support meets $I$ by an edge. Write $\varphi=-B(e,\cdot)|_{V_I}$.
+Choose a sequence of positive real roots $\rho_n$ in $I$ as follows.
+
+If $I$ is affine, use the dihedral string in the proof of
+\cite[Theorem~1.E]{OPD}. For positive roots $a,b$ in $I$ with
+$B(a,b)=-1$, put
+\[
+              x=2(a+b),\qquad \rho_n=(r_a r_b)^n a=a+nx.
+\]
+Here $x$ spans the positive null ray of $I$.
+
+If $I$ is indefinite, choose positive roots $\be,\gamma$ in $I$ with
+$B(\be,\gamma)=-c_0<-1$ and $\supp\be\cup\supp\gamma=I$.
+To obtain such a pair,
+take any limit root in $I$ and add missing adjacent coordinates by
+simple reflections until the support is full. Some simple root $\be$
+pairs strictly negatively with it by a positive eigenvector for the least eigenvalue.
+Take $\gamma$ sufficiently far along an approximating root sequence.
+Put $\lambda=c_0+\sqrt{c_0^2-1}$ and
+\[
+ x=\frac{\gamma+\lambda\be}{\lambda-\lambda^{-1}},
+ \qquad y=\frac{\gamma+\lambda^{-1}\be}{\lambda-\lambda^{-1}},
+ \qquad \rho_n=\lambda^n x-\lambda^{-n}y .
+\]
+Then $x^2=y^2=0$, $B(x,y)=-1/2$ and both rays have full support.
+They are in $\Ccal$ by the two ends of the string. Indeed
+$\rho_{-1}=-\gamma,\rho_0=\be$ and
+$\rho_{n+1}=2c_0\rho_n-\rho_{n-1}=-r_{\rho_n}\rho_{n-1}$, so the terms are real roots,
+positive for $n\ge0$. This reflection description fixes the abstract
+labels independently of the parameter. Also $r_{\rho_n}x=\lambda^{-2n}y$.
+
+We may first translate the string and its null directions by
+a fixed element of $W_I$ provided $\varphi(x)>0$ is retained,
+discarding any negative initial terms. Now fix $M$ sufficiently
+large and put $\beta_*=\rho_M$, $u=\operatorname{arcosh}
+\varphi(\beta_*)>0$. For $k\ge1$ set
+\[
+ c_k=(r_e r_{\beta_*})^k e=L_k e+T_k\beta_*,
+ \qquad (L_k,T_k)=
+ \frac{(\sinh((2k+1)u),\sinh(2ku))}{\sinh u}.
+\]
+The formula follows by induction from $-B(e,\beta_*)=\cosh u$.
+Let $p_{n,k}=r_{\rho_n}c_k$, a positive root since its exterior part
+is $L_k e$. Uniformly in $k$ as $n\to\infty$,
+\begin{equation}\label{growth}
+ \frac{p_{n,k}}{L_k}=2d_k P_n x+O(\sqrt{P_n}),\quad
+ d_k=-B(c_k/L_k,x)\asymp1,\quad B(p_{n,k},x)<0 ,
+\end{equation}
+where $P_n=n^2$ in affine type and $P_n=\lambda^{2n}$ otherwise.
+Indeed $0<T_k/L_k<1$ and $B(\beta_*,x)$ is zero or
+$\lambda^{-M}/2$, so $d_k$ is bounded above and away from zero.
+Since $c_k/L_k$ is bounded and $\rho_n=\sqrt{P_n}x+O(1)$,
+we have $-B(c_k/L_k,\rho_n)=\sqrt{P_n}d_k+O(1)$ uniformly.
+The reflection formula gives \eqref{growth} up to the sign assertion. In affine type $r_{\rho_n}x=x$. In indefinite type
+use $r_{\rho_n}x=\lambda^{-2n}y$ and $B(\beta_*,y)=-\lambda^M/2$,
+which gives $B(c_k,y)<0$ even if $\varphi(y)=0$.
+
+\para{The alternating chain.}
+On $J$ use $e'=e_t$ and denote the resulting roots by $q_m$,
+with one fixed auxiliary index, null vector $z$ and growth scale
+$Q_m$. The argument also works for exterior roots $e,e'$ disjointly
+supported outside both blocks, with $e\perp V_J$, $e'\perp V_I$
+and $B(e,e')<0$. Choose the fixed right index large enough that
+\[
+ B(p_{n,k},z)=B(q_m,x)=0,\qquad B(p_{n,k},q_m)=-\kappa L_k<-1 .
+\]
+Here $\kappa>0$ is constant because only the exterior parts pair.
+
+\para{The two limits.}
+For alternating choices $v_i$ put $g_0=1$, $\eta_i=g_{i-1}v_i$ and
+$g_i=g_{i-1}r_{v_i}$. For consecutive terms $a,b$,
+$B(a,r_a b)=-B(a,b)>1$. Since $r_a$ negates $a$ and sends
+$r_a b$ to $b>0$, comparability gives $a\prec r_a b$. Thus
+$\eta_i\prec\eta_{i+1}$, with positivity by induction. Only the
+inequality $-B(a,b)>1$ is needed, so $k$ can change between rounds.
+
+For fixed $k$ apply the displacement estimate in
+\cite[proof of Proposition~4.11]{ULR}. By \eqref{growth} we can make
+$\wh{\eta_i}$ lie within $\eps_i$ of the normalized
+$g_{i-1}x$ on the left or $g_{i-1}z$ on the right. The estimate applies
+because a left step gives $g_i z=g_{i-1}z$ and adds the
+positive multiple $-2B(v_i,x)\eta_i$ to $g_{i-1}x$, and symmetrically
+on the right. After normalization this is a convex combination.
+Only one direction moves, by at most $\eps_i$. Taking $\sum_i\eps_i<\|\wh x-\wh z\|_1/4$ gives distinct
+limits for the odd and even terms and completes Theorem~\ref{allconv}.
+
+\section{Necessity under simultaneous changes}\label{changes}
+
+By Lemma~\ref{eqthm} we may assume
+$\mathcal F(B_1)=\mathcal F(B_2)$. Suppose a changed edge $\ee$
+fails \eqref{C}. We construct two chains with distinct limits in one
+form and a common limit in the other. Every changed edge is strict in
+both forms.
+
+\para{Choosing the blocks.}
+Take $P,J,r$ from Lemma~\ref{graphlem}(3), and let $I$ be a connected
+infinite component of $P\setminus N(\{r\})$. Every neighbor $s$ of
+$I$ in $P$ meets $r$, so $I,s,r,J$ is a configuration. We use
+blocks $I_0\subseteq I$, $J_0\subseteq J$ and positive exterior roots
+$e,e'$ in place of the two simple roots in Section~\ref{bad}.
+A choice of a root in both forms always means the same abstract label.
+
+If a block $I$ or $J$ contains a changed edge, use just the endpoints
+of one such edge as the corresponding block $I_0$ or $J_0$.
+Otherwise retain that block in full. Start with $e_s$ on the left
+and $e_r$ on the right. On each side where a changed edge was selected,
+reflect this simple root successively at the intermediate vertices of
+a shortest path from its vertex to the selected pair, within that side
+and in order towards the pair. This gives a positive exterior root,
+supported outside the new block and adjacent to it. Indeed each
+reflection adds a positive coordinate. For the selected pair use
+its two simple roots as $\be,\gamma$ in the indefinite string of
+Section~\ref{bad}. Both null vectors then have full support on the pair.
+
+If neither block contains a changed edge, we need a more specific
+choice of $e$. We keep $e'=e_r$ and arrange that the two functionals
+\[
+        \varphi_i=-B_i(e^{(i)},\cdot)|_{V_I},\qquad i=1,2,
+\]
+are different. If $\ee$ joins $I$ to a vertex $s$ of $P\setminus I$,
+take $e=e_s$. Otherwise $\ee$ lies in $P\setminus I$. Take a shortest
+path in $P$ from $I$ to the pair $\ee$, with first vertex $s$ outside
+$I$. Start on $\ee$ with a positive root far along its dihedral
+string and reflect back along the path at the intermediate vertices
+outside $I$, ending at $s$ if $s\notin\ee$. In form $i$ both initial
+coefficients are comparable to $\nu_i^l$ at index $l$, where
+$\nu_i=c_i+\sqrt{c_i^2-1}$ and $c_i$ is the absolute edge entry.
+Each new coefficient is a fixed nonnegative linear combination of the
+previous ones, including a positive multiple of the preceding path
+coefficient. Thus the coefficient at $s$, and the value of
+$\varphi_i$ on the sum of the simple roots in $I$, are comparable
+to $\nu_i^l$. The comparison constants may depend on the form.
+Since $\nu_1\ne\nu_2$, we can fix $l$ giving different functionals.
+They are nonnegative on the simple roots and have the same nonempty
+set of positive entries.
+
+In all cases $e$ is supported in $P\setminus I_0$ and $e'$ in
+$(J\setminus J_0)\cup\{r\}$. We have
+\[
+    e\perp V_{J_0},\qquad e'\perp V_{I_0},\qquad B(e,e')<0
+\]
+in each form, the last inequality following from the edge $sr$.
+Apply Section~\ref{bad} to these blocks, choosing the same abstract
+roots and indices in both forms. On unchanged blocks use the same
+strings. On selected pairs use the strings starting with the same
+ordered simple roots. Fix the right auxiliary index large enough
+for both forms.
+
+\para{Separating the rates.}
+Use superscript $(i)$ for the two forms. The scales in \eqref{growth}
+satisfy
+\[
+ P_n^{(2)}=(P_n^{(1)})^\theta,\qquad
+ Q_m^{(2)}=(Q_m^{(1)})^\psi .
+\]
+On a selected left pair $\theta=\log\lambda_2/\log\lambda_1$,
+and on a fixed block $\theta=1$. Likewise for $\psi$ on the right.
+Interchanging the forms replaces both exponents by their reciprocals.
+We arrange either $\theta>\psi$, or
+\[
+                       \theta=\psi,\qquad u_2>\theta u_1,
+  \qquad u_i=\operatorname{arcosh}\varphi_i(\rho_M^{(i)}).
+\]
+Thus for equal exponents it suffices to exclude $u_2=\theta u_1$
+by the choice of the left auxiliary root. Here
+$\varphi_i=-B_i(e^{(i)},\cdot)$ on the left block in every case.
+
+If $\theta=\psi\ne1$, both blocks are selected pairs.
+With $\alpha_i=\varphi_i(x^{(i)})>0$ and
+$b_i=\varphi_i(y^{(i)})\ge0$, expand
+$\operatorname{arcosh}(\alpha_i\lambda_i^M-b_i\lambda_i^{-M})$ to get
+\[
+ u_i=M\log\lambda_i+\log(2\alpha_i)
+ -\left(\frac{b_i}{\alpha_i}+\frac1{4\alpha_i^2}\right)
+       \lambda_i^{-2M}+O(\lambda_i^{-4M}).
+\]
+Even if the constants cancel in $u_2-\theta u_1$, the slower
+decaying term has nonzero coefficient. Thus any sufficiently large
+$M$ works.
+
+If $\theta=\psi=1$, both blocks are fixed and $F=\varphi_2-\varphi_1$
+is nonzero. Recall that the orbit of any nonradical vector spans
+the simple span of a connected block. Subtract a suitable simple
+reflection image to obtain a nonzero multiple of a simple root, then use connectedness.
+In indefinite type $x$ is nonradical since $B(x,y)=-1/2$. Translate
+the string by a fixed $w$ with $F(wx)\ne0$. Both functionals are
+positive on $wx\in\Ccal$ since their positive entries have the
+same support and the two values differ. Hence $F(w\rho_M)\ne0$ for large $M$.
+In affine type choose a fixed $w\in W_I$ with $F(wa)\ne0$,
+using $B(a,a)=1$ and the spanning observation. Since $wx=x$,
+\[
+                  F(w\rho_M)=F(wa)+M F(x)
+\]
+vanishes for at most one $M$. Thus $u_1\ne u_2$ for a suitable
+auxiliary root in either type.
+
+\para{Choosing a new auxiliary index in each round.}
+For a fixed product $w$ of earlier reflections, the next two roots are
+\[
+             wp_{n,k},\qquad w(q_m+2\kappa L_k p_{n,k}).
+\]
+By the uniform estimate \eqref{growth}, the first approaches the
+direction of $wx$ as $n\to\infty$. In the second, the two terms have
+sizes comparable to $Q_m$ and $L_k^2 P_n$, respectively, and approach
+the directions of $wz$ and $wx$. The second factor of $L_k$ comes
+from the pairing. We force the ratio $L_k^2 P_n/Q_m$ to tend to
+zero in form 1 and to infinity in form 2.
+
+Let $k\to\infty$, choose $n$ with $\log P_n^{(1)}\ge k^2$, then
+choose $m$ so that
+\[
+             Q_m^{(1)}\asymp k (L_k^{(1)})^2 P_n^{(1)} .
+\]
+This is possible because successive ratios of $Q_m^{(1)}$ are bounded.
+In form~1 the ratio $L_k^2P_n/Q_m$ is comparable to $1/k$. Since
+$\log L_k^{(i)}=2k u_i+O(1)$, the logarithm of the second ratio is
+\[
+ (\theta-\psi)\log P_n^{(1)}
+       +4k(u_2-\psi u_1)-\psi\log k+O(1)\longrightarrow+\infty .
+\]
+
+At round $j$, after fixing $w$, choose $k,n,m$ so that all
+four directional errors are below $\eps 2^{-j}$, taking $2\eps$
+less than one quarter of the initial separation in form 1.
+In form 1 the targets are $wx,wz$. The left step fixes $wz$, so
+Section~\ref{bad} gives two distinct limits. In form 2 both targets
+are $wx$. Its direction moves by at most the first error at the
+left step and stays fixed at the right step. Hence it converges and
+both subsequences have this limit. The odd and even subsequences are two abstract chains
+in the common domain. Their limits agree only in form~2. This proves
+necessity in Theorem~\ref{main}. Corollary~\ref{all} follows by testing each edge separately.
+
+\section{Consequences and examples}\label{pair}
+
+\begin{cor}[Contracted faces]\label{ray}
+Fix any admissible form. The following statements are equivalent.
+\begin{enumerate}
+\item Every dominance chain converges after normalization.
+\item The diagram satisfies \eqref{D}.
+\item The diagram contains no configuration $I,s,t,J$ of Section~\ref{graph}.
+\item For every connected indefinite standard subsystem $J$ and every
+recurrent reduced gallery $\mathbf s$ on $J$ with prefixes $u_n$,
+the contracted face
+\[
+             F_J(\mathbf s)=
+             \{z\in\Ccal_J:u_n^{-1}z\longrightarrow0\}
+\]
+is a single ray, equivalently $\dim F_J(\mathbf s)=1$.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+The first three statements are equivalent by Theorem~\ref{allconv}
+and Section~\ref{graph}. If a chain diverges, its rebased tail is
+carried in a connected indefinite subsystem by
+\cite[Theorem~2.1]{CH}. Two distinct accumulation points of the tail belong to
+$L\subseteq D_J$ by \cite[Lemma~2.3]{CH}. Since both have height one,
+they determine distinct rays in $F_J(\mathbf s)$. This excludes (4).
+
+Conversely, the height-one section is nonempty and equals $\conv L$ by
+\cite[Theorem~3.1]{CH}. If the face is not a ray, choose distinct
+$\xi,\eta\in L$. Take wall roots alternately within $2^{-n}$ of
+$\xi$ and $\eta$ after normalization, avoiding the finite exceptional
+set of \cite[Lemma~2.3]{CH}. At each step one can take the next wall
+late enough to dominate the preceding one strictly. This gives a
+chain in the subsystem and hence in the ambient system, with the
+two distinct limits along its odd and even subsequences.
+\end{proof}
+
+The restriction to indefinite subsystems is essential. For connected
+affine $J$ the whole cone $\Ccal_J$ is a null ray fixed pointwise,
+so $F_J(\mathbf s)=\{0\}$.
+By Theorem~\ref{allconv} and \cite[Theorem~1.1]{CH}, failure of
+\eqref{D} forces a nondegenerate segment in $E$ for every realization.
+
+\para{A common diagram test.}
+For commuting minimal infinite $I,J$, let $P=P(I\mid J)$ be the
+component of $J^\perp$ containing $I$, and set $Q=P(J\mid I)$.
+
+\begin{cor}[Commuting pairs]\label{pairtest}
+\leavevmode
+\begin{enumerate}
+\item Every chain converges if and only if $P\perp Q$ for every pair.
+\item Changing only the infinite edge $\ee$ between distinct
+strict values preserves equality if and only if $P\perp Q$ for every
+pair with $\ee\subseteq P$ or $\ee\subseteq Q$.
+\end{enumerate}
+When $P\not\perp Q$, mark all infinite edges inside $P$ or inside $Q$.
+The union of the marks over all pairs is exactly the set of edges failing \eqref{C}. The pair
+alone imposes no restriction on an edge joining the two components
+when they are disjoint.
+\end{cor}
+\begin{proof}
+Suppose $P\not\perp Q$. Since $J$ lies outside $P$ and $Q$ is
+connected, some $r\in Q\setminus P$ meets $P$. This holds even if
+the components overlap, by following a path from $J$ to the overlap.
+Then $r$ meets $J$ by maximality of the component $P$ of $J^\perp$,
+and misses $I$ since $Q\subseteq I^\perp$. Thus $r$ witnesses
+failure of \eqref{C} for every infinite edge inside $P$ and the
+symmetric argument works for $Q$. Also a path from $I$ to $r$
+through $P$ and then to $J$ avoids every common neighbor of $I,J$,
+violating \eqref{D}.
+
+Conversely if \eqref{C} fails, choose $J,P_J,r$ from its failure
+and a minimal infinite $I\subseteq P_J\cap\{r\}^\perp$.
+Then $P=P_J$ contains $\ee$ and $r\in Q$ meets $P$.
+If \eqref{D} fails, take a configuration $I',s,t,J'$ as in
+Section~\ref{graph} and choose minimal infinite $I,J$ inside
+$I',J'$. We have $s\in P$ and $t\in Q$, so $P\not\perp Q$.
+Apply Theorems~\ref{main} and~\ref{allconv}.
+\end{proof}
+
+\para{Indefinite and affine components.}
+Consider the sufficient hypothesis (H), excluding a connected
+indefinite subset commuting with a connected infinite subset. It
+implies \eqref{D} since in a configuration $I\cup\{s\}$ is indefinite
+and commutes with $J$. Indeed adjoining a neighbor to a connected
+affine diagram gives an indefinite one, by testing the positive null
+vector plus a small positive multiple of the new simple root.
+The implication is strict. Two strict infinite edges commuting with
+each other and a fifth vertex adjacent to all four endpoints give a
+connected example violating (H). A configuration needs at least six
+vertices, so \eqref{D} holds. The same count recovers the rank bound
+of \cite[Theorem~2.1(i)]{ULR}.
+
+Under the weaker assumption that no two commuting connected subsets
+are both indefinite, one can simplify the pair test further.
+The pairs with $P\not\perp Q$ are exactly the commuting affine pairs
+with incomparable neighbor sets
+\[
+          N(I)\not\subseteq N(J),\qquad
+          N(J)\not\subseteq N(I).
+\]
+Indeed if $I$ is indefinite then $Q=J$, since adjoining a neighbor
+to $J$ in $I^\perp$ would give two commuting indefinite subsets.
+Hence $P\perp Q$. Similarly for $J$. If $N(I)\subseteq N(J)$ then
+$P=I$, again giving $P\perp Q$. Conversely take
+$s\in N(I)\setminus N(J)$ and $t\in N(J)\setminus N(I)$.
+They must be adjacent, since otherwise $I\cup\{s\}$ and $J\cup\{t\}$
+would be commuting indefinite sets. Now $s\in P$, $t\in Q$.
+This identifies exactly which affine pairs need testing under this
+weaker hypothesis.
+
+\para{The six-vertex path.}
+For a path on six vertices with all consecutive labels infinite,
+the two end pairs and the two middle letters form a configuration.
+The middle edge alone satisfies \eqref{C}. Indeed its perpendicular
+consists of the two nonadjacent end vertices. For either of the first
+two edges take the opposite end pair as $J$. The component $P_J$
+has three vertices and the fourth vertex misses the first pair.
+The remaining two edges follow by symmetry.
+
+\begin{center}
+\begin{tikzpicture}[x=1.45cm,y=1cm,font=\small]
+ \draw[rounded corners=4pt] (-.38,-.44) rectangle (2.38,.45);
+ \draw[rounded corners=4pt] (2.62,-.44) rectangle (5.38,.45);
+ \node at (1,-.73) {$P(\{1,2\}\mid\{5,6\})$};
+ \node at (4,-.73) {$P(\{5,6\}\mid\{1,2\})$};
+ \foreach \x in {0,1,2,3,4,5} {
+   \pgfmathtruncatemacro{\indexvalue}{\x+1}
+   \node[draw,circle,inner sep=2pt] (v\x) at (\x,0) {$\indexvalue$};}
+ \foreach \x/\y in {0/1,1/2,3/4,4/5}
+   \draw (v\x) -- node[above] {$\infty$} (v\y);
+ \draw[line width=1.3pt] (v2) -- node[above,fill=white,inner sep=1pt] {$\infty$} (v3);
+\end{tikzpicture}
+
+\small Only the bold edge can vary freely in the strict range.
+\end{center}
+
+In the next two rank-nine diagrams only $uv$ has infinite label.
+Other listed edges have label three and unlisted pairs commute.
+
+\para{Failure on a cycle.}
+Take disjoint affine triangles $I,J$. Join $u$ to all of $I$ and
+$t$ to all of $J$, and add $ut,vt,uv$. The component
+$P_J=I\cup\{u,v\}$ has exterior neighbor $t$, which misses the
+infinite subset $I$. Thus changing $uv$ between any two distinct
+strict values changes equality for some pair of convergent chains.
+
+\para{Invariance on a cycle despite divergence.}
+Take affine triangles $B_0=\{a,b,p\}$ and $C_0=\{a,b,q\}$ sharing
+$ab$, and a disjoint affine triangle $D$ commuting with both.
+Add $up,vq,uv$ and join both $u,v$ to every vertex of $D$.
+Now $\{u,v\}^\perp=\{a,b\}$ is spherical, so \eqref{C} holds.
+Yet $B_0,q,v,D$ is a configuration. Thus there are divergent chains
+and every strict change at $uv$ preserves the set of such chains,
+as well as equality of limits on convergent chains.
+
+\para{Invariance with an infinite common perpendicular.}
+Here is a third rank-nine diagram. Its only infinite edge is $st$.
+Take edges $ab,bd$ of label four and edges
+\[
+ s\ell,\ sm,\ \ell m,\ \ell a,\ ma,\ tr,\ tc,\ rc,\ rd,\ cd
+\]
+of label three, with all other pairs commuting. Then
+$\{s,t\}^\perp=\{a,b,d\}$ is an affine path of labels $4,4$.
+It has a single minimal infinite subset $J$, the whole path.
+Now $P_J=\{s,t\}$, so every exterior neighbor misses at most one
+vertex of $P_J$. Thus \eqref{C} holds even here. Nevertheless
+$\{s,\ell,m\},a,b,\{r,c,d\}$ is a configuration.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+  vert/.style={circle,draw,minimum size=6mm,inner sep=0pt}]
+ \node[vert] (a) at (0,0) {$a$};
+ \node[vert] (b) at (2.45,0) {$b$};
+ \node[vert] (d) at (4.9,0) {$d$};
+ \node[vert] (l) at (-.62,1.25) {$\ell$};
+ \node[vert] (m) at (.62,1.25) {$m$};
+ \node[vert] (r) at (4.28,1.25) {$r$};
+ \node[vert] (c) at (5.52,1.25) {$c$};
+ \node[vert] (s) at (0,2.50) {$s$};
+ \node[vert] (t) at (4.9,2.50) {$t$};
+ \draw (a)--(l)--(s)--(m)--(a) (l)--(m);
+ \draw (d)--(r)--(t)--(c)--(d) (r)--(c);
+ \draw (a)--node[above] {$4$} (b)--node[above] {$4$} (d);
+ \draw[line width=1.3pt] (s)--node[above] {$\infty$} (t);
+ \draw[dashed,rounded corners=3pt] (-.46,-.43) rectangle (5.36,.49);
+\end{tikzpicture}
+
+\small The dashed box encloses the affine common perpendicular of $st$.
+\end{center}
+
+\para{Reading the diagram.}
+For $I=\{s,\ell,m\}$ and $J'=\{r,c,d\}$ the two components in
+Corollary~\ref{pairtest} contain $a$ and $b$, respectively.
+The edge $ab$ witnesses their failure to commute. But $t$ meets $J'$
+and $s$ meets $I$, so neither component contains the entire edge $st$.
+The test using the affine path above checks the only possible
+minimal infinite partner of $st$.
+
+\begin{thebibliography}{HLR}
+
+\bibitem[CH]{CH}
+\emph{Convex hulls of accumulation sets of dominance chains},
+manuscript, 5 December 2026.
+\href{https://github.com/true-howard/About-Coxeter-Group/blob/189831918593dad554acac811bd46be18ff22077/Dominance_Chain_Convex_Hulls.tex}{Revision~\texttt{1898319}}.
+
+\bibitem[DHR]{DHR}
+M.~Dyer, C.~Hohlweg and V.~Ripoll, \emph{Imaginary cones and limit
+roots of infinite Coxeter groups}, Math. Z. \textbf{284} (2016), 715--780.
+\href{https://arxiv.org/abs/1303.6710}{arXiv:1303.6710}.
+
+\bibitem[F]{Fu}
+X.~Fu, \emph{The dominance hierarchy in root systems of Coxeter groups}.
+\href{https://arxiv.org/abs/1108.2940}{arXiv:1108.2940}.
+
+\bibitem[HLR]{HLR}
+C.~Hohlweg, J.-P.~Labb\'e and V.~Ripoll, \emph{Asymptotical behaviour of
+roots of infinite Coxeter groups}, Canad. J. Math. \textbf{66} (2014),
+323--353. \href{https://arxiv.org/abs/1112.5415}{arXiv:1112.5415}.
+
+\bibitem[OPD]{OPD}
+H.~Wang, \emph{Some open problems of Dyer}, manuscript.
+\href{https://github.com/true-howard/About-Coxeter-Group/blob/189831918593dad554acac811bd46be18ff22077/Some%20open%20problem%20of%20dyer.tex}{Revision~\texttt{1898319}}.
+
+\bibitem[ULR]{ULR}
+H.~Wang, \emph{Uniqueness of Limit Roots}, manuscript, version \texttt{Another\_Way\_Interior}.
+\href{https://github.com/true-howard/About-Coxeter-Group/blob/189831918593dad554acac811bd46be18ff22077/Another_Way_Interior.tex}{Revision~\texttt{1898319}}.
+
+\end{thebibliography}
+\end{document}
