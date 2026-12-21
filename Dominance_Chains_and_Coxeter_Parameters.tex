@@ -1,6 +1,6 @@
 % Self-contained source. Run pdfLaTeX twice.
 \documentclass[11pt,reqno]{amsart}
-\usepackage[letterpaper,hmargin=1.15in,vmargin=1.04in]{geometry}
+\usepackage[letterpaper,hmargin=1.05in,vmargin=1.00in]{geometry}
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage[expansion=false]{microtype}
 \usepackage{tikz}
@@ -104,9 +104,11 @@ All pairs of realizations with strict parameters on every infinite edge
 preserve equality if and only if every infinite edge satisfies \eqref{C}.
 \end{cor}
 
-Our second test concerns convergence in the sense of
-\cite[Section~7.7]{DHR}. For every commuting pair of minimal infinite
-subsets $I,J$ require
+Dyer, Hohlweg and Ripoll asked whether a strictly increasing sequence
+in the dominance order has a unique normalized limit
+\cite[Section~7.7]{DHR}. Our second test determines exactly when
+this holds for all chains. For each commuting pair of minimal
+infinite subsets $I,J$ require
 \begin{equation*}\tag{D}\label{D}
  \text{deleting } N(I)\cap N(J) \text{ separates } I \text{ from } J .
 \end{equation*}
@@ -117,13 +119,14 @@ If \eqref{D} fails, each realization admits a chain with exactly two
 accumulation points.
 \end{theorem}
 
-This extends the rank, inertia and word-hyperbolic cases of
-\cite[Theorems~2.1 and~A.1]{ULR}. Sections~\ref{graph}--\ref{loc}
-locate a divergent chain using the galleries of \cite{CH}.
+Sections~\ref{graph}--\ref{loc} show how a divergent chain forces a
+pair of commuting subdiagrams that violates \eqref{D}. The key step
+uses the face contracted by a recurrent gallery.
 Sections~\ref{var}--\ref{series} prove stability under strict changes
 satisfying \eqref{C}. Sections~\ref{bad}--\ref{changes} construct the
-counterexamples when either test fails. Section~\ref{pair} gives a
-geometric interpretation and examples.
+examples that show the necessity of each test.
+Section~\ref{pair} relates convergence to the dimension of the
+contracted faces and gives applications and examples.
 
 \section{Commuting subdiagrams and the two criteria}\label{graph}
 Call $I,s,t,J$ a configuration if $I\perp J$ are connected infinite
@@ -223,16 +226,20 @@ time on the labelled diagram.
 
 \section{Carrying galleries and contracted faces}\label{cones}
 
-We may assume $W$ infinite. Let $V_+$ be the nonnegative simple-root cone and $E$ the accumulation set of
-the normalized positive roots. We use
-\cite[Section~2 and proof of Proposition~4.19]{DHR} and \cite[Thm.~2.7 and Cor.~2.11]{HLR}.
+Assume $W$ is infinite. Write $V_+$ for the nonnegative simple-root
+cone and $E$ for the accumulation set of the normalized positive roots.
+The closed imaginary cone $\Ccal$ satisfies
 \[
- K=\{v\in V_+:B(v,\al_s)\le0\ \forall s\},\qquad
- K\subseteq\Ccal=\R_{\ge0}\conv E=\bigcap_{w\in W}wV_+,\qquad
+ K=\{v\in V_+: B(v,e_s)\le0\ \forall s\}\subseteq
+ \Ccal=\R_{\ge0}\conv E=\bigcap_{w\in W}wV_+,\qquad
  B(\Ccal,\Ccal)\le0.
 \]
-Here $\Ccal$ is the closed imaginary cone. All points of $E$ are isotropic.
-Only finitely many positive roots have height below a fixed bound.
+These identities follow by homogeneity from the description of the
+height-one section and the pairing inequality
+\cite[(2.2), Theorems~2.2 and~2.3]{DHR}. Every point of $E$ is
+isotropic, and only finitely many positive roots have height below
+a given bound \cite[Theorem~2.7 and Corollary~2.11(i)]{HLR}.
+
 Use subscripts $J$ for the standard subsystem in $V_J=\sum_{s\in J}\R e_s$.
 Its roots are $\Phi\cap V_J$, characterized by reflections in $W_J$.
 Each real root has connected support. Comparability is equivalent to pairing at
@@ -242,41 +249,81 @@ inverts only finitely many positive roots. Thus every positive root
 has finitely many predecessors and any fixed translate acts
 projectively on the accumulation set of a chain after a finite cut.
 
-\para{The carrying gallery.}
-An infinite reduced word $\mathbf s$ with prefixes $u_n$ carries a
-chain if its walls $u_{n-1}e_{s_n}$ include all chain roots.
-By \cite[Theorem~2.1]{CH} we can rebase any chain, translating by
-an inverse prefix and dropping finitely many terms, so that a
-recurrent gallery carries the tail in a connected infinite subsystem
-$J$. Recurrence means that every letter of $J$ occurs infinitely often. This reduction uses
-the same abstract labels in both forms. An affine carrier has a unique
-limit direction \cite[Corollary~2.16]{HLR}.
+\para{Three results on galleries.}
+An infinite reduced word $\mathbf s=s_1s_2\cdots$ defines a gallery
+with prefixes $u_n=s_1\cdots s_n$, $u_0=1$, and wall roots
+$\rho_i=u_{i-1}e_{s_i}$. It \emph{carries} a chain if every root of
+the chain is among its wall roots. A gallery on $J$ is
+\emph{recurrent} if every letter of $J$ occurs infinitely often.
 
-In indefinite type let $L$ be the accumulation set of the normalized
-walls and put
-\begin{equation}\label{face}
+\pagebreak[4]
+\begin{theorem}[Carrying galleries]\label{carrier}
+Every chain is carried by an infinite reduced gallery. After deleting
+a finite prefix, translating by its inverse and restricting to a
+connected infinite component $J$ of the remaining letters, one obtains
+a recurrent gallery on $J$ carrying the translated tail of the chain
+\mbox{\textup{\cite[Theorem~2.1]{CH}}}.
+\end{theorem}
+
+This reduction uses only the abstract root labels, so the same
+gallery and prefix work in both realizations. If $J$ is affine,
+$E_J$ consists of a single point \cite[Corollary~2.16]{HLR}.
+
+For the next two results, fix a recurrent gallery on a connected
+indefinite subsystem $J$. Write $\mathcal I=\{\rho_i:i\ge1\}$ for
+its set of wall roots and $L$ for the accumulation set of their
+normalizations. Put
+\[
  F_J(\mathbf s)=\{z\in\Ccal_J:u_n^{-1}z\longrightarrow0\},\qquad
  D_J=F_J(\mathbf s)\cap\{h=1\}.
-\end{equation}
-By \cite[Lemma~2.3 and Theorem~3.1]{CH}, $F_J(\mathbf s)$ is a closed face of $\Ccal_J$, $D_J=\conv L$ is a face of
-$\conv E_J$ and, outside a fixed finite set of walls, every wall
-pairs strictly positively with every $z\in D_J$. Each such wall is
-strictly dominated by every sufficiently late wall. These statements
-apply to any recurrent gallery in $J$. Indeed the eventual dominance
-assertion of \cite[Lemma~2.3]{CH} already produces a carried chain by
-successive choices. Any two members of $F_J(\mathbf s)$ are orthogonal
-by invariance under $u_n^{-1}$ and convergence to zero.
+\]
+For $z\in V_J$ put $\Pos_J(z)=\{\gamma\in\Phi_J^+:B(z,\gamma)>0\}$,
+and omit the subscript when $J=S$.
 
-For $z\in D_J$ and $g\in W_J$ we have
+\begin{lemma}[Common positive set and eventual dominance]\label{common}
+We have $L\subseteq D_J$. There is a single finite set
+$\mathcal I_0\subseteq\mathcal I$ such that
+\[
+ \Pos_J(z)=\mathcal I\setminus\mathcal I_0
+                       \qquad\text{for every }z\in D_J.
+\]
+A wall root $\rho_i$ lies outside $\mathcal I_0$ exactly when
+$\rho_i\prec\rho_j$ for all sufficiently large $j$
+\mbox{\textup{\cite[Lemma~2.3]{CH}}}.
+\end{lemma}
+
+In particular, the gallery carries a chain. Starting outside
+$\mathcal I_0$, choose each successive wall outside $\mathcal I_0$
+late enough to dominate its predecessor strictly. Thus the following
+result for carrying galleries applies to every recurrent gallery
+under the stated hypotheses.
+
+\begin{theorem}[Contracted face]\label{contracted}
+The cone $F_J(\mathbf s)$ is a closed face of $\Ccal_J$ and
+$D_J=\conv L$ is a face of $\conv E_J$. Each extreme point of $D_J$
+belongs to $L$ and is extreme in $\conv E_J$
+\mbox{\textup{\cite[Theorem~3.1]{CH}}}.
+\end{theorem}
+
+\para{Orthogonality and support.}
+Any two vectors in $F_J(\mathbf s)$ are orthogonal, since $u_n^{-1}$
+preserves $B$ and sends both vectors to zero in the limit. Moreover,
 \begin{equation}\label{full}
-                              \supp(gz)=J.
+             \supp(gz)=J\qquad(z\in D_J,\ g\in W_J).
 \end{equation}
-Indeed, for every late carried root $\beta_i$, $g\beta_i>0$ and
-$B(gz,g\beta_i)>0$. Thus $r_{g\beta_i}(gz)\in V_+$ gives
-$\supp(g\beta_i)\subseteq\supp(gz)$. By
-\cite[Corollary~2.4]{CH} the reflections of this tail have parabolic
-closure $W_J$, unchanged by conjugating by $g$. Hence \eqref{full}.
+Indeed, for all $i>N$ with $N$ large enough, $g\rho_i$ is positive
+and $B(gz,g\rho_i)>0$ by Lemma~\ref{common}. Since
+$r_{g\rho_i}(gz)\in V_+$, we get $\supp(g\rho_i)\subseteq\supp(gz)$.
+The roots $\rho_i$ with $i>N$ span $V_J$. To see this, observe that
+\[
+ u_N^{-1}\rho_i=s_{N+1}\cdots s_{i-1}e_{s_i}
+ \in e_{s_i}+\operatorname{span}\{e_{s_j}:N<j<i\}.
+\]
+Induction recovers every simple root occurring after $N$, hence
+all of $J$ by recurrence. As $u_N$ and $g$ preserve $V_J$, the
+roots $g\rho_i$ with $i>N$ also span $V_J$, proving \eqref{full}.
 
+\para{Comparing two chains.}
 Call two chains cofinal if each term of either is dominated by a
 term of the other. Their carrying galleries may differ.
 
@@ -286,9 +333,10 @@ single group element sends both tails into the same connected affine
 standard subsystem.
 \end{lemma}
 \begin{proof}
-If both carriers are indefinite, the common limit pairs strictly
-positively with both tails, by the carrying results applied separately
-and then pulled back. Thus each fixed tail root pairs to more than one
+Apply Theorem~\ref{carrier} to each chain. If both carriers are
+indefinite, each rebased limit belongs to the corresponding $L$.
+By Lemma~\ref{common}, pulling back gives strict positivity of the
+common limit against both tails. Thus each fixed tail root pairs to more than one
 with all sufficiently late roots of the other chain, since their
 heights tend to infinity. Comparability and finiteness of predecessors
 give cofinality.
@@ -309,8 +357,9 @@ $\mathcal F$ and their convergence domains agree.
 \end{lemma}
 \begin{proof}
 A chain converging in just one form gives two subsequences with
-distinct limits in the other. If $\mathcal F$ changes, take the two
-positive dihedral chains on the changed edge \cite[(3.1)--(3.2)]{Fu}.
+distinct limits in the other. If $\mathcal F$ changes, take the
+positive halves of the two dihedral chains on the changed edge
+\cite[(3.1)--(3.2)]{Fu}.
 For $c=-B_{st}$ the recurrence $\rho_{n+1}=2c\rho_n-\rho_{n-1}$
 gives a common null direction when $c=1$ and distinct ones when $c>1$.
 
@@ -327,12 +376,13 @@ Interchange the forms.
 \section{Localization of divergent chains}\label{loc}
 
 \para{From a face to two directions.}
-Fix a divergent chain. Rebase it as in Section~\ref{cones} and write
-$S$ for the resulting connected indefinite subsystem. Its carrying
-gallery has at least two normalized wall accumulation points. Choose
-two distinct $x,y\in\ext D_S$ and set $p=x+y$. By \eqref{face} and
-\cite[Theorem~3.1]{CH}, both rays are extreme in $\Ccal$ and
-$u_n^{-1}p\to0$. They are isotropic and mutually orthogonal. In
+Rebase a divergent chain by Theorem~\ref{carrier} and write $S$ for
+its connected carrier, necessarily indefinite. Its wall accumulation
+set $L$ contains at least two points. By Theorem~\ref{contracted},
+$D_S=\conv L$ is a compact face with at least two extreme points
+$x,y$. Their rays are extreme in $\Ccal$. Put $p=x+y$. Then
+$u_n^{-1}p\to0$ by the definition of $F_S(\mathbf s)$.
+The vectors $x,y$ are isotropic and mutually orthogonal. In
 particular, $p$ is isotropic and for every $M>0$,
 \begin{equation}\label{ext}
                      My-x\notin\Ccal,\qquad Mx-y\notin\Ccal.
@@ -381,18 +431,27 @@ and $V/\tau$ increases coordinatewise, since between firings
                  \frac{dV}{d\tau}=X,\qquad
                  \frac{d(V/\tau)}{d\tau}=-\frac{P}{\tau^2}.
 \]
-A reduced word applied to a vector in $K$ adds nonnegative coordinates
-by \cite[(3.2)]{CH}. Thus $h(V)\le
-h(u_n^{-1}(p+\tau k))$ for every fixed prefix of the carrying gallery.
+For $v\in K$ and a reduced word $a=t_1\cdots t_m$, summing the
+successive prefix differences gives
+\[
+ av-v=-2\sum_{j=1}^m B(v,e_{t_j})\,t_1\cdots t_{j-1}e_{t_j}\in V_+,
+\]
+since the wall roots are positive. Apply this with $v=V$ and
+$a=u_n^{-1}w$ to get $h(V)\le h(u_n^{-1}(p+\tau k))$ for every
+fixed prefix $u_n$ of the carrying gallery.
 First letting $\tau\downarrow0$ and then $n\to\infty$ gives
 $0\le P\le V\to0$. By \eqref{full} every coordinate of $P$ is positive
 at every finite stage. Since only its own letter changes a coordinate,
 each letter recurs. Hence $X_i\to\infty$ for every $i$, as the
 $H_i$ are uniformly bounded below. Both summands $w^{-1}x,w^{-1}y$
-of $P$ tend to zero. The wall set is precisely
-$\Pos(p)=\{\rho\in\Phi^+:B(p,\rho)>0\}$ and contains the rebased
-chain tail. On every such wall $x,y$ pair positively, by the
-common positive set in \cite[Lemma~2.3]{CH} for the carrying gallery.
+of $P$ tend to zero. The new gallery crosses exactly the roots in
+$\Pos(p)$. Since $x,y,p/2\in D_S$ for the original gallery,
+Lemma~\ref{common} gives
+\[
+ \Pos(p)=\Pos(p/2)=\Pos(x)=\Pos(y)=\mathcal I\setminus\mathcal I_0 .
+\]
+Thus the new gallery carries a tail of the rebased chain, and
+both $x$ and $y$ pair positively with every new wall root.
 
 \para{Descent.}
 For $p\in\Ccal$ reflect successively at a simple root of largest positive
@@ -435,8 +494,7 @@ has label $\mathcal X$ if every such $H$ belongs to $\mathcal X$.
 
 \begin{lemma}\label{span:orth}
 For orthogonal nonzero $b,d\in\Ccal$, if both have labels they agree.
-Both have labels whenever $\Pos(b)\cap\Pos(d)=\varnothing$,
-where $\Pos(b)=\{\gamma\in\Phi^+:B(b,\gamma)>0\}$.
+Both have labels whenever $\Pos(b)\cap\Pos(d)=\varnothing$.
 \end{lemma}
 \begin{proof}
 In the preceding descent take $T$ to be a component
@@ -484,9 +542,9 @@ $0\ne b\in\Ccal$ orthogonal to $u,a$ with $\Pos(b)\cap\Pos(u)=\varnothing$.
 For any $\eps>0$, \eqref{ext} and the cone identity give a translated
 coordinate $f=\ell_i\circ g$ with $f(x)<\eps f(y)$, where $\ell_i$
 is the $i$th coordinate. Since $x,y\in\Ccal$, necessarily $f(y)>0$.
-For a reduced expression
-$gw_n=s_1\cdots s_m$, telescoping the successive changes of that
-coordinate, as in the prefix calculation of \cite[Section~3]{CH}, gives
+For a reduced expression $gw_n=s_1\cdots s_m$, the reflection $s_j$
+changes the $i$th coordinate only if $s_j=i$. Applying the reflections
+from right to left and summing these changes gives
 \[
  f(w_n z)=\ell_i(z)-B(D_n,z),\qquad
  D_n=2\sum_{j:s_j=i}s_m\cdots s_{j+1}e_i .
@@ -869,25 +927,26 @@ by Lemma~\ref{eqthm}.
 
 \section{Alternating chains in commuting configurations}\label{bad}
 
-Assume \eqref{D} fails and fix a configuration $I,s,t,J$. The
-six-vertex path construction in \cite[Proposition~4.11]{ULR}
-and \cite[Theorem~7.11(4)]{OPD} alternates between two dihedral
-blocks. Here either block can have arbitrary rank, $m_{st}$ can be
-finite, and the pairing of successive auxiliary roots may vary.
-Section~\ref{changes} uses this freedom to compare two forms.
+Assume \eqref{D} fails and fix a configuration $I,s,t,J$. We will
+alternate between two families of roots built from $I$ and $J$.
+The blocks may have arbitrary rank and $m_{st}$ may be finite.
+We allow the pairing of successive auxiliary roots to vary so that
+Section~\ref{changes} can compare two forms on the same chains.
 
 \para{A family in one block.}
 Let $e=e_s$ or, more generally, a positive root supported outside $I$
 whose support meets $I$ by an edge. Write $\varphi=-B(e,\cdot)|_{V_I}$.
 Choose a sequence of positive real roots $\rho_n$ in $I$ as follows.
 
-If $I$ is affine, use the dihedral string in the proof of
-\cite[Theorem~1.E]{OPD}. For positive roots $a,b$ in $I$ with
-$B(a,b)=-1$, put
+If $I$ is affine, $W_I$ contains an infinite dihedral reflection
+subgroup \cite[Lemma~4.9]{HLR}. Its canonical simple roots
+$a,b\in\Phi_I^+$ satisfy $B(a,b)\le-1$, so positive semidefiniteness
+forces $B(a,b)=-1$. Thus $a+b$ spans the positive null ray of $I$.
+The product $r_a r_b$ fixes $a+b$ and sends $a$ to $a+2(a+b)$.
+Consequently we may take
 \[
               x=2(a+b),\qquad \rho_n=(r_a r_b)^n a=a+nx.
 \]
-Here $x$ spans the positive null ray of $I$.
 
 If $I$ is indefinite, choose positive roots $\be,\gamma$ in $I$ with
 $B(\be,\gamma)=-c_0<-1$ and $\supp\be\cup\supp\gamma=I$.
@@ -954,15 +1013,22 @@ $r_a b$ to $b>0$, comparability gives $a\prec r_a b$. Thus
 $\eta_i\prec\eta_{i+1}$, with positivity by induction. Only the
 inequality $-B(a,b)>1$ is needed, so $k$ can change between rounds.
 
-For fixed $k$ apply the displacement estimate in
-\cite[proof of Proposition~4.11]{ULR}. By \eqref{growth} we can make
-$\wh{\eta_i}$ lie within $\eps_i$ of the normalized
-$g_{i-1}x$ on the left or $g_{i-1}z$ on the right. The estimate applies
-because a left step gives $g_i z=g_{i-1}z$ and adds the
-positive multiple $-2B(v_i,x)\eta_i$ to $g_{i-1}x$, and symmetrically
-on the right. After normalization this is a convex combination.
-Only one direction moves, by at most $\eps_i$. Taking $\sum_i\eps_i<\|\wh x-\wh z\|_1/4$ gives distinct
-limits for the odd and even terms and completes Theorem~\ref{allconv}.
+Fix $k$ and choose positive $\eps_i$ with
+$\sum_i\eps_i<\|\wh x-\wh z\|_1/4$. Once $g_{i-1}$ is fixed,
+\eqref{growth} lets us choose $v_i$ so that $\wh{\eta_i}$ is
+within $\eps_i$ of $\wh{g_{i-1}x}$ on the left or
+$\wh{g_{i-1}z}$ on the right. At a left step,
+\[
+ g_i z=g_{i-1}z,\qquad
+ g_i x=g_{i-1}x-2B(v_i,x)\eta_i .
+\]
+The coefficient of $\eta_i$ is positive. Hence $\wh{g_i x}$ is
+a convex combination of $\wh{g_{i-1}x}$ and $\wh{\eta_i}$,
+and moves by at most $\eps_i$. A right step interchanges the roles
+of $x$ and $z$. Both normalized directions are therefore Cauchy,
+and their limits remain distinct by the bound on $\sum_i\eps_i$.
+Since $\eps_i\to0$, the odd and even terms of the normalized chain
+converge to these respective limits. This proves Theorem~\ref{allconv}.
 
 \section{Necessity under simultaneous changes}\label{changes}
 
@@ -1110,6 +1176,7 @@ both subsequences have this limit. The odd and even subsequences are two abstrac
 in the common domain. Their limits agree only in form~2. This proves
 necessity in Theorem~\ref{main}. Corollary~\ref{all} follows by testing each edge separately.
 
+\pagebreak[4]
 \section{Consequences and examples}\label{pair}
 
 \begin{cor}[Contracted faces]\label{ray}
@@ -1119,39 +1186,81 @@ Fix any admissible form. The following statements are equivalent.
 \item The diagram satisfies \eqref{D}.
 \item The diagram contains no configuration $I,s,t,J$ of Section~\ref{graph}.
 \item For every connected indefinite standard subsystem $J$ and every
-recurrent reduced gallery $\mathbf s$ on $J$ with prefixes $u_n$,
-the contracted face
-\[
-             F_J(\mathbf s)=
-             \{z\in\Ccal_J:u_n^{-1}z\longrightarrow0\}
-\]
-is a single ray, equivalently $\dim F_J(\mathbf s)=1$.
+recurrent reduced gallery $\mathbf s$ on $J$, the contracted face
+$F_J(\mathbf s)$ of Theorem~\ref{contracted} is a single ray,
+equivalently $\dim F_J(\mathbf s)=1$.
 \end{enumerate}
 \end{cor}
 \begin{proof}
-The first three statements are equivalent by Theorem~\ref{allconv}
-and Section~\ref{graph}. If a chain diverges, its rebased tail is
-carried in a connected indefinite subsystem by
-\cite[Theorem~2.1]{CH}. Two distinct accumulation points of the tail belong to
-$L\subseteq D_J$ by \cite[Lemma~2.3]{CH}. Since both have height one,
-they determine distinct rays in $F_J(\mathbf s)$. This excludes (4).
+Theorem~\ref{allconv} and Section~\ref{graph} give the equivalence of (1)--(3).
+If a chain diverges, rebase it by Theorem~\ref{carrier}. Its carrier
+$J$ is indefinite since affine carriers have a unique limit direction.
+By Lemma~\ref{common}, two distinct accumulation points of the tail
+lie in $L\subseteq D_J$. Both have height one, so they determine
+distinct rays in $F_J(\mathbf s)$, excluding (4).
 
-Conversely, the height-one section is nonempty and equals $\conv L$ by
-\cite[Theorem~3.1]{CH}. If the face is not a ray, choose distinct
-$\xi,\eta\in L$. Take wall roots alternately within $2^{-n}$ of
-$\xi$ and $\eta$ after normalization, avoiding the finite exceptional
-set of \cite[Lemma~2.3]{CH}. At each step one can take the next wall
-late enough to dominate the preceding one strictly. This gives a
-chain in the subsystem and hence in the ambient system, with the
-two distinct limits along its odd and even subsequences.
+Conversely, $L$ is nonempty by compactness and $D_J=\conv L$
+by Theorem~\ref{contracted}. If (4) fails, choose distinct $\xi,\eta\in L$.
+Choose wall roots outside $\mathcal I_0$ whose normalizations are
+within $2^{-n}$ of $\xi$ for odd $n$ and of $\eta$ for even $n$.
+Each neighborhood contains arbitrarily late normalized walls, so
+Lemma~\ref{common} lets us choose each root to dominate the previous
+one strictly. This gives a divergent chain in the ambient system.
 \end{proof}
 
 The restriction to indefinite subsystems is essential. For connected
 affine $J$ the whole cone $\Ccal_J$ is a null ray fixed pointwise,
 so $F_J(\mathbf s)=\{0\}$.
-By Theorem~\ref{allconv} and \cite[Theorem~1.1]{CH}, failure of
-\eqref{D} forces a nondegenerate segment in $E$ for every realization.
 
+\para{A segment of limit roots.}
+If \eqref{D} fails, $E$ contains a nondegenerate segment in every
+realization. In the construction of Section~\ref{bad}, put an affine
+block on the right if one exists. Use $e=e_s$, $e'=e_t$ and the
+untranslated strings. Fix the right auxiliary index, so
+$q_m/Q_m\to D z$ for some $D>0$ by \eqref{growth}.
+
+On the left let $M$ vary, write $u_M=\operatorname{arcosh}\varphi(\rho_M)$
+and abbreviate $c=c_k$, $L=L_k$ for the corresponding choices in
+Section~\ref{bad}. As $M\to\infty$, uniformly in $k\ge1$,
+\[
+ L\exp(-2ku_M)\to1,\qquad
+ \frac{c}{L}\to X=e_s+\frac{x}{2\varphi(x)} .
+\]
+Indeed $u_M\to\infty$, the hyperbolic sine formulas give
+$T_k/L_k\sim\exp(-u_M)$, and
+$\exp(u_M)\sim2\varphi(\rho_M)$. Since $B(c,q_m)=-\kappa L$,
+the positive root $r_c q_m$ satisfies
+\[
+ \frac{r_c q_m}{L^2}=\frac{Q_m}{L^2}\frac{q_m}{Q_m}
+                         +2\kappa\frac{c}{L}.
+\]
+
+We claim that $Q_m/L^2$ can tend to any prescribed $a^2$ with $a>0$.
+If $J$ is affine, take $k=1$ and round $aL$ to the nearest integer
+$m$. Otherwise both blocks are indefinite. Write $Q_m=\mu^{2m}$
+and $\ell=\log\mu$. The orders of $2u_M$ in $\R/\ell\mathbb Z$
+have no common finite bound on any tail. Otherwise all sufficiently
+late $u_M$ would lie in a fixed discrete subgroup of $\R$, by taking a common multiple of the orders. Since
+$u_{M+1}-u_M\to\log\lambda$, we would have $u_{M+1}-u_M=\log\lambda$
+eventually. This is impossible since
+\[
+ \cosh u_M=\varphi(x)\lambda^M-\varphi(y)\lambda^{-M}
+\]
+has nonpositive coefficient of $\lambda^{-M}$, whereas
+$\cosh(M\log\lambda+b)$ has positive coefficient for every real $b$.
+Choose $M\to\infty$ so that these orders tend to infinity.
+The positive multiples of $2u_M$ modulo $\ell$ are then dense
+or form equally spaced sets with gaps tending to zero.
+Choose $k\ge1$ and integers $m$ with
+$m\ell-2ku_M\to\log a$. Then $m\to\infty$, proving the claim.
+
+It follows that $L^{-2}r_c q_m\to v_a=2\kappa X+a^2Dz$. The heights
+of the roots $r_c q_m$ tend to infinity, so $\wh{v_a}\in E$. As $a$ ranges
+over the positive reals, $\wh{v_a}$ traces the open segment between
+$\wh X$ and $\wh z$. The endpoints are distinct by disjointness of
+the supports, and both belong to $E$ by closedness.
+
+\pagebreak[4]
 \para{A common diagram test.}
 For commuting minimal infinite $I,J$, let $P=P(I\mid J)$ be the
 component of $J^\perp$ containing $I$, and set $Q=P(J\mid I)$.
@@ -1199,8 +1308,7 @@ vector plus a small positive multiple of the new simple root.
 The implication is strict. Two strict infinite edges commuting with
 each other and a fifth vertex adjacent to all four endpoints give a
 connected example violating (H). A configuration needs at least six
-vertices, so \eqref{D} holds. The same count recovers the rank bound
-of \cite[Theorem~2.1(i)]{ULR}.
+vertices, so \eqref{D} holds.
 
 Under the weaker assumption that no two commuting connected subsets
 are both indefinite, one can simplify the pair test further.
@@ -1220,6 +1328,27 @@ would be commuting indefinite sets. Now $s\in P$, $t\in Q$.
 This identifies exactly which affine pairs need testing under this
 weaker hypothesis.
 
+\para{Rank, inertia and hyperbolicity.}
+By Theorem~\ref{allconv}, every chain converges if $|S|\le5$,
+if the positive index of $B$ is at most two, or if its negative
+index is at most one. Indeed, a configuration $I,s,t,J$ requires at least six vertices.
+The span of any three simple roots in $I\cup\{s\}$ has positive
+index at least two. A pair with finite label gives a positive plane.
+If all three labels are infinite, the determinant is negative and
+the trace positive. A simple root in $J$ gives a third orthogonal
+positive direction. For the negative index, take positive eigenvectors
+for the least eigenvalues on $I$ and $J$. They span a nonpositive
+plane meeting the radical trivially, as seen by pairing with $e_s$
+and $e_t$. Its projection onto the negative eigenspace is injective,
+since any vector in the kernel would have to lie in the radical.
+
+Convergence also holds if $W$ is word-hyperbolic. In a configuration
+the subgroup $W_I\times W_J$ embeds isometrically for the standard
+word metrics. Geodesic rays in the two factors give arbitrarily large
+square grids with the $\ell^1$ metric, contradicting uniform thinness
+of geodesic quadrilaterals.
+
+\pagebreak[4]
 \para{The six-vertex path.}
 For a path on six vertices with all consecutive labels infinite,
 the two end pairs and the two middle letters form a configuration.
@@ -1230,6 +1359,8 @@ has three vertices and the fourth vertex misses the first pair.
 The remaining two edges follow by symmetry.
 
 \begin{center}
+\begin{minipage}{\linewidth}
+\centering
 \begin{tikzpicture}[x=1.45cm,y=1cm,font=\small]
  \draw[rounded corners=4pt] (-.38,-.44) rectangle (2.38,.45);
  \draw[rounded corners=4pt] (2.62,-.44) rectangle (5.38,.45);
@@ -1244,6 +1375,7 @@ The remaining two edges follow by symmetry.
 \end{tikzpicture}
 
 \small Only the bold edge can vary freely in the strict range.
+\end{minipage}
 \end{center}
 
 In the next two rank-nine diagrams only $uv$ has infinite label.
@@ -1279,6 +1411,8 @@ vertex of $P_J$. Thus \eqref{C} holds even here. Nevertheless
 $\{s,\ell,m\},a,b,\{r,c,d\}$ is a configuration.
 
 \begin{center}
+\begin{minipage}{\linewidth}
+\centering
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small,
   vert/.style={circle,draw,minimum size=6mm,inner sep=0pt}]
  \node[vert] (a) at (0,0) {$a$};
@@ -1298,6 +1432,7 @@ $\{s,\ell,m\},a,b,\{r,c,d\}$ is a configuration.
 \end{tikzpicture}
 
 \small The dashed box encloses the affine common perpendicular of $st$.
+\end{minipage}
 \end{center}
 
 \para{Reading the diagram.}
@@ -1321,21 +1456,14 @@ roots of infinite Coxeter groups}, Math. Z. \textbf{284} (2016), 715--780.
 \href{https://arxiv.org/abs/1303.6710}{arXiv:1303.6710}.
 
 \bibitem[F]{Fu}
-X.~Fu, \emph{The dominance hierarchy in root systems of Coxeter groups}.
-\href{https://arxiv.org/abs/1108.2940}{arXiv:1108.2940}.
+X.~Fu, \emph{The dominance hierarchy in root systems of Coxeter groups},
+J. Algebra \textbf{366} (2012), 187--204.
+\mbox{\href{https://arxiv.org/abs/1108.2940}{arXiv:1108.2940}}.
 
 \bibitem[HLR]{HLR}
 C.~Hohlweg, J.-P.~Labb\'e and V.~Ripoll, \emph{Asymptotical behaviour of
 roots of infinite Coxeter groups}, Canad. J. Math. \textbf{66} (2014),
 323--353. \href{https://arxiv.org/abs/1112.5415}{arXiv:1112.5415}.
-
-\bibitem[OPD]{OPD}
-H.~Wang, \emph{Some open problems of Dyer}, manuscript.
-\href{https://github.com/true-howard/About-Coxeter-Group/blob/189831918593dad554acac811bd46be18ff22077/Some%20open%20problem%20of%20dyer.tex}{Revision~\texttt{1898319}}.
-
-\bibitem[ULR]{ULR}
-H.~Wang, \emph{Uniqueness of Limit Roots}, manuscript, version \texttt{Another\_Way\_Interior}.
-\href{https://github.com/true-howard/About-Coxeter-Group/blob/189831918593dad554acac811bd46be18ff22077/Another_Way_Interior.tex}{Revision~\texttt{1898319}}.
 
 \end{thebibliography}
 \end{document}
