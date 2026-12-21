@@ -73,17 +73,23 @@ domain $\mathfrak D_{B_1}\cap\mathfrak D_{B_2}$,
 \]
 
 \para{Two diagram tests.}
-Draw edges for $m_{ij}>2$. Write $N(T)$ for the vertices
-outside $T$ adjacent to it and $T^\perp=S\setminus(T\cup N(T))$.
+Draw an edge $ab$ whenever $m_{ab}>2$. Throughout, we identify
+each edge with the two-element set of its endpoints.
+For $T\subseteq S$, let $N(T)$ be the set of vertices outside $T$
+adjacent to some vertex of $T$, and put $T^\perp=S\setminus(T\cup N(T))$.
 We say $I,J$ commute, written $I\perp J$, if $J\subseteq I^\perp$.
-A vertex meets a set if it is adjacent to some member. A subset is
-spherical or infinite according to its standard parabolic subgroup.
-A minimal infinite set is minimal under inclusion and is connected.
-A connected infinite subdiagram is affine if its Gram matrix is
-positive semidefinite and indefinite otherwise.
+A vertex meets a set if it is adjacent to some member.
 
-Fix an infinite edge $\ee$. For each minimal infinite $J\subseteq
-\ee^\perp$ let $P_J$ be the component of $J^\perp$ containing $\ee$.
+A subset $T\subseteq S$ is \emph{spherical} if its standard parabolic
+subgroup $W_T=\langle T\rangle$ is finite and \emph{infinite} if $W_T$
+is infinite. A minimal infinite subset is minimal under inclusion
+and is connected. A connected infinite subdiagram is affine if its
+Gram matrix is positive semidefinite and indefinite otherwise.
+
+Fix an infinite edge $\ee=\{a,b\}$, so $m_{ab}=\infty$. Then
+$\ee^\perp=\{r\in S\setminus\{a,b\}:m_{ra}=m_{rb}=2\}$.
+For each minimal infinite $J\subseteq\ee^\perp$, let $P_J$ be the
+component of $J^\perp$ containing $\ee$.
 Test the following condition, vacuous if $\ee^\perp$ is spherical.
 \begin{equation*}\tag{C}\label{C}
  P_J\cap\{r\}^\perp\text{ is spherical for every such }J
