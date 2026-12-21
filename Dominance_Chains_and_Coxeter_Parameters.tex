@@ -88,13 +88,31 @@ Gram matrix is positive semidefinite and indefinite otherwise.
 
 Fix an infinite edge $\ee=\{a,b\}$, so $m_{ab}=\infty$. Then
 $\ee^\perp=\{r\in S\setminus\{a,b\}:m_{ra}=m_{rb}=2\}$.
-For each minimal infinite $J\subseteq\ee^\perp$, let $P_J$ be the
-component of $J^\perp$ containing $\ee$.
-Test the following condition, vacuous if $\ee^\perp$ is spherical.
+For each minimal infinite subset $J\subseteq\ee^\perp$, let
+$P(\ee\mid J)$ be the connected component of $J^\perp$ containing
+both endpoints of $\ee$. We say that the infinite edge $\ee$
+\emph{satisfies Condition~\eqref{C}} if, for every such $J$,
 \begin{equation*}\tag{C}\label{C}
- P_J\cap\{r\}^\perp\text{ is spherical for every such }J
-                 \text{ and every }r\in N(P_J).
+ P(\ee\mid J)\cap\{r\}^\perp \text{ is spherical for every }
+ r\in N(P(\ee\mid J)).
 \end{equation*}
+
+If $\ee^\perp$ is spherical, then $\ee$ satisfies \eqref{C}
+automatically, since there is no minimal infinite $J\subseteq\ee^\perp$.
+The converse fails on the path
+\begin{tikzpicture}[baseline=(a.base),x=.85cm,font=\small]
+ \foreach \v [count=\i] in {b,a,r,c,d}
+   \node[inner sep=1pt] (\v) at (\i,0) {$\v$};
+ \foreach \u/\v/\m in {b/a/\infty,a/r/3,r/c/3,c/d/\infty}
+   \draw (\u)--node[above,inner sep=1pt,font=\scriptsize] {$\m$} (\v);
+\end{tikzpicture}.
+For $\ee=\{a,b\}$ the set $\ee^\perp=\{c,d\}$ is itself minimal
+infinite, so $J=\{c,d\}$ is the only choice. The component
+$P(\ee\mid J)=\{a,b\}$ has just one exterior neighbor $r$.
+Thus $\ee$ satisfies \eqref{C} because
+$P(\ee\mid J)\cap\{r\}^\perp=\{b\}$ is spherical.
+
+\pagebreak[3]
 Write $\mathcal F(B)=\{st:m_{st}=\infty,\ B_{st}=-1\}$.
 
 \begin{theorem}[Equality of limits]\label{main}
@@ -178,15 +196,19 @@ spanning and connectedness of $R$. Thus some $r$ misses an infinite
 component $I$ of $P\setminus N(\{r\})$. A neighbor of $I$ in $P$
 must meet $r$, giving a configuration and proving (3) when $T=\ee$.
 
-For (3) implies (1) choose minimal infinite $J_0\subseteq J$.
-The component $P_{J_0}$ contains $P$. If $r$ lies outside it then
-$r$ witnesses failure. Otherwise follow a path from $r$ to $J_0$
+For (3) implies (1), choose a minimal infinite $J_0\subseteq J$.
+Since $P$ is connected and commutes with $J_0$, it lies in
+$P(\ee\mid J_0)$. If $r$ lies outside this component, it witnesses
+failure of \eqref{C}. Otherwise follow a path from $r$ to $J_0$
 whose subsequent vertices belong to $J$. The first vertex outside
-$P_{J_0}$ misses $I$ and witnesses failure.
-Finally if \eqref{C} fails, take a connected infinite $I\subseteq P_J\cap\{r\}^\perp$ for a witnessing pair $J,r$. This gives (2) in
-$R=P_J\cup J\cup\{r\}$. Indeed $r$ meets $J$ by maximality of the
-component $P_J$. The nodes $\ee,P_J,I$ commute with $J$, and $I$
-also commutes with $J\cup\{r\}$. Their union is $R$.
+$P(\ee\mid J_0)$ misses $I$ and witnesses failure.
+
+Finally, if $\ee$ fails \eqref{C}, choose a witnessing pair $J,r$
+and a connected infinite $I\subseteq P(\ee\mid J)\cap\{r\}^\perp$.
+Take $R=P(\ee\mid J)\cup J\cup\{r\}$. The vertex $r$ meets $J$ by
+maximality of the component $P(\ee\mid J)$. The nodes $\ee$,
+$P(\ee\mid J)$ and $I$ commute with $J$, and $I$ also commutes
+with $J\cup\{r\}$. Their union is $R$, proving (2).
 \end{proof}
 
 \begin{cor}[A polynomial test for a single edge]\label{poly}
@@ -1295,9 +1317,11 @@ symmetric argument works for $Q$. Also a path from $I$ to $r$
 through $P$ and then to $J$ avoids every common neighbor of $I,J$,
 violating \eqref{D}.
 
-Conversely if \eqref{C} fails, choose $J,P_J,r$ from its failure
-and a minimal infinite $I\subseteq P_J\cap\{r\}^\perp$.
-Then $P=P_J$ contains $\ee$ and $r\in Q$ meets $P$.
+Conversely, if $\ee$ fails \eqref{C}, choose a witnessing pair $J,r$
+and a minimal infinite $I\subseteq P(\ee\mid J)\cap\{r\}^\perp$.
+Since $I$ lies in the component $P(\ee\mid J)$ of $J^\perp$,
+we have $P=P(I\mid J)=P(\ee\mid J)$. Thus $\ee\subseteq P$,
+and $r\in Q$ meets $P$.
 If \eqref{D} fails, take a configuration $I',s,t,J'$ as in
 Section~\ref{graph} and choose minimal infinite $I,J$ inside
 $I',J'$. We have $s\in P$ and $t\in Q$, so $P\not\perp Q$.
@@ -1360,8 +1384,8 @@ For a path on six vertices with all consecutive labels infinite,
 the two end pairs and the two middle letters form a configuration.
 The middle edge alone satisfies \eqref{C}. Indeed its perpendicular
 consists of the two nonadjacent end vertices. For either of the first
-two edges take the opposite end pair as $J$. The component $P_J$
-has three vertices and the fourth vertex misses the first pair.
+two edges $\ee$, take $J=\{5,6\}$. Then $P(\ee\mid J)=\{1,2,3\}$
+has exterior neighbor $4$, which misses the infinite subset $\{1,2\}$.
 The remaining two edges follow by symmetry.
 
 \begin{center}
@@ -1390,7 +1414,7 @@ Other listed edges have label three and unlisted pairs commute.
 \para{Failure on a cycle.}
 Take disjoint affine triangles $I,J$. Join $u$ to all of $I$ and
 $t$ to all of $J$, and add $ut,vt,uv$. The component
-$P_J=I\cup\{u,v\}$ has exterior neighbor $t$, which misses the
+$P(\{u,v\}\mid J)=I\cup\{u,v\}$ has exterior neighbor $t$, which misses the
 infinite subset $I$. Thus changing $uv$ between any two distinct
 strict values changes equality for some pair of convergent chains.
 
@@ -1412,8 +1436,8 @@ Take edges $ab,bd$ of label four and edges
 of label three, with all other pairs commuting. Then
 $\{s,t\}^\perp=\{a,b,d\}$ is an affine path of labels $4,4$.
 It has a single minimal infinite subset $J$, the whole path.
-Now $P_J=\{s,t\}$, so every exterior neighbor misses at most one
-vertex of $P_J$. Thus \eqref{C} holds even here. Nevertheless
+Now $P(\{s,t\}\mid J)=\{s,t\}$, so every exterior neighbor misses
+at most one of its two vertices. Thus $st$ satisfies \eqref{C}. Nevertheless
 $\{s,\ell,m\},a,b,\{r,c,d\}$ is a configuration.
 
 \begin{center}
