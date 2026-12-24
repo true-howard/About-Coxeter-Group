@@ -211,45 +211,45 @@ $P(\ee\mid J)$ and $I$ commute with $J$, and $I$ also commutes
 with $J\cup\{r\}$. Their union is $R$, proving (2).
 \end{proof}
 
-\begin{cor}[A polynomial test for a single edge]\label{poly}
-First restrict to the connected component containing $\ee$. If
-$\ee^\perp$ is spherical the test passes. Otherwise put
-\[
-  Z_{\ee}=\{v\in N(\ee):\ee^\perp\cap\{v\}^\perp
-                         \text{ is spherical}\}
-\]
-and let $P$ be the component containing $\ee$ after deleting $Z_{\ee}$.
-Then \eqref{C} holds precisely when
-\[
- P^\perp\text{ infinite},\qquad
- P\cap\{v\}^\perp\text{ spherical for all }v\in Z_{\ee},
-\]
-and the same test passes recursively inside $P$.
+\para{Remark.}
+Condition \eqref{C} passes to every induced subdiagram containing $\ee$.
+Indeed, if $P,J,r,I$ satisfy Lemma~\ref{graphlem}(3) in the subdiagram,
+they satisfy it in the original diagram as well.
+
+\begin{cor}[A nonrecursive test for a single edge]\label{poly}
+For each component $K$ of $\ee^\perp$ with $W_K$ infinite, let
+$P_K$ be the component of $K^\perp$ containing $\ee$. Then $\ee$
+satisfies \eqref{C} if and only if
+\begin{equation*}\tag{\ensuremath{\mathrm{C}'}}\label{Cprime}
+  (K\cup P_K)\cap\{r\}^\perp \text{ is spherical for all such }K
+                       \text{ and all }r\in N(K).
+\end{equation*}
 \end{cor}
 \begin{proof}
-Assume \eqref{C} and choose a maximal connected $P_*$ containing
-$\ee$ and commuting with an infinite subset. Every exterior neighbor
-of $P_*$ meets every connected infinite subset of $P_*^\perp$ by
-maximality, and of $P_*$ by Lemma~\ref{graphlem}(3). In particular it
-meets $\ee$. Hence $\ee^\perp\subseteq P_*\cup P_*^\perp$, a union
-with no cross edges. This gives $N(P_*)\subseteq Z_{\ee}$. A vertex
-of $N(\ee)$ inside $P_*$ misses $P_*^\perp$, so the reverse inclusion
-holds. Thus $P_*=P$.
+Every exterior neighbor of $P_K$ meets $K$ by maximality in $K^\perp$.
+Conversely, each $r\in N(K)$ meets $\ee\subseteq P_K$ since $K$ is
+a component of $\ee^\perp$. Thus $N(P_K)=N(K)$. As $K\perp P_K$,
+we may test the two parts of \eqref{Cprime} separately.
 
-Conversely $N(P)=Z_{\ee}$ by definition. Every vertex there meets
-every connected infinite subset on either side of
-$P\cup P^\perp$, since $P^\perp\subseteq\ee^\perp$.
-In any induced subdiagram containing $\ee$, a commuting path starting
-at $\ee$ must stay in this union, with each node entirely on one
-side. If this path component spans a connected
-induced diagram, that diagram must lie wholly in $P$ by connectedness.
-The recursion excludes precisely this case by Lemma~\ref{graphlem}.
-Also \eqref{C} is inherited by induced subdiagrams containing
-the edge, by the same lemma. Whenever the two displayed checks pass,
-$P$ is strictly smaller. At most $|S|$ rounds are needed, each with
-$O(|S|)$ tests for spherical type and elementary graph operations.
-The finite Coxeter classification permits each such test in polynomial
-time on the labelled diagram.
+Assume \eqref{C}. For any minimal infinite $J\subseteq K$, put
+$U=P(\ee\mid J)$. Each $r\in N(U)$ meets $\ee$, since otherwise
+$U\cap\{r\}^\perp$ would contain the infinite edge $\ee$. Thus
+$K$ avoids $N(U)$. Since $K$ is connected and contains $J$ outside
+$U$, it lies in $U^\perp$. Hence $U\subseteq P_K$, and
+$K^\perp\subseteq J^\perp$ gives the reverse inclusion.
+Now $N(K)=N(U)\subseteq N(J)$, so each $r\in N(K)$ meets
+every minimal infinite subset of $K$. Thus $K\cap\{r\}^\perp$
+is spherical, and so is $P_K\cap\{r\}^\perp$ by \eqref{C}.
+
+Conversely, assume \eqref{Cprime}. Each minimal infinite
+$J\subseteq\ee^\perp$ lies in a single component $K$ by connectedness.
+Every $r\in N(K)$ meets $J$, since $K\cap\{r\}^\perp$ is spherical.
+Thus $P_K\subseteq J^\perp$ and $N(P_K)=N(K)\subseteq N(J)$.
+It follows that $P(\ee\mid J)=P_K$, so \eqref{Cprime} gives \eqref{C}.
+
+There are at most $|S|$ components and $|S|$ neighbors per component.
+The resulting $O(|S|^2)$ tests for spherical type take polynomial
+time by the finite Coxeter classification.
 \end{proof}
 
 \section{Carrying galleries and contracted faces}\label{cones}
